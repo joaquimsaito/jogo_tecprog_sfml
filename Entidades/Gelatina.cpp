@@ -11,12 +11,16 @@ Gelatina::Gelatina(const float larg) :
 	largura(larg),
 	tempo(0.f)
 {
-	corpo.setSize(sf::Vector2f(largura, 60.f)); //bloco baixo e largo apoiado no chao; nada parecido com a faixa fina da plataforma
+	corpo.setSize(sf::Vector2f(largura, 10.f)); //bloco baixo e largo apoiado no chao; nada parecido com a faixa fina da plataforma
 	corpo.setFillColor(sf::Color::Cyan);
 }
 
 Gelatina::~Gelatina() {}
 
+
+const bool Gelatina::bloquear(Personagens::Personagem* pPer, const bool habilitaPulo) {
+	return false;
+}
 
 void Gelatina::executar() {
 	//executar eh diferente das demais classes: a gelatina treme (oscila a opacidade)
@@ -26,10 +30,8 @@ void Gelatina::executar() {
 }
 
 void Gelatina::obstaculizar(Personagens::Jogador* pJ) {
-	//a gelatina deve impedir que o jogador atravesse ela
-	//ela deve possuir um atrito que diminui a velocidade do jogador,
-	//impedindo que ele pule quando estiver em cima dele
+	//a gelatina nao bloqueia: deixa o jogador mais lento e impede o pulo enquanto ele estiver sobre ela
 	if (!pJ) return;
-	bloquear(pJ, false); //false: em cima da gelatina o jogador nao ganha noChao, entao nao pula
 	pJ->setFatorAtrito(0.4f);
+	pJ->setNoChao(false);
 }

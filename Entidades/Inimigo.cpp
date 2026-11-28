@@ -7,18 +7,17 @@ using namespace Entidades::Personagens;
 Inimigo::Inimigo(const int nivelMaldade, const int vidas) :
 	Personagem(vidas),
 	nivel_maldade(nivelMaldade),
-	direcao(1),
+	direcao(true),
 	neutralizado(false)
 {
-	if (rand() % 2 == 0) direcao = -1;
+	if (rand() % 2 == 0) direcao = false;
 }
 
 Inimigo::~Inimigo() {}
 
 
-void Inimigo::setDirecao(const int d) {
-	if (d < 0) direcao = -1;
-	else direcao = 1;
+void Inimigo::setDirecao(const bool d) {
+	direcao = d;
 }
 
 const int Inimigo::getNivelMaldade() const {
@@ -30,7 +29,7 @@ const bool Inimigo::getNeutralizado() const {
 }
 
 void Inimigo::inverterDirecao() {
-	direcao = -direcao;
+	direcao = !direcao;
 }
 
 const bool Inimigo::neutralizar() {

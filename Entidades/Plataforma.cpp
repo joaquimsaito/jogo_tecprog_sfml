@@ -31,7 +31,7 @@ void Plataforma::executar() {
 
 	if (contato && !emCima) {
 		emCima = true;
-		if (ativo && !piscando && rand() % 100 < 40) {
+		if (ativo && !piscando && rand() % 100 < 20) {
 			piscando = true;
 			tempoPiscando = 0.f;
 		}

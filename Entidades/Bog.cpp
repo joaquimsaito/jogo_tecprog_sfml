@@ -4,12 +4,14 @@
 using namespace Entidades::Personagens;
 
 Bog::Bog(const int nivelMaldade) :
-	Inimigo(nivelMaldade, 4)
+	Inimigo(nivelMaldade, 4),
+	velocidadeBase(100.f),
+	passo(15.f)
 {
 	corpo.setSize(sf::Vector2f(30.f, 50.f));
 	corpo.setFillColor(sf::Color::Red);
 	//velocidade = base (100) + nivelMaldade * passo (15): o nivel de maldade varia a velocidade do inimigo
-	setVelocidadeMaxima(sf::Vector2f(100.f + nivelMaldade * 15.f, 900.f));
+	setVelocidadeMaxima(sf::Vector2f(velocidadeBase + nivelMaldade * passo, 900.f));
 }
 
 Bog::~Bog() {}
@@ -21,10 +23,12 @@ void Bog::executar() {
 }
 
 void Bog::mover() {
-	if (noChao)
-		velocidade.x = direcao * velocidadeMaxima.x;
-	else
-		velocidade.x = 0.f;
+	velocidade.x = 0.f;
+
+	if (noChao) {
+		if (direcao) velocidade.x = velocidadeMaxima.x;
+		else velocidade.x = -velocidadeMaxima.x;
+	}
 
 	integrar();
 }

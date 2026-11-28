@@ -24,7 +24,7 @@ namespace Entidades {
             const bool getAtivo() const;
 
             // NOVO: unica resolucao de "impedir que atravesse" (Plataforma e Gelatina) e da colisao inimigo x obstaculo (Req. 8/9); retorna true se foi colisao lateral.
-            const bool bloquear(Personagens::Personagem* pPer, const bool habilitaPulo = true);
+            virtual const bool bloquear(Personagens::Personagem* pPer, const bool habilitaPulo = true);
 
             virtual void executar() = 0;
 

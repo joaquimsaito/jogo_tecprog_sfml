@@ -28,7 +28,8 @@ void Zlurp::executar() {
 }
 
 void Zlurp::mover() {
-	velocidade.x = direcao * 80.f;
+	velocidade.x = 80.f;
+	if (!direcao) velocidade.x = -80.f;
 
 	if (noChao && tempoParado >= intervaloPulo) {
 		velocidade.y = -(350.f + 60.f * nivel_maldade); //maior maldade = pulo mais alto

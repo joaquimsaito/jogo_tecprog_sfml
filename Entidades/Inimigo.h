@@ -9,7 +9,7 @@ namespace Entidades {
         class Inimigo : public Personagem {
         protected:
             int nivel_maldade;
-            int direcao; // +1 direita, -1 esquerda
+            bool direcao; 
             // NOVO: decisao 5 - inimigo sem vidas (pisao) deixa de colidir e cai do chao, mas segue na lista da Fase.
             bool neutralizado;
 
@@ -17,7 +17,7 @@ namespace Entidades {
             Inimigo(const int nivelMaldade = 1, const int vidas = 1);
             virtual ~Inimigo();
 
-            void setDirecao(const int d);
+            void setDirecao(const bool d);
 
             const int getNivelMaldade() const;
             // NOVO: Gerenciador_Colisoes ignora inimigos neutralizados (decisao 5).

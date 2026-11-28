@@ -5,6 +5,9 @@
 namespace Entidades {
     namespace Personagens {
         class Bog : public Inimigo {
+        private:
+            const float velocidadeBase;
+            const float passo;
         public:
             Bog(const int nivelMaldade = 1);
             ~Bog();

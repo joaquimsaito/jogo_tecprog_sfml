@@ -79,7 +79,7 @@ void Jogador::colidir(Inimigo* pIn) {
 		pos.y = pIn->getPosicao().y - getTamanho().y; //fica em cima do inimigo, sem sobrepor (evita contar como dano no quadro seguinte)
 		setPosicao(pos);
 		velocidade.y = -350.f;
-		noChao = false;
+		noChao = true;
 
 		if (pIn->neutralizar())
 			++(*this);
