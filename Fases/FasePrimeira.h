@@ -7,11 +7,13 @@ namespace Fases {
     class FasePrimeira : public Fase {
     private:
         const int maxZlurps;
+        const int maxGelatinas;
 
     protected:
         void criarInimMedios();
-        void criarInimigos();
-        void criarObstaculos();
+        void criarObstMedios();
+        void criarInimigos() override;
+        void criarObstaculos() override;
 
     public:
         FasePrimeira();
