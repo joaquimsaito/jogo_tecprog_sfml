@@ -1,6 +1,8 @@
 #include "Gerenciador_Grafico.h"
 #include "../Ente.h"
 #include<optional>
+#include <fstream>
+#include <iterator>
 
 using namespace Gerenciadores;
 
@@ -10,7 +12,10 @@ Gerenciador_Grafico::Gerenciador_Grafico() :
 		"Jogo++",
 		sf::State::Fullscreen)),
 	relogio(),
-	dt(0.f) {
+	dt(0.f),
+	fonte(),
+	fonteCarregada(false)
+{
 	pJanela->setFramerateLimit(60);
 }
 
@@ -58,4 +63,21 @@ void Gerenciador_Grafico::atualizarTempo() {
 
 const sf::Vector2u Gerenciador_Grafico::getTamanhoJanela() const {
 	return pJanela->getSize();
+}
+
+const bool Gerenciador_Grafico::carregarFonte(const std::string& caminho) {
+	fonteCarregada = fonte.openFromFile(caminho);
+	return fonteCarregada;
+}
+void Gerenciador_Grafico::desenharTexto(const std::string& texto, const sf::Vector2f& pos, const unsigned int tamanho, const sf::Color& cor) {
+	if (!pJanela || !fonteCarregada) return;
+	sf::Text t(fonte, texto, tamanho);
+	t.setFillColor(cor);
+	t.setPosition(pos);
+	pJanela->draw(t);
+}
+
+void Gerenciador_Grafico::fechar() {
+	if (pJanela && pJanela->isOpen())
+		pJanela->close();
 }

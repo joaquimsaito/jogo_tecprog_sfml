@@ -2,19 +2,25 @@
 #include "Ente.h"
 #include "Entidades/Jogador.h"
 #include "Fases/FasePrimeira.h"
+#include "Menu.h"
+#include <SFML/Window/Keyboard.hpp>
 
 Jogo::Jogo() :
     GG(),
     pJog1(nullptr),
-    pFase(nullptr) {
+    pFase(nullptr),
+    pMenu(nullptr) 
+{
     Ente::setGG(&GG);
 
     pJog1 = new Entidades::Personagens::Jogador();
-    pFase = new Fases::FasePrimeira();
-    pFase->setJogador(pJog1);
+    pMenu = new Menu(this);
 }
 
 Jogo::~Jogo() {
+    delete pMenu;
+    pMenu = nullptr;
+
     delete pFase;
     pFase = nullptr;
 
@@ -24,13 +30,38 @@ Jogo::~Jogo() {
     Ente::setGG(nullptr);
 }
 
+void Jogo::iniciarFase1() {
+    delete pFase;
+    pFase = new Fases::FasePrimeira();
+    pFase->setJogador(pJog1); // o Jogador eh do Jogo; a Fase so o conhece
+    pJog1->reiniciar(pJog1->getPosicao()); // vidas cheias e velocidade zerada ao (re)entrar na fase
+}
+
+void Jogo::voltarAoMenu() {
+    delete pFase;
+    pFase = nullptr; // nullptr = menu aberto
+    pMenu->reiniciar();
+}
+
+void Jogo::sair() {
+    GG.fechar();
+}
+
 void Jogo::executar() {
     while (GG.janelaAberta()) {
         GG.tratarEventos();
         GG.atualizarTempo();
 
         GG.limpar();
-        pFase->executar(); // executa, resolve colisoes e desenha
+        // NOVO: sem fase ativa o menu eh executado; com fase, ela roda e Esc volta ao menu.
+        if (pFase != nullptr) {
+            pFase->executar(); // executa, resolve colisoes e desenha
+            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape))
+                voltarAoMenu();
+        }
+        else {
+            pMenu->executar();
+        }
         GG.mostrar();
     }
 }

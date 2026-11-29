@@ -1,0 +1,29 @@
+#pragma once
+
+#include <SFML/Graphics.hpp>
+#include <string>
+#include <vector>
+#include "Ente.h"
+
+class Jogo;
+
+class Menu : public Ente {
+private:
+    Jogo* pJogo;
+    int opcao;
+    float atraso;
+    float tempoMensagem;
+    sf::RectangleShape barra;
+    std::vector<std::string> itens;
+
+    const bool habilitado(const int indice) const;
+    void confirmar();
+
+public:
+    Menu(Jogo* pJ);
+    ~Menu();
+
+    void reiniciar();
+
+    void executar();
+};
