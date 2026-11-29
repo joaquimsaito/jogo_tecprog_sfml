@@ -147,8 +147,10 @@
     <ClInclude Include="Entidades\Entidade.h" />
     <ClInclude Include="Entidades\Espinho.h" />
     <ClInclude Include="Entidades\Gelatina.h" />
+    <ClInclude Include="Entidades\Glorp.h" />
     <ClInclude Include="Entidades\Inimigo.h" />
     <ClInclude Include="Entidades\Plataforma.h" />
+    <ClInclude Include="Entidades\Projetil.h" />
     <ClInclude Include="Entidades\Zlurp.h" />
     <ClInclude Include="Fases\Fase.h" />
     <ClInclude Include="Fases\FasePrimeira.h" />
@@ -170,8 +172,10 @@
     <ClCompile Include="Entidades\Entidade.cpp" />
     <ClCompile Include="Entidades\Espinho.cpp" />
     <ClCompile Include="Entidades\Gelatina.cpp" />
+    <ClCompile Include="Entidades\Glorp.cpp" />
     <ClCompile Include="Entidades\Inimigo.cpp" />
     <ClCompile Include="Entidades\Plataforma.cpp" />
+    <ClCompile Include="Entidades\Projetil.cpp" />
     <ClCompile Include="Entidades\Zlurp.cpp" />
     <ClCompile Include="Fases\Fase.cpp" />
     <ClCompile Include="Fases\FasePrimeira.cpp" />

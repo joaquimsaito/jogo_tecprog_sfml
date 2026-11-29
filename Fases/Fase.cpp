@@ -3,6 +3,7 @@
 #include "../Entidades/Chao.h"
 #include "../Entidades/Plataforma.h"
 #include "../Entidades/Bog.h"
+#include "../Entidades/Projetil.h"
 #include "../Gerenciadores/Gerenciador_Grafico.h"
 
 #include <cstdlib>
@@ -17,7 +18,7 @@ Fase::Fase(const std::string& cenario, const std::string& chao) :
 	Ente(),
 	lista_ents(),
 	GC(),
-	jogadores(), //
+	jogadores(),
 	maxBogs(4),
 	maxPlataformas(5),
 	minEnts(3),
@@ -35,22 +36,22 @@ Fase::Fase(const std::string& cenario, const std::string& chao) :
 }
 
 Fase::~Fase() {
-	jogadores.clear(); //
+	jogadores.clear();
 }
 
 
-void Fase::incluirJogador(Jogador* pJ) { //
-	if (pJ) jogadores.push_back(pJ); //
-	GC.incluirJogador(pJ); //
+void Fase::incluirJogador(Jogador* pJ) {
+	if (pJ) jogadores.push_back(pJ);
+	GC.incluirJogador(pJ);
 	if (pJ) {
 		posInicialJogador = sf::Vector2f(100.f, topoChao - pJ->getTamanho().y);
-		pJ->setPosicao(posicaoInicial(jogadores.size() - 1)); //
+		pJ->setPosicao(posicaoInicial(jogadores.size() - 1));
 	}
 }
 
-sf::Vector2f Fase::posicaoInicial(const std::size_t indice) const { //
-	return sf::Vector2f(posInicialJogador.x + 60.f * static_cast<float>(indice), posInicialJogador.y); //
-} //
+sf::Vector2f Fase::posicaoInicial(const std::size_t indice) const {
+	return sf::Vector2f(posInicialJogador.x + 60.f * static_cast<float>(indice), posInicialJogador.y);
+}
 
 int Fase::sortear(const int maxEnts) {
 	return minEnts + rand() % (maxEnts - minEnts + 1);
@@ -82,6 +83,12 @@ void Fase::incluirObstaculo(Obstaculo* pObs, const sf::Vector2f& pos) {
 	GC.incluirObstaculo(pObs);
 }
 
+void Fase::incluirProjetil(Entidades::Projetil* pProj) {
+	if (!pProj) return;
+	lista_ents.incluir(pProj);
+	GC.incluirProjetil(pProj);
+}
+
 void Fase::criarBogs() {
 	const int quantidade = sortear(maxBogs);
 	for (int i = 0; i < quantidade; i++) {
@@ -108,18 +115,18 @@ void Fase::criarCenario() {
 
 void Fase::executar() {
 	lista_ents.executar();
-	for (std::size_t i = 0; i < jogadores.size(); i++) //
-		jogadores[i]->executar(); //
+	for (std::size_t i = 0; i < jogadores.size(); i++)
+		jogadores[i]->executar();
 
 	GC.executar();
 
-	for (std::size_t i = 0; i < jogadores.size(); i++) //
-		if (!jogadores[i]->estaVivo()) //
-			jogadores[i]->reiniciar(posicaoInicial(i)); //
+	for (std::size_t i = 0; i < jogadores.size(); i++)
+		if (!jogadores[i]->estaVivo())
+			jogadores[i]->reiniciar(posicaoInicial(i));
 
 	if (pGG) pGG->desenharCenario(nomeCenario);
 	lista_ents.desenhar();
 
-	for (std::size_t i = 0; i < jogadores.size(); i++) //
-		jogadores[i]->desenhar(); //
+	for (std::size_t i = 0; i < jogadores.size(); i++)
+		jogadores[i]->desenhar();
 }

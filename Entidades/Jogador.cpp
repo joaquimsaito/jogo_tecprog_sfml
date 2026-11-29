@@ -1,24 +1,25 @@
 #include "Jogador.h"
 #include "Inimigo.h"
+#include "Projetil.h"
 
 #include <SFML/Window/Keyboard.hpp>
 #include <cmath>
 
 using namespace Entidades::Personagens;
 
-Jogador::Jogador() : Jogador(false) {} //
+Jogador::Jogador() : Jogador(false) {}
 
-Jogador::Jogador(const bool seg) : //
+Jogador::Jogador(const bool seg) :
 	Personagem(4),
 	invulneravel(0.f),
 	pontos(0),
-	impulsoX(0.f), //
-	segundo(seg), //
-	prefixo("jogador1_") //
+	impulsoX(0.f),
+	segundo(seg),
+	prefixo("jogador1_")
 {
 	corpo.setSize(sf::Vector2f(58.f, 78.f));
-	if (segundo) prefixo = "jogador2_"; //
-	setFrame(prefixo + "right"); //
+	if (segundo) prefixo = "jogador2_";
+	setFrame(prefixo + "right");
 	setVelocidadeMaxima(sf::Vector2f(300.f, 900.f));
 }
 
@@ -32,28 +33,28 @@ const int Jogador::getPontos() const {
 void Jogador::processarEntrada() {
 	velocidade.x = 0.f;
 
-	bool esquerda = false; //
-	bool direita = false; //
-	bool pulo = false; //
-	if (segundo) { //
-		esquerda = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left); //
-		direita = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right); //
-		pulo = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up); //
-	} //
-	else { //
-		esquerda = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A); //
-		direita = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D); //
-		pulo = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W); //
-	} //
+	bool esquerda = false;
+	bool direita = false;
+	bool pulo = false;
+	if (segundo) {
+		esquerda = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left);
+		direita = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right);
+		pulo = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up);
+	}
+	else {
+		esquerda = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A);
+		direita = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D);
+		pulo = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W);
+	}
 
-	if (esquerda) { //
+	if (esquerda) {
 		velocidade.x = -250.f;
 	}
-	if (direita) { //
+	if (direita) {
 		velocidade.x = 250.f;
 	}
 
-	if (pulo && noChao) { //
+	if (pulo && noChao) {
 		velocidade.y = -600.f;
 		noChao = false;
 	}
@@ -104,6 +105,15 @@ void Jogador::colidir(Inimigo* pIn) {
 	}
 }
 
+void Jogador::colidir(Projetil* pProj) {
+	if (!pProj || !pProj->getAtivo()) return;
+
+	float empurrao = 250.f;
+	if (posicao.x + getTamanho().x / 2.f < pProj->getPosicao().x) empurrao = -250.f;
+	sofrerDano(pProj->getDano(), empurrao);
+	pProj->desativar();
+}
+
 void Jogador::sofrerDano(const int dano, const float empurrao) {
 	if (invulneravel > 0.f) return;
 
@@ -125,8 +135,8 @@ void Jogador::reiniciar(const sf::Vector2f& pos) {
 }
 
 void Jogador::atualizarFrame() {
-	if (!estaVivo()) setFrame(prefixo + "dead"); //
-	else if (velocidade.x > 0.f) setFrame(prefixo + "right"); //
-	else if (velocidade.x < 0.f) setFrame(prefixo + "left"); //
-	else setFrame(prefixo + "idle"); //
+	if (!estaVivo()) setFrame(prefixo + "dead");
+	else if (velocidade.x > 0.f) setFrame(prefixo + "right");
+	else if (velocidade.x < 0.f) setFrame(prefixo + "left");
+	else setFrame(prefixo + "idle");
 }

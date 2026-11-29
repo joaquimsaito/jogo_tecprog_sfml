@@ -1,12 +1,14 @@
 #pragma once
 
 #include <list>
+#include <set>
 #include <vector>
 #include <SFML/System/Vector2.hpp>
 
 namespace Entidades {
     class Entidade;
     class Chao;
+    class Projetil;
     namespace Personagens {
         class Personagem;
         class Jogador;
@@ -35,7 +37,8 @@ namespace Gerenciadores {
     private:
         std::vector<Entidades::Personagens::Inimigo*> LIs;
         std::list<Entidades::Obstaculos::Obstaculo*> LOs;
-        std::vector<Entidades::Personagens::Jogador*> LJs; //
+        std::vector<Entidades::Personagens::Jogador*> LJs;
+        std::set<Entidades::Projetil*> LPs;
 
         Entidades::Chao* pChao;
 
@@ -48,9 +51,11 @@ namespace Gerenciadores {
 
         void pousarNoChao(Entidades::Personagens::Personagem* pPer);
 
-        void tratarColisoesJogsObstacs(Entidades::Personagens::Jogador* pJog); //
-        void tratarColisoesJogsInimgs(Entidades::Personagens::Jogador* pJog); //
+        void tratarColisoesJogsObstacs(Entidades::Personagens::Jogador* pJog);
+        void tratarColisoesJogsInimgs(Entidades::Personagens::Jogador* pJog);
+        void tratarColisoesJogsProjeteis(Entidades::Personagens::Jogador* pJog);
         void tratarColisoesInimgsObstacs();
+        void tratarProjeteis();
         void tratarLimitesDoMundo();
         void descartarInimigosCaidos();
 
@@ -58,12 +63,13 @@ namespace Gerenciadores {
         Gerenciador_Colisoes();
         ~Gerenciador_Colisoes();
 
-        void incluirJogador(Entidades::Personagens::Jogador* pJ); //
+        void incluirJogador(Entidades::Personagens::Jogador* pJ);
         void setChao(Entidades::Chao* pC);
         void setLimitesMundo(const sf::Vector2f* limites);
 
         void incluirInimigo(Entidades::Personagens::Inimigo* pi);
         void incluirObstaculo(Entidades::Obstaculos::Obstaculo* po);
+        void incluirProjetil(Entidades::Projetil* pp);
 
         void executar();
     };

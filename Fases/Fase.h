@@ -1,7 +1,7 @@
 #pragma once
 
 #include <SFML/Graphics.hpp>
-#include <vector> //
+#include <vector>
 #include "../Ente.h"
 #include "../Listas/ListaEntidades.h"
 #include "../Gerenciadores/Gerenciador_Colisoes.h"
@@ -14,6 +14,7 @@ namespace Entidades {
     namespace Obstaculos {
         class Obstaculo;
     }
+    class Projetil;
 }
 
 namespace Fases {
@@ -22,7 +23,7 @@ namespace Fases {
     protected:
         Listas::ListaEntidades lista_ents;
         Gerenciadores::Gerenciador_Colisoes GC;
-        std::vector<Entidades::Personagens::Jogador*> jogadores; //
+        std::vector<Entidades::Personagens::Jogador*> jogadores;
 
         const int maxBogs;
         const int maxPlataformas;
@@ -32,10 +33,11 @@ namespace Fases {
         sf::Vector2f posInicialJogador;
         float topoChao;
 
-        sf::Vector2f posicaoInicial(const std::size_t indice) const; //
+        sf::Vector2f posicaoInicial(const std::size_t indice) const;
         void criarChao();
         void incluirInimigo(Entidades::Personagens::Inimigo* pInim);
         void incluirObstaculo(Entidades::Obstaculos::Obstaculo* pObs, const sf::Vector2f& pos);
+        void incluirProjetil(Entidades::Projetil* pProj);
 
         void criarBogs();
         void criarPlataformas();
@@ -55,6 +57,6 @@ namespace Fases {
 
         void executar();
 
-        void incluirJogador(Entidades::Personagens::Jogador* pJ); //
+        void incluirJogador(Entidades::Personagens::Jogador* pJ);
     };
 }

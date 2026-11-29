@@ -3,6 +3,7 @@
 #include "Personagem.h"
 
 namespace Entidades {
+    class Projetil;
     namespace Personagens {
         class Inimigo;
 
@@ -11,15 +12,15 @@ namespace Entidades {
             float invulneravel;
             int pontos;
             float impulsoX;
-            bool segundo; //
-            std::string prefixo; //
+            bool segundo;
+            std::string prefixo;
 
             void processarEntrada();
 
             void atualizarFrame();
         public:
             Jogador();
-            Jogador(const bool seg); //
+            Jogador(const bool seg);
             ~Jogador();
 
             const int getPontos() const;
@@ -28,6 +29,7 @@ namespace Entidades {
             void mover();
 
             void colidir(Inimigo* pIn);
+            void colidir(Projetil* pProj);
             void sofrerDano(const int dano = 1, const float empurrao = 0.f);
 
             void reiniciar(const sf::Vector2f& pos);

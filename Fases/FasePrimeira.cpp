@@ -26,7 +26,6 @@ void FasePrimeira::criarZlurps() {
 		incluirInimigo(pZlurp);
 	}
 }
-
 void FasePrimeira::criarGelatinas() {
 	const int quantidade = sortear(maxGelatinas);
 	for (int i = 0; i < quantidade; i++) {
