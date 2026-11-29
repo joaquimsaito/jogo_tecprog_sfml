@@ -6,6 +6,8 @@
 
 #include <SFML/Window/Keyboard.hpp>
 
+Menu::Menu(): Menu(nullptr) {}
+
 Menu::Menu(Jogo* pJ) :
 	Ente(),
 	pJogo(pJ),

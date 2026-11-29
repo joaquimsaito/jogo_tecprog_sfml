@@ -3,6 +3,8 @@
 
 using namespace Entidades::Personagens;
 
+Zlurp::Zlurp() : Zlurp(1) {}
+
 Zlurp::Zlurp(const int nivelMaldade) :
 	Inimigo(nivelMaldade, 5),
 	tamanho(68),
@@ -10,7 +12,7 @@ Zlurp::Zlurp(const int nivelMaldade) :
 	intervaloPulo(3.f - 0.4f * nivelMaldade) //maior maldade = pula com mais frequencia
 {
 	corpo.setSize(sf::Vector2f(70.f, static_cast<float>(tamanho)));
-	setFrame("zlurp_right");
+	setFrame("zlurp_idle");
 	setVelocidadeMaxima(sf::Vector2f(0.f, 900.f)); //0 em x = sem limite horizontal
 }
 

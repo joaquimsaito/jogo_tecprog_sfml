@@ -14,18 +14,17 @@ namespace Entidades {
             sf::Vector2f aceleracao;
             sf::Vector2f velocidadeMaxima;
             bool noChao;
-            // NOVO: fator aplicado a velocidade.x so no quadro em que toca a Gelatina (comentario de Gelatina: "atrito que diminui a velocidade"); volta a 1 apos integrar()
             float fatorAtrito;
 
             void setAceleracao(const sf::Vector2f& a);
             void setVelocidadeMaxima(const sf::Vector2f& vm);
 
-            // soma aceleracao + gravidade a velocidade e integra a posicao (usa o dt do jogo)
             void integrar();
 
             virtual void atualizarFrame() = 0;
         public:
-            Personagem(const int vidas = 1);
+            Personagem();
+            Personagem(const int vidas);
             virtual ~Personagem();
 
             void setVelocidade(const sf::Vector2f& v);

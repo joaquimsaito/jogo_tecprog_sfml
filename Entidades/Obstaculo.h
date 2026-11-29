@@ -12,18 +12,16 @@ namespace Entidades {
         class Obstaculo : public Entidade {
         protected:
             bool danoso;
-            // NOVO: false enquanto a Plataforma esta ausente (pisca e some): nao colide nem eh desenhada.
             bool ativo;
 
         public:
-            Obstaculo(const bool pDanoso = false);
+            Obstaculo();
+            Obstaculo(const bool pDanoso);
             virtual ~Obstaculo();
 
             const bool getDanoso() const;
-            // NOVO: Gerenciador_Colisoes ignora obstaculos inativos (plataforma que sumiu faz quem esta em cima cair).
             const bool getAtivo() const;
 
-            // NOVO: unica resolucao de "impedir que atravesse" (Plataforma e Gelatina) e da colisao inimigo x obstaculo (Req. 8/9); retorna true se foi colisao lateral.
             virtual const bool bloquear(Personagens::Personagem* pPer, const bool habilitaPulo = true);
 
             virtual void executar() = 0;

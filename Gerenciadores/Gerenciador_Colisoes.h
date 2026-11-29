@@ -42,7 +42,7 @@ namespace Gerenciadores {
         Entidades::Chao* pChao; // excecao ao diagrama
 
         // NOVO: tamanho do mundo (informado pela Fase) para limitar personagens e descartar inimigos que cairam (comentario do Zlurp: "limites do mundo").
-        sf::Vector2f limitesMundo;
+        const sf::Vector2f* limitesMundo;
 
         // so DETECTA: a resolucao fica em Obstaculo::bloquear()/obstaculizar(), Jogador::colidir() e Inimigo::danificar()
         DadosColisao calcularColisaoAABB(
@@ -66,7 +66,7 @@ namespace Gerenciadores {
 
         void setJogador(Entidades::Personagens::Jogador* pJ);
         void setChao(Entidades::Chao* pC);
-        void setLimitesMundo(const sf::Vector2f& limites);
+        void setLimitesMundo(const sf::Vector2f* limites);
 
         void incluirInimigo(Entidades::Personagens::Inimigo* pi);
         void incluirObstaculo(Entidades::Obstaculos::Obstaculo* po);

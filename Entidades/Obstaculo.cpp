@@ -5,6 +5,8 @@
 
 using namespace Entidades::Obstaculos;
 
+Obstaculo::Obstaculo() : Obstaculo(false) {}
+
 Obstaculo::Obstaculo(const bool pDanoso) :
 	Entidade(),
 	danoso(pDanoso),

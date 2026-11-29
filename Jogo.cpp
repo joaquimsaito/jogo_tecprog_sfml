@@ -13,6 +13,7 @@ Jogo::Jogo() :
     pFase(nullptr),
     pMenu(nullptr) 
 {
+    srand(time(0));
     Ente::setGG(&GG);
 
     if (!GG.carregarFolha("assets/sprites.png")) {

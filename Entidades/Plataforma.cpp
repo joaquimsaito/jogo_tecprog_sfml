@@ -8,6 +8,8 @@
 
 using namespace Entidades::Obstaculos;
 
+Plataforma::Plataforma() : Plataforma(false) {}
+
 Plataforma::Plataforma(const bool metade) :
 	Obstaculo(false),
 	altura(30),
@@ -18,7 +20,7 @@ Plataforma::Plataforma(const bool metade) :
 	emCima(false)
 {
 	float largura = 240.f;
-	if (metade) largura = 120.f;
+	if (metade) largura = largura/ 2.f;
 	corpo.setSize(sf::Vector2f(largura, 37.f));
 	setFrame("plataforma");
 }

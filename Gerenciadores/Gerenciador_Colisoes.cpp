@@ -13,7 +13,7 @@ Gerenciador_Colisoes::Gerenciador_Colisoes() :
 	LOs(),
 	pJog1(nullptr),
 	pChao(nullptr),
-	limitesMundo(0.f, 0.f)
+	limitesMundo(nullptr)
 {
 }
 
@@ -22,6 +22,7 @@ Gerenciador_Colisoes::~Gerenciador_Colisoes() {
 	LOs.clear();
 	pJog1 = nullptr;
 	pChao = nullptr;
+	limitesMundo = nullptr;
 }
 
 
@@ -33,7 +34,7 @@ void Gerenciador_Colisoes::setChao(Entidades::Chao* pC) {
 	if (pC) pChao = pC;
 }
 
-void Gerenciador_Colisoes::setLimitesMundo(const sf::Vector2f& limites) {
+void Gerenciador_Colisoes::setLimitesMundo(const sf::Vector2f * limites) {
 	limitesMundo = limites;
 }
 
@@ -113,13 +114,13 @@ void Gerenciador_Colisoes::tratarColisoesInimgsObstacs() {
 }
 
 void Gerenciador_Colisoes::tratarLimitesDoMundo() {
-	if (limitesMundo.x <= 0.f) return;
+	if (!limitesMundo || limitesMundo->x <= 0.f) return;
 
 	if (pJog1) {
 		sf::Vector2f pos = pJog1->getPosicao();
 		const float larg = pJog1->getTamanho().x;
 		if (pos.x < 0.f) pos.x = 0.f;
-		else if (pos.x + larg > limitesMundo.x) pos.x = limitesMundo.x - larg;
+		else if (pos.x + larg > limitesMundo->x) pos.x = limitesMundo->x - larg;
 		pJog1->setPosicao(pos);
 	}
 
@@ -133,8 +134,8 @@ void Gerenciador_Colisoes::tratarLimitesDoMundo() {
 			pos.x = 0.f;
 			if (pInim->getVelocidade().x < 0.f) pInim->inverterDirecao();
 		}
-		else if (pos.x + larg > limitesMundo.x) {
-			pos.x = limitesMundo.x - larg;
+		else if (pos.x + larg > limitesMundo->x) {
+			pos.x = limitesMundo->x - larg;
 			if (pInim->getVelocidade().x > 0.f) pInim->inverterDirecao();
 		}
 		pInim->setPosicao(pos);
@@ -142,9 +143,10 @@ void Gerenciador_Colisoes::tratarLimitesDoMundo() {
 }
 
 void Gerenciador_Colisoes::descartarInimigosCaidos() {
+	if (!limitesMundo) return;
 	std::vector<Entidades::Personagens::Inimigo*>::iterator it = LIs.begin();
 	while (it != LIs.end()) {
-		if ((*it)->getNeutralizado() && (*it)->getPosicao().y > limitesMundo.y)
+		if ((*it)->getNeutralizado() && (*it)->getPosicao().y > limitesMundo->y)
 			it = LIs.erase(it);
 		else
 			++it;

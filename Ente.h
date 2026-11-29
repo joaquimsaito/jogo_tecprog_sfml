@@ -13,7 +13,6 @@ protected:
 	static Gerenciadores::Gerenciador_Grafico* pGG;
 	sf::Drawable* pFig;
 
-	// NOVO: dt fica no Gerenciador_Grafico (decisao 1, opcao A); Ente repassa a leitura sem exigir parametro em executar() (UML).
 	const float getDt() const;
 public:
 	Ente();

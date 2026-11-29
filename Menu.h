@@ -21,6 +21,7 @@ private:
     void confirmar();
 
 public:
+    Menu();
     Menu(Jogo* pJ);
     ~Menu();
 

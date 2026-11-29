@@ -3,6 +3,8 @@
 
 using namespace Entidades::Personagens;
 
+Bog::Bog() : Bog(1) {}
+
 Bog::Bog(const int nivelMaldade) :
 	Inimigo(nivelMaldade, 4),
 	velocidadeBase(100.f),

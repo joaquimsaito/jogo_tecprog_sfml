@@ -16,7 +16,6 @@ namespace Entidades {
 }
 
 namespace Fases {
-
     class Fase : public Ente {
     protected:
         Listas::ListaEntidades lista_ents;
@@ -37,7 +36,7 @@ namespace Fases {
 
         void criarBogs();
         void criarPlataformas();
-        void criarCenario(); // chao + obstaculos + inimigos
+        void criarCenario();
 
         virtual void criarInimigos() = 0;
         virtual void criarObstaculos() = 0;
@@ -45,12 +44,12 @@ namespace Fases {
         std::string nomeCenario;
         std::string nomeChao;
     public:
-        Fase(const std::string& cenario = "", const std::string& chao = "");
+        Fase();
+        Fase(const std::string& cenario, const std::string& chao);
         virtual ~Fase();
 
-        int sortear(const int maxEnts); //apenas o maximo, pois o minimo de entidades eh 3 pra cada classe
+        int sortear(const int maxEnts); 
 
-        // executa as entidades, resolve colisoes e desenha
         void executar();
 
         void setJogador(Entidades::Personagens::Jogador* pJ);

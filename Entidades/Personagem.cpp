@@ -4,6 +4,8 @@ using namespace Entidades::Personagens;
 
 const float Personagem::GRAVIDADE(980.f);
 
+Personagem::Personagem() : Personagem(1) {}
+
 Personagem::Personagem(const int vidas) :
 	Entidade(),
 	num_vidas(vidas),

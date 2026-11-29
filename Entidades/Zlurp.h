@@ -13,6 +13,7 @@ namespace Entidades {
 
             void atualizarFrame();
         public:
+            Zlurp();
             Zlurp(const int nivelMaldade = 1);
             ~Zlurp();
 

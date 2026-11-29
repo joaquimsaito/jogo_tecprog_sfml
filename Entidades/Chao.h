@@ -2,7 +2,6 @@
 
 #include "Entidade.h"
 
-//sim, o chao PRECISA ser entidade e nao obstaculo. Eh um requisito do projeto
 namespace Entidades {
     class Chao : public Entidade {
     private:

@@ -6,6 +6,8 @@
 
 using namespace Entidades::Obstaculos;
 
+Gelatina::Gelatina() : Gelatina(120.f) {}
+
 Gelatina::Gelatina(const float larg) :
 	Obstaculo(false),
 	largura(larg),

@@ -11,7 +11,8 @@ namespace Entidades {
 
             void atualizarFrame();
         public:
-            Bog(const int nivelMaldade = 1);
+            Bog();
+            Bog(const int nivelMaldade);
             ~Bog();
 
             void executar();

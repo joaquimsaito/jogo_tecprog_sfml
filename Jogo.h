@@ -1,4 +1,8 @@
 #pragma once
+
+#include <cstdlib>
+#include <ctime>
+
 #include "Gerenciadores/Gerenciador_Grafico.h"
 
 namespace Entidades {
@@ -17,7 +21,7 @@ class Jogo {
 private:
     Gerenciadores::Gerenciador_Grafico GG;
     Entidades::Personagens::Jogador* pJog1;
-    Fases::Fase* pFase; // fase atual (Primeira ou Segunda)
+    Fases::Fase* pFase;
     Menu* pMenu;
     
 public:
