@@ -33,7 +33,6 @@ Fase::Fase(const std::string& cenario, const std::string& chao) :
 }
 
 Fase::~Fase() {
-	//a Fase eh dona das entidades da lista (o Jogador continua sendo do Jogo)
 	pJog1 = nullptr;
 }
 
@@ -77,7 +76,7 @@ void Fase::incluirObstaculo(Obstaculo* pObs, const sf::Vector2f& pos) {
 	GC.incluirObstaculo(pObs);
 }
 
-void Fase::criarInimFaceis() {
+void Fase::criarBogs() {
 	const int quantidade = sortear(maxBogs);
 	for (int i = 0; i < quantidade; i++) {
 		Bog* pBog = new Bog(rand() % 5 + 1);

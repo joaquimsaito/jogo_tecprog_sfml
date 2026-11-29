@@ -19,7 +19,7 @@ FasePrimeira::FasePrimeira() :
 FasePrimeira::~FasePrimeira() {}
 
 
-void FasePrimeira::criarInimMedios() {
+void FasePrimeira::criarZlurps() {
 	const int quantidade = sortear(maxZlurps);
 	for (int i = 0; i < quantidade; i++) {
 		Zlurp* pZlurp = new Zlurp(rand() % 5 + 1);
@@ -29,7 +29,7 @@ void FasePrimeira::criarInimMedios() {
 	}
 }
 
-void FasePrimeira::criarObstMedios() {
+void FasePrimeira::criarGelatinas() {
 	const int quantidade = sortear(maxGelatinas);
 	for (int i = 0; i < quantidade; i++) {
 		Gelatina* pGel = new Gelatina(100.f + static_cast<float>(rand() % 81));
@@ -42,11 +42,11 @@ void FasePrimeira::criarObstMedios() {
 }
 
 void FasePrimeira::criarInimigos() {
-	criarInimFaceis();
-	criarInimMedios();
+	criarBogs();
+	criarZlurps();
 }
 
 void FasePrimeira::criarObstaculos() {
 	criarPlataformas();
-	criarObstMedios();
+	criarGelatinas();
 }

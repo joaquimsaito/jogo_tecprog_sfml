@@ -7,8 +7,11 @@ namespace Fases {
     private:
         const int maxZlurps;
         //const int maxChefoes;
+
+        const int maxEspinhos;
     protected:
-        void criarInimMedios();
+        void criarZlurps();
+        void criarEspinhos();
         //void criarGlorps();
         void criarInimigos() override;
         void criarObstaculos() override;

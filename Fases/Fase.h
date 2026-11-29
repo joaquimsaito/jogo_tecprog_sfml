@@ -35,7 +35,7 @@ namespace Fases {
         void incluirInimigo(Entidades::Personagens::Inimigo* pInim);
         void incluirObstaculo(Entidades::Obstaculos::Obstaculo* pObs, const sf::Vector2f& pos);
 
-        void criarInimFaceis();
+        void criarBogs();
         void criarPlataformas();
         void criarCenario(); // chao + obstaculos + inimigos
 

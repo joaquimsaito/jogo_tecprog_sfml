@@ -105,7 +105,7 @@ void Jogador::reiniciar(const sf::Vector2f& pos) {
 	setPosicao(pos);
 	num_vidas = 3;
 	velocidade = sf::Vector2f(0.f, 0.f);
-	invulneravel = 0.f;
+	invulneravel = 1.5f;
 	impulsoX = 0.f;
 	corpo.setFillColor(sf::Color::White);
 }

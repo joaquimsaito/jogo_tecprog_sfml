@@ -10,8 +10,8 @@ namespace Fases {
         const int maxGelatinas;
 
     protected:
-        void criarInimMedios();
-        void criarObstMedios();
+        void criarZlurps();
+        void criarGelatinas();
         void criarInimigos() override;
         void criarObstaculos() override;
 
