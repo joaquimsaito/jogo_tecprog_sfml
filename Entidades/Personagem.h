@@ -6,7 +6,7 @@ namespace Entidades {
     namespace Personagens {
         class Personagem : public Entidade {
         public:
-            static const float GRAVIDADE; //gravidade unica
+            static const float GRAVIDADE;
 
         protected:
             int num_vidas;

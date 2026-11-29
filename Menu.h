@@ -16,6 +16,10 @@ private:
     float tempoMensagem;
     sf::RectangleShape barra;
     std::vector<std::string> itens;
+    const int indiceFase1; //
+    const int indiceFase2; //
+    const int indiceJogadores; //
+    const int indiceSair; //
 
     const bool habilitado(const int indice) const;
     void confirmar();

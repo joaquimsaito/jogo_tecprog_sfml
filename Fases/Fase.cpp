@@ -11,13 +11,13 @@ using namespace Fases;
 using namespace Entidades::Personagens;
 using namespace Entidades::Obstaculos;
 
-Fase::Fase() : Fase ("", "") {}
+Fase::Fase() : Fase("", "") {}
 
 Fase::Fase(const std::string& cenario, const std::string& chao) :
 	Ente(),
 	lista_ents(),
 	GC(),
-	pJog1(nullptr),
+	jogadores(), //
 	maxBogs(4),
 	maxPlataformas(5),
 	minEnts(3),
@@ -35,18 +35,22 @@ Fase::Fase(const std::string& cenario, const std::string& chao) :
 }
 
 Fase::~Fase() {
-	pJog1 = nullptr;
+	jogadores.clear(); //
 }
 
 
-void Fase::setJogador(Jogador* pJ) {
-	pJog1 = pJ;
-	GC.setJogador(pJ);
+void Fase::incluirJogador(Jogador* pJ) { //
+	if (pJ) jogadores.push_back(pJ); //
+	GC.incluirJogador(pJ); //
 	if (pJ) {
 		posInicialJogador = sf::Vector2f(100.f, topoChao - pJ->getTamanho().y);
-		pJ->setPosicao(posInicialJogador);
+		pJ->setPosicao(posicaoInicial(jogadores.size() - 1)); //
 	}
 }
+
+sf::Vector2f Fase::posicaoInicial(const std::size_t indice) const { //
+	return sf::Vector2f(posInicialJogador.x + 60.f * static_cast<float>(indice), posInicialJogador.y); //
+} //
 
 int Fase::sortear(const int maxEnts) {
 	return minEnts + rand() % (maxEnts - minEnts + 1);
@@ -104,17 +108,18 @@ void Fase::criarCenario() {
 
 void Fase::executar() {
 	lista_ents.executar();
-	if (pJog1)
-		pJog1->executar();
+	for (std::size_t i = 0; i < jogadores.size(); i++) //
+		jogadores[i]->executar(); //
 
 	GC.executar();
 
-	if (pJog1 && !pJog1->estaVivo())
-		pJog1->reiniciar(posInicialJogador);
+	for (std::size_t i = 0; i < jogadores.size(); i++) //
+		if (!jogadores[i]->estaVivo()) //
+			jogadores[i]->reiniciar(posicaoInicial(i)); //
 
 	if (pGG) pGG->desenharCenario(nomeCenario);
 	lista_ents.desenhar();
 
-	if (pJog1)
-		pJog1->desenhar();
+	for (std::size_t i = 0; i < jogadores.size(); i++) //
+		jogadores[i]->desenhar(); //
 }

@@ -6,9 +6,11 @@ namespace Entidades {
     namespace Obstaculos {
         class Espinho : public Obstaculo {
         private:
-            const short int danosidade;
+            short int danosidade;
+
         public:
             Espinho();
+            Espinho(const short int nivelMaldade);
             ~Espinho();
 
             void executar();

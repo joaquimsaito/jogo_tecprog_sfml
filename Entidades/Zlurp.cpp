@@ -9,11 +9,11 @@ Zlurp::Zlurp(const int nivelMaldade) :
 	Inimigo(nivelMaldade, 5),
 	tamanho(68),
 	tempoParado(0.f),
-	intervaloPulo(3.f - 0.4f * nivelMaldade) //maior maldade = pula com mais frequencia
+	intervaloPulo(3.f - 0.4f * nivelMaldade)
 {
 	corpo.setSize(sf::Vector2f(70.f, static_cast<float>(tamanho)));
-	setFrame("zlurp_idle");
-	setVelocidadeMaxima(sf::Vector2f(0.f, 900.f)); //0 em x = sem limite horizontal
+	setFrame("zlurp_right");
+	setVelocidadeMaxima(sf::Vector2f(0.f, 900.f));
 }
 
 Zlurp::~Zlurp() {}
@@ -21,10 +21,10 @@ Zlurp::~Zlurp() {}
 
 void Zlurp::executar() {
 	if (neutralizado) {
-		integrar(); //neutralizado: so cai (decisao 5)
+		integrar();
 	}
 	else {
-		tempoParado += getDt(); //tempo desde o ultimo pulo
+		tempoParado += getDt();
 		mover();
 	}
 	atualizarFrame();
@@ -35,7 +35,7 @@ void Zlurp::mover() {
 	if (!direcao) velocidade.x = -80.f;
 
 	if (noChao && tempoParado >= intervaloPulo) {
-		velocidade.y = -(350.f + 40.f * nivel_maldade); //maior maldade = pulo mais alto
+		velocidade.y = -(350.f + 40.f * nivel_maldade);
 		tempoParado = 0.f;
 		noChao = false;
 	}
@@ -43,7 +43,6 @@ void Zlurp::mover() {
 }
 
 void Zlurp::danificar(Jogador* pJ) {
-	// Zlurp tira duas vidas e empurra pra tras o jogador
 	if (!pJ) return;
 
 	const float centroJogador = pJ->getPosicao().x + pJ->getTamanho().x / 2.f;

@@ -6,12 +6,16 @@
 #include "Menu.h"
 #include <SFML/Window/Keyboard.hpp>
 #include <iostream>
+#include <cstdlib>
+#include <ctime>
 
 Jogo::Jogo() :
     GG(),
     pJog1(nullptr),
+    pJog2(nullptr), //
+    doisJogadores(false), //
     pFase(nullptr),
-    pMenu(nullptr) 
+    pMenu(nullptr)
 {
     srand(time(0));
     Ente::setGG(&GG);
@@ -41,26 +45,45 @@ Jogo::~Jogo() {
     delete pJog1;
     pJog1 = nullptr;
 
+    delete pJog2; //
+    pJog2 = nullptr; //
+
     Ente::setGG(nullptr);
 }
 
 void Jogo::iniciarFase1() {
     delete pFase;
     pFase = new Fases::FasePrimeira();
-    pFase->setJogador(pJog1); // o Jogador eh do Jogo; a Fase so o conhece
-    pJog1->reiniciar(pJog1->getPosicao()); // vidas cheias e velocidade zerada ao (re)entrar na fase
+    incluirJogadores(); //
 }
 
 void Jogo::iniciarFase2() {
     delete pFase;
     pFase = new Fases::FaseSegunda();
-    pFase->setJogador(pJog1); // mesmo procedimento da Fase Primeira
-    pJog1->reiniciar(pJog1->getPosicao());
+    incluirJogadores(); //
 }
+
+void Jogo::incluirJogadores() { //
+    pFase->incluirJogador(pJog1); //
+    pJog1->reiniciar(pJog1->getPosicao()); //
+    if (doisJogadores) { //
+        if (!pJog2) pJog2 = new Entidades::Personagens::Jogador(true); //
+        pFase->incluirJogador(pJog2); //
+        pJog2->reiniciar(pJog2->getPosicao()); //
+    } //
+} //
+
+void Jogo::alternarJogadores() { //
+    doisJogadores = !doisJogadores; //
+} //
+
+const bool Jogo::getDoisJogadores() const { //
+    return doisJogadores; //
+} //
 
 void Jogo::voltarAoMenu() {
     delete pFase;
-    pFase = nullptr; // nullptr = menu aberto
+    pFase = nullptr;
     pMenu->reiniciar();
 }
 
@@ -74,9 +97,8 @@ void Jogo::executar() {
         GG.atualizarTempo();
 
         GG.limpar();
-        // NOVO: sem fase ativa o menu eh executado; com fase, ela roda e Esc volta ao menu.
         if (pFase != nullptr) {
-            pFase->executar(); // executa, resolve colisoes e desenha
+            pFase->executar();
             if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape))
                 voltarAoMenu();
         }

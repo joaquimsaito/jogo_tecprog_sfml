@@ -1,8 +1,4 @@
 #pragma once
-
-#include <cstdlib>
-#include <ctime>
-
 #include "Gerenciadores/Gerenciador_Grafico.h"
 
 namespace Entidades {
@@ -21,9 +17,12 @@ class Jogo {
 private:
     Gerenciadores::Gerenciador_Grafico GG;
     Entidades::Personagens::Jogador* pJog1;
+    Entidades::Personagens::Jogador* pJog2; //
+    bool doisJogadores; //
     Fases::Fase* pFase;
     Menu* pMenu;
-    
+    void incluirJogadores(); //
+
 public:
     Jogo();
     ~Jogo();
@@ -32,6 +31,8 @@ public:
     void iniciarFase2();
     void voltarAoMenu();
     void sair();
+    void alternarJogadores(); //
+    const bool getDoisJogadores() const; //
 
     void executar();
 };

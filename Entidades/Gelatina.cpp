@@ -25,14 +25,12 @@ const bool Gelatina::bloquear(Personagens::Personagem* pPer, const bool habilita
 }
 
 void Gelatina::executar() {
-	//executar eh diferente das demais classes: a gelatina treme (oscila a opacidade)
 	tempo += getDt();
 	const std::uint8_t alfa = static_cast<std::uint8_t>(190.f + 50.f * std::sin(tempo * 4.f));
 	corpo.setFillColor(sf::Color(255, 255, 255, alfa));
 }
 
 void Gelatina::obstaculizar(Personagens::Jogador* pJ) {
-	//a gelatina nao bloqueia: deixa o jogador mais lento e impede o pulo enquanto ele estiver sobre ela
 	if (!pJ) return;
 	pJ->setFatorAtrito(0.4f);
 	pJ->setNoChao(false);

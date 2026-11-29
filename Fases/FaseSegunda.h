@@ -5,13 +5,12 @@
 namespace Fases {
     class FaseSegunda : public Fase {
     private:
-        const int maxBogs;
-        //const int maxChefoes;
+        const int maxZlurps;
+
         const int maxEspinhos;
     protected:
-        void criarBogs();
+        void criarZlurps();
         void criarEspinhos();
-        //void criarGlorps();
         void criarInimigos() override;
         void criarObstaculos() override;
 

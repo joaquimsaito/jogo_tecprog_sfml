@@ -67,7 +67,6 @@ void Personagem::integrar() {
 	velocidade.y += (aceleracao.y + GRAVIDADE) * dt;
 	velocidade.x *= fatorAtrito;
 
-	//velocidadeMaxima com componente 0 significa "sem limite" naquele eixo
 	if (velocidadeMaxima.x > 0.f) {
 		if (velocidade.x > velocidadeMaxima.x)  velocidade.x = velocidadeMaxima.x;
 		if (velocidade.x < -velocidadeMaxima.x) velocidade.x = -velocidadeMaxima.x;
@@ -78,6 +77,6 @@ void Personagem::integrar() {
 	}
 
 	setPosicao(posicao + velocidade * dt);
-	noChao = false; // quem confirma o apoio eh o GC
+	noChao = false;
 	fatorAtrito = 1.f;
 }

@@ -71,16 +71,16 @@ const sf::Vector2u Gerenciador_Grafico::getTamanhoJanela() const {
 	return pJanela->getSize();
 }
 
-const float Gerenciador_Grafico::getDeltaTime() const { 
-	return dt; 
+const float Gerenciador_Grafico::getDeltaTime() const {
+	return dt;
 }
 
-const sf::Texture& Gerenciador_Grafico::getFolha() const { 
-	return folha; 
+const sf::Texture& Gerenciador_Grafico::getFolha() const {
+	return folha;
 }
 
-const bool Gerenciador_Grafico::getFolhaCarregada() const { 
-	return folhaCarregada; 
+const bool Gerenciador_Grafico::getFolhaCarregada() const {
+	return folhaCarregada;
 }
 
 const bool Gerenciador_Grafico::carregarFonte(const std::string& caminho) {
@@ -125,7 +125,7 @@ const bool Gerenciador_Grafico::carregarFolha(const std::string& caminho) {
 const bool Gerenciador_Grafico::carregarTextura(const std::string& nome, const std::string& arquivo) {
 	sf::Texture& textura = texturas[nome];
 	if (!textura.loadFromFile("assets/" + arquivo) && !textura.loadFromFile("../assets/" + arquivo)) {
-		texturas.erase(nome); //nao deixa entrada vazia no mapa
+		texturas.erase(nome);
 		return false;
 	}
 	return true;
@@ -148,7 +148,7 @@ void Gerenciador_Grafico::desenharCenario(const std::string& nome) {
 	const sf::Texture* pTex = getTextura(nome);
 	if (!pJanela || !pTex) return;
 
-	fundo.setTexture(pTex, true); //true: recorte = imagem inteira
+	fundo.setTexture(pTex, true);
 	const sf::Vector2u janela = pJanela->getSize();
 	fundo.setSize(sf::Vector2f(static_cast<float>(janela.x), static_cast<float>(janela.y)));
 	pJanela->draw(fundo);

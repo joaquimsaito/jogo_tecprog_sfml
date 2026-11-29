@@ -32,7 +32,6 @@ const bool Obstaculo::bloquear(Personagens::Personagem* pPer, const bool habilit
 	sf::Vector2f pos = pPer->getPosicao();
 	const sf::Vector2f tam = pPer->getTamanho();
 
-	//penetracao em cada eixo; resolve pelo eixo de menor penetracao
 	const float sobreX = std::min(pos.x + tam.x, posicao.x + tamObs.x) - std::max(pos.x, posicao.x);
 	const float sobreY = std::min(pos.y + tam.y, posicao.y + tamObs.y) - std::max(pos.y, posicao.y);
 	if (sobreX <= 0.f || sobreY <= 0.f) return false;
@@ -41,12 +40,12 @@ const bool Obstaculo::bloquear(Personagens::Personagem* pPer, const bool habilit
 	bool lateral = false;
 
 	if (sobreY < sobreX) {
-		if (pos.y + tam.y / 2.f < posicao.y + tamObs.y / 2.f) { //por cima do obstaculo
+		if (pos.y + tam.y / 2.f < posicao.y + tamObs.y / 2.f) {
 			pos.y -= sobreY;
 			if (vel.y > 0.f) vel.y = 0.f;
 			if (habilitaPulo) pPer->setNoChao(true);
 		}
-		else { //batendo a cabeca por baixo
+		else {
 			pos.y += sobreY;
 			if (vel.y < 0.f) vel.y = 0.f;
 		}

@@ -4,7 +4,7 @@
 
 using namespace Entidades::Personagens;
 
-Inimigo::Inimigo() : Inimigo(1, 1)  {}
+Inimigo::Inimigo() : Inimigo(1, 1) {}
 
 Inimigo::Inimigo(const int nivelMaldade, const int vidas) :
 	Personagem(vidas),

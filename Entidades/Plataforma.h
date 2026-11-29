@@ -14,7 +14,7 @@ namespace Entidades {
             bool emCima;
 
         public:
-            Plataforma(); 
+            Plataforma();
             Plataforma(const bool metade);
             ~Plataforma();
 

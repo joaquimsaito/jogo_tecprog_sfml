@@ -11,7 +11,7 @@ using namespace Gerenciadores;
 Gerenciador_Colisoes::Gerenciador_Colisoes() :
 	LIs(),
 	LOs(),
-	pJog1(nullptr),
+	LJs(), //
 	pChao(nullptr),
 	limitesMundo(nullptr)
 {
@@ -20,21 +20,21 @@ Gerenciador_Colisoes::Gerenciador_Colisoes() :
 Gerenciador_Colisoes::~Gerenciador_Colisoes() {
 	LIs.clear();
 	LOs.clear();
-	pJog1 = nullptr;
+	LJs.clear(); //
 	pChao = nullptr;
 	limitesMundo = nullptr;
 }
 
 
-void Gerenciador_Colisoes::setJogador(Entidades::Personagens::Jogador* pJ) {
-	if (pJ) pJog1 = pJ;
+void Gerenciador_Colisoes::incluirJogador(Entidades::Personagens::Jogador* pJ) { //
+	if (pJ) LJs.push_back(pJ); //
 }
 
 void Gerenciador_Colisoes::setChao(Entidades::Chao* pC) {
 	if (pC) pChao = pC;
 }
 
-void Gerenciador_Colisoes::setLimitesMundo(const sf::Vector2f * limites) {
+void Gerenciador_Colisoes::setLimitesMundo(const sf::Vector2f* limites) {
 	limitesMundo = limites;
 }
 
@@ -76,26 +76,24 @@ void Gerenciador_Colisoes::pousarNoChao(Entidades::Personagens::Personagem* pPer
 	pPer->setNoChao(true);
 }
 
-void Gerenciador_Colisoes::tratarColisoesJogsObstacs() {
-	//...a colisao deve ser tratada em obstacularizar!
-	if (!pJog1) return;
+void Gerenciador_Colisoes::tratarColisoesJogsObstacs(Entidades::Personagens::Jogador* pJog) { //
+	if (!pJog) return; //
 
 	for (std::list<Entidades::Obstaculos::Obstaculo*>::iterator it = LOs.begin(); it != LOs.end(); ++it) {
 		Entidades::Obstaculos::Obstaculo* pObs = *it;
-		if (pObs && pObs->getAtivo() && calcularColisaoAABB(pJog1, pObs).houveColisao)
-			pObs->obstaculizar(pJog1);
+		if (pObs && pObs->getAtivo() && calcularColisaoAABB(pJog, pObs).houveColisao) //
+			pObs->obstaculizar(pJog); //
 	}
 }
 
-void Gerenciador_Colisoes::tratarColisoesJogsInimgs() {
-	//...a colisao deve ser tratada em colidir (pisao) e em danificar (dano)!
-	if (!pJog1) return;
+void Gerenciador_Colisoes::tratarColisoesJogsInimgs(Entidades::Personagens::Jogador* pJog) { //
+	if (!pJog) return; //
 
 	for (std::vector<Entidades::Personagens::Inimigo*>::iterator it = LIs.begin(); it != LIs.end(); ++it) {
 		Entidades::Personagens::Inimigo* pInim = *it;
 		if (!pInim || pInim->getNeutralizado()) continue;
-		if (calcularColisaoAABB(pJog1, pInim).houveColisao)
-			pJog1->colidir(pInim);
+		if (calcularColisaoAABB(pJog, pInim).houveColisao) //
+			pJog->colidir(pInim); //
 	}
 }
 
@@ -107,7 +105,7 @@ void Gerenciador_Colisoes::tratarColisoesInimgsObstacs() {
 		for (std::list<Entidades::Obstaculos::Obstaculo*>::iterator ito = LOs.begin(); ito != LOs.end(); ++ito) {
 			Entidades::Obstaculos::Obstaculo* pObs = *ito;
 			if (pObs && pObs->getAtivo() && pInim->getVelocidade().y >= 0.f && calcularColisaoAABB(pInim, pObs).houveColisao) {
-				if (pObs->bloquear(pInim)) pInim->inverterDirecao(); //so a colisao lateral inverte o sentido
+				if (pObs->bloquear(pInim)) pInim->inverterDirecao();
 			}
 		}
 	}
@@ -116,12 +114,13 @@ void Gerenciador_Colisoes::tratarColisoesInimgsObstacs() {
 void Gerenciador_Colisoes::tratarLimitesDoMundo() {
 	if (!limitesMundo || limitesMundo->x <= 0.f) return;
 
-	if (pJog1) {
-		sf::Vector2f pos = pJog1->getPosicao();
-		const float larg = pJog1->getTamanho().x;
+	for (std::vector<Entidades::Personagens::Jogador*>::iterator itj = LJs.begin(); itj != LJs.end(); ++itj) { //
+		Entidades::Personagens::Jogador* pJog = *itj; //
+		sf::Vector2f pos = pJog->getPosicao(); //
+		const float larg = pJog->getTamanho().x; //
 		if (pos.x < 0.f) pos.x = 0.f;
 		else if (pos.x + larg > limitesMundo->x) pos.x = limitesMundo->x - larg;
-		pJog1->setPosicao(pos);
+		pJog->setPosicao(pos); //
 	}
 
 	for (std::vector<Entidades::Personagens::Inimigo*>::iterator it = LIs.begin(); it != LIs.end(); ++it) {
@@ -162,14 +161,17 @@ void Gerenciador_Colisoes::incluirObstaculo(Entidades::Obstaculos::Obstaculo* po
 }
 
 void Gerenciador_Colisoes::executar() {
-	pousarNoChao(pJog1);
+	for (std::vector<Entidades::Personagens::Jogador*>::iterator itj = LJs.begin(); itj != LJs.end(); ++itj) //
+		pousarNoChao(*itj); //
 	for (std::vector<Entidades::Personagens::Inimigo*>::iterator it = LIs.begin(); it != LIs.end(); ++it) {
 		if (*it && !(*it)->getNeutralizado()) pousarNoChao(*it);
 	}
 
-	tratarColisoesJogsObstacs();
+	for (std::vector<Entidades::Personagens::Jogador*>::iterator itj = LJs.begin(); itj != LJs.end(); ++itj) //
+		tratarColisoesJogsObstacs(*itj); //
 	tratarColisoesInimgsObstacs();
-	tratarColisoesJogsInimgs();
+	for (std::vector<Entidades::Personagens::Jogador*>::iterator itj = LJs.begin(); itj != LJs.end(); ++itj) //
+		tratarColisoesJogsInimgs(*itj); //
 	tratarLimitesDoMundo();
 	descartarInimigosCaidos();
 }

@@ -11,12 +11,15 @@ namespace Entidades {
             float invulneravel;
             int pontos;
             float impulsoX;
+            bool segundo; //
+            std::string prefixo; //
 
             void processarEntrada();
 
             void atualizarFrame();
         public:
             Jogador();
+            Jogador(const bool seg); //
             ~Jogador();
 
             const int getPontos() const;

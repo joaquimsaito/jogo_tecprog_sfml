@@ -6,7 +6,7 @@
 
 #include <SFML/Window/Keyboard.hpp>
 
-Menu::Menu(): Menu(nullptr) {}
+Menu::Menu() : Menu(nullptr) {}
 
 Menu::Menu(Jogo* pJ) :
 	Ente(),
@@ -15,16 +15,20 @@ Menu::Menu(Jogo* pJ) :
 	atraso(0.3f),
 	tempoMensagem(0.f),
 	barra(),
-	itens()
+	itens(), //
+	indiceFase1(0), //
+	indiceFase2(1), //
+	indiceJogadores(2), //
+	indiceSair(4) //
 {
 	itens.push_back("Fase 1");
 	itens.push_back("Fase 2");
-	itens.push_back("Jogadores: 1 (2 em breve)");
+	itens.push_back("Jogadores: 1"); //
 	itens.push_back("Ranking (em breve)");
 	itens.push_back("Sair");
 
 	barra.setFillColor(sf::Color(70, 70, 110));
-	pFig = &barra; // Ente::desenhar() desenha a barra de destaque
+	pFig = &barra;
 
 	if (pGG) {
 		if (!pGG->carregarFonte("assets/fonte.ttf")) {
@@ -41,23 +45,28 @@ Menu::~Menu() {
 
 
 const bool Menu::habilitado(const int indice) const {
-	return indice == 0 || indice == 1 || indice == 4;
+	return indice == indiceFase1 || indice == indiceFase2 || indice == indiceJogadores || indice == indiceSair; //
 }
 
 void Menu::confirmar() {
 	if (!pJogo) return;
 
-	if (opcao == 0) {
+	if (opcao == indiceFase1) { //
 		pJogo->iniciarFase1();
 	}
-	else if (opcao == 1) {
+	else if (opcao == indiceFase2) { //
 		pJogo->iniciarFase2();
 	}
-	else if (opcao == 4) {
+	else if (opcao == indiceJogadores) { //
+		pJogo->alternarJogadores(); //
+		if (pJogo->getDoisJogadores()) itens[indiceJogadores] = "Jogadores: 2"; //
+		else itens[indiceJogadores] = "Jogadores: 1"; //
+	} //
+	else if (opcao == indiceSair) { //
 		pJogo->sair();
 	}
 	else {
-		tempoMensagem = 2.f; // opcao ainda nao implementada
+		tempoMensagem = 2.f;
 	}
 }
 
@@ -90,13 +99,12 @@ void Menu::executar() {
 		else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Enter)) {
 			atraso = 0.18f;
 			confirmar();
-			return; // a opcao pode ter trocado a tela (fase iniciada ou janela fechada)
+			return;
 		}
 	}
 
 	if (!pGG) return;
 
-	// desenho: titulo, itens (com a barra atras do selecionado), aviso e ajuda
 	const sf::Vector2u janela = pGG->getTamanhoJanela();
 	const float largura = static_cast<float>(janela.x);
 	const float altura = static_cast<float>(janela.y);
@@ -122,7 +130,7 @@ void Menu::executar() {
 	}
 
 	if (tempoMensagem > 0.f)
-		pGG->desenharTexto("Indisponivel por enquanto: somente a Fase 1 funciona.", sf::Vector2f(xItens - 60.f, altura * 0.82f), 24, sf::Color(255, 150, 60));
+		pGG->desenharTexto("Indisponivel por enquanto.", sf::Vector2f(xItens - 60.f, altura * 0.82f), 24, sf::Color(255, 150, 60)); //
 
 	pGG->desenharTexto("Setas ou W/S: mover   Enter: escolher   Esc (na fase): voltar ao menu", sf::Vector2f(xItens - 140.f, altura * 0.92f), 20, sf::Color(170, 170, 190));
 }

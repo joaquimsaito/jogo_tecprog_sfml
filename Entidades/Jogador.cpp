@@ -6,14 +6,19 @@
 
 using namespace Entidades::Personagens;
 
-Jogador::Jogador() :
+Jogador::Jogador() : Jogador(false) {} //
+
+Jogador::Jogador(const bool seg) : //
 	Personagem(4),
 	invulneravel(0.f),
 	pontos(0),
-	impulsoX(0.f)
+	impulsoX(0.f), //
+	segundo(seg), //
+	prefixo("jogador1_") //
 {
 	corpo.setSize(sf::Vector2f(58.f, 78.f));
-	setFrame("jogador1_right");
+	if (segundo) prefixo = "jogador2_"; //
+	setFrame(prefixo + "right"); //
 	setVelocidadeMaxima(sf::Vector2f(300.f, 900.f));
 }
 
@@ -27,23 +32,33 @@ const int Jogador::getPontos() const {
 void Jogador::processarEntrada() {
 	velocidade.x = 0.f;
 
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A) ||
-		sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left)) {
+	bool esquerda = false; //
+	bool direita = false; //
+	bool pulo = false; //
+	if (segundo) { //
+		esquerda = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left); //
+		direita = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right); //
+		pulo = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up); //
+	} //
+	else { //
+		esquerda = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A); //
+		direita = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D); //
+		pulo = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W); //
+	} //
+
+	if (esquerda) { //
 		velocidade.x = -250.f;
 	}
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D) ||
-		sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right)) {
+	if (direita) { //
 		velocidade.x = 250.f;
 	}
 
-	if ((sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space) ||
-		sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W) ||
-		sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up)) && noChao) {
+	if (pulo && noChao) { //
 		velocidade.y = -600.f;
 		noChao = false;
 	}
 
-	velocidade.x += impulsoX; //empurrao recebido de um inimigo (0 na maior parte do tempo)
+	velocidade.x += impulsoX;
 }
 
 void Jogador::executar() {
@@ -54,7 +69,7 @@ void Jogador::executar() {
 			invulneravel = 0.f;
 
 		const bool claro = (invulneravel > 0.f) && (static_cast<int>(invulneravel * 10.f) % 2 == 0);
-		if (claro) corpo.setFillColor(sf::Color(255, 255, 255, 110)); //invulneravel: sprite semitransparente
+		if (claro) corpo.setFillColor(sf::Color(255, 255, 255, 110));
 		else corpo.setFillColor(sf::Color::White);
 	}
 	atualizarFrame();
@@ -64,20 +79,19 @@ void Jogador::mover() {
 	processarEntrada();
 	integrar();
 
-	impulsoX -= impulsoX * 4.f * getDt(); //o empurrao se dissipa em ~0,25 s
+	impulsoX -= impulsoX * 4.f * getDt();
 	if (std::fabs(impulsoX) < 5.f) impulsoX = 0.f;
 }
 
 void Jogador::colidir(Inimigo* pIn) {
 	if (!pIn || pIn->getNeutralizado()) return;
 
-	//pisao (decisao 5): jogador caindo e com os pes na metade de cima do inimigo
 	const float pes = posicao.y + getTamanho().y;
 	const float penetracao = pes - pIn->getPosicao().y;
 
 	if (velocidade.y > 0.f && penetracao <= pIn->getTamanho().y / 2.f) {
 		sf::Vector2f pos = posicao;
-		pos.y = pIn->getPosicao().y - getTamanho().y; //fica em cima do inimigo, sem sobrepor (evita contar como dano no quadro seguinte)
+		pos.y = pIn->getPosicao().y - getTamanho().y;
 		setPosicao(pos);
 		velocidade.y = -350.f;
 		noChao = true;
@@ -97,7 +111,7 @@ void Jogador::sofrerDano(const int dano, const float empurrao) {
 	if (num_vidas < 0) num_vidas = 0;
 	if (pontos > 0) --(*this);
 	invulneravel = 1.5f;
-	velocidade.y = -300.f; //impulso
+	velocidade.y = -300.f;
 	impulsoX = empurrao;
 }
 
@@ -111,8 +125,8 @@ void Jogador::reiniciar(const sf::Vector2f& pos) {
 }
 
 void Jogador::atualizarFrame() {
-	if (!estaVivo()) setFrame("jogador1_dead");
-	else if (velocidade.x > 0.f) setFrame("jogador1_right");
-	else if (velocidade.x < 0.f) setFrame("jogador1_left");
-	else setFrame("jogador1_idle");
+	if (!estaVivo()) setFrame(prefixo + "dead"); //
+	else if (velocidade.x > 0.f) setFrame(prefixo + "right"); //
+	else if (velocidade.x < 0.f) setFrame(prefixo + "left"); //
+	else setFrame(prefixo + "idle"); //
 }
