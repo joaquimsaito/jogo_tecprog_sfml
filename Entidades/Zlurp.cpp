@@ -4,7 +4,7 @@
 using namespace Entidades::Personagens;
 
 Zlurp::Zlurp(const int nivelMaldade) :
-	Inimigo(nivelMaldade, 6),
+	Inimigo(nivelMaldade, 5),
 	tamanho(68),
 	tempoParado(0.f),
 	intervaloPulo(3.f - 0.4f * nivelMaldade) //maior maldade = pula com mais frequencia

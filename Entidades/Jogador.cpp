@@ -7,7 +7,7 @@
 using namespace Entidades::Personagens;
 
 Jogador::Jogador() :
-	Personagem(3),
+	Personagem(4),
 	invulneravel(0.f),
 	pontos(0),
 	impulsoX(0.f)

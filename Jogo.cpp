@@ -2,6 +2,7 @@
 #include "Ente.h"
 #include "Entidades/Jogador.h"
 #include "Fases/FasePrimeira.h"
+#include "Fases/FaseSegunda.h"
 #include "Menu.h"
 #include <SFML/Window/Keyboard.hpp>
 #include <iostream>
@@ -47,6 +48,13 @@ void Jogo::iniciarFase1() {
     pFase = new Fases::FasePrimeira();
     pFase->setJogador(pJog1); // o Jogador eh do Jogo; a Fase so o conhece
     pJog1->reiniciar(pJog1->getPosicao()); // vidas cheias e velocidade zerada ao (re)entrar na fase
+}
+
+void Jogo::iniciarFase2() {
+    delete pFase;
+    pFase = new Fases::FaseSegunda();
+    pFase->setJogador(pJog1); // mesmo procedimento da Fase Primeira
+    pJog1->reiniciar(pJog1->getPosicao());
 }
 
 void Jogo::voltarAoMenu() {

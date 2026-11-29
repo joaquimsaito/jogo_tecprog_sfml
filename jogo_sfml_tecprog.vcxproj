@@ -151,6 +151,7 @@
     <ClInclude Include="Entidades\Zlurp.h" />
     <ClInclude Include="Fases\Fase.h" />
     <ClInclude Include="Fases\FasePrimeira.h" />
+    <ClInclude Include="Fases\FaseSegunda.h" />
     <ClInclude Include="Gerenciadores\Gerenciador_Colisoes.h" />
     <ClInclude Include="Gerenciadores\Gerenciador_Grafico.h" />
     <ClInclude Include="Entidades\Jogador.h" />
@@ -172,6 +173,7 @@
     <ClCompile Include="Entidades\Zlurp.cpp" />
     <ClCompile Include="Fases\Fase.cpp" />
     <ClCompile Include="Fases\FasePrimeira.cpp" />
+    <ClCompile Include="Fases\FaseSegunda.cpp" />
     <ClCompile Include="Gerenciadores\Gerenciador_Colisoes.cpp" />
     <ClCompile Include="Gerenciadores\Gerenciador_Grafico.cpp" />
     <ClCompile Include="Entidades\Jogador.cpp" />

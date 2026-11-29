@@ -16,7 +16,7 @@ Menu::Menu(Jogo* pJ) :
 	itens()
 {
 	itens.push_back("Fase 1");
-	itens.push_back("Fase 2 (em breve)");
+	itens.push_back("Fase 2");
 	itens.push_back("Jogadores: 1 (2 em breve)");
 	itens.push_back("Ranking (em breve)");
 	itens.push_back("Sair");
@@ -39,7 +39,7 @@ Menu::~Menu() {
 
 
 const bool Menu::habilitado(const int indice) const {
-	return indice == 0 || indice == 4;
+	return indice == 0 || indice == 1 || indice == 4;
 }
 
 void Menu::confirmar() {
@@ -47,6 +47,9 @@ void Menu::confirmar() {
 
 	if (opcao == 0) {
 		pJogo->iniciarFase1();
+	}
+	else if (opcao == 1) {
+		pJogo->iniciarFase2();
 	}
 	else if (opcao == 4) {
 		pJogo->sair();
