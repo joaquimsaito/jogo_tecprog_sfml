@@ -8,6 +8,8 @@ namespace Entidades {
         private:
             const float velocidadeBase;
             const float passo;
+
+            void atualizarFrame();
         public:
             Bog(const int nivelMaldade = 1);
             ~Bog();

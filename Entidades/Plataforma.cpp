@@ -18,17 +18,14 @@ Plataforma::Plataforma(const bool metade) :
 {
 	float largura = 200.f;
 	if (metade) largura = 100.f;
-	corpo.setSize(sf::Vector2f(largura, static_cast<float>(altura)));
-	corpo.setFillColor(sf::Color::White);
+	corpo.setSize(sf::Vector2f(sf::Vector2f(largura * 0.9f, largura * 0.9f * 96.f / 352.f)));
+	setFrame("plataforma");
 }
 
 Plataforma::~Plataforma() {}
 
 
 void Plataforma::executar() {
-	//executar eh diferente das demais classes: roda o ciclo de piscar, sumir e reaparecer
-	//obstaculizar so marca o contato (quem pisa); o sorteio e os tempos ficam aqui
-
 	if (contato && !emCima) {
 		emCima = true;
 		if (ativo && !piscando && rand() % 100 < 20) {
@@ -58,7 +55,8 @@ void Plataforma::executar() {
 	//a entidade eh desenhada pela lista; o piscar/sumir eh feito pela opacidade do corpo
 	int alfa = 0;
 	if (ativo) alfa = 255;
-	if (piscando && (static_cast<int>(tempoPiscando / 0.15f) % 2) != 0) alfa = 0;
+	if (piscando && (static_cast<int>(tempoPiscando / 0.15f) % 2) != 0) setFrame("plataforma_piscando");
+	else setFrame("plataforma");
 	corpo.setFillColor(sf::Color(255, 255, 255, static_cast<std::uint8_t>(alfa)));
 }
 

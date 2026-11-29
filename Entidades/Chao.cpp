@@ -4,7 +4,7 @@ using namespace Entidades;
 
 Chao::Chao() :
 	Entidade(),
-	espessura(80.f)
+	espessura(72.f)
 {
 	corpo.setFillColor(sf::Color(90, 60, 40));
 }

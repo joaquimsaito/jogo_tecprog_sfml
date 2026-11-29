@@ -23,13 +23,13 @@ namespace Entidades {
             // soma aceleracao + gravidade a velocidade e integra a posicao (usa o dt do jogo)
             void integrar();
 
+            virtual void atualizarFrame() = 0;
         public:
             Personagem(const int vidas = 1);
             virtual ~Personagem();
 
             void setVelocidade(const sf::Vector2f& v);
             void setNoChao(const bool c);
-            // NOVO: Gelatina::obstaculizar() reduz a velocidade sem acessar atributos protegidos (substitui Jogador::reduzirVelocidade).
             void setFatorAtrito(const float f);
 
             const int getNumVidas() const;

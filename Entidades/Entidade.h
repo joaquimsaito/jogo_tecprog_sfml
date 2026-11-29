@@ -2,14 +2,16 @@
 
 #include <SFML/Graphics.hpp>
 #include "../Ente.h"
+#include<string>
 
 namespace Entidades {
     class Entidade : public Ente {
     protected:
-        sf::RectangleShape corpo; // provisorio: sera substituido por sprite
+        sf::RectangleShape corpo;
         sf::Vector2f posicao;
 
         void setCorpo(const sf::RectangleShape& c);
+        void setFrame(const std::string& nome);
     public:
         Entidade();
         virtual ~Entidade();

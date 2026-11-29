@@ -12,8 +12,8 @@ Jogador::Jogador() :
 	pontos(0),
 	impulsoX(0.f)
 {
-	corpo.setSize(sf::Vector2f(40.f, 60.f));
-	corpo.setFillColor(sf::Color::Green);
+	corpo.setSize(sf::Vector2f(47.f, 54.f));
+	setFrame("jogador1_right");
 	setVelocidadeMaxima(sf::Vector2f(300.f, 900.f));
 }
 
@@ -54,9 +54,10 @@ void Jogador::executar() {
 			invulneravel = 0.f;
 
 		const bool claro = (invulneravel > 0.f) && (static_cast<int>(invulneravel * 10.f) % 2 == 0);
-		if (claro) corpo.setFillColor(sf::Color(170, 255, 170));
-		else corpo.setFillColor(sf::Color::Green);
+		if (claro) corpo.setFillColor(sf::Color(255, 255, 255, 110)); //invulneravel: sprite semitransparente
+		else corpo.setFillColor(sf::Color::White);
 	}
+	atualizarFrame();
 }
 
 void Jogador::mover() {
@@ -106,5 +107,12 @@ void Jogador::reiniciar(const sf::Vector2f& pos) {
 	velocidade = sf::Vector2f(0.f, 0.f);
 	invulneravel = 0.f;
 	impulsoX = 0.f;
-	corpo.setFillColor(sf::Color::Green);
+	corpo.setFillColor(sf::Color::White);
+}
+
+void Jogador::atualizarFrame() {
+	if (!estaVivo()) setFrame("jogador1_dead");
+	else if (velocidade.x > 0.f) setFrame("jogador1_right");
+	else if (velocidade.x < 0.f) setFrame("jogador1_left");
+	else setFrame("jogador1_idle");
 }

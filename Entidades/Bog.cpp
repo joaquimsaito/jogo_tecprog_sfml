@@ -8,9 +8,8 @@ Bog::Bog(const int nivelMaldade) :
 	velocidadeBase(100.f),
 	passo(15.f)
 {
-	corpo.setSize(sf::Vector2f(30.f, 50.f));
-	corpo.setFillColor(sf::Color::Red);
-	//velocidade = base (100) + nivelMaldade * passo (15): o nivel de maldade varia a velocidade do inimigo
+	corpo.setSize(sf::Vector2f(62.f, 45.f));
+	setFrame("bog_right");
 	setVelocidadeMaxima(sf::Vector2f(velocidadeBase + nivelMaldade * passo, 900.f));
 }
 
@@ -18,8 +17,9 @@ Bog::~Bog() {}
 
 
 void Bog::executar() {
-	if (neutralizado) integrar(); //neutralizado: so cai (decisao 5)
+	if (neutralizado) integrar();
 	else mover();
+	atualizarFrame();
 }
 
 void Bog::mover() {
@@ -35,4 +35,10 @@ void Bog::mover() {
 
 void Bog::danificar(Jogador* pJ) {
 	if (pJ) pJ->sofrerDano(1);
+}
+
+void Bog::atualizarFrame() {
+	if (neutralizado) setFrame("bog_dead");
+	else if (direcao) setFrame("bog_right");
+	else setFrame("bog_left");
 }

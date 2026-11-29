@@ -40,7 +40,6 @@ const bool Inimigo::neutralizar() {
 		num_vidas = 0;
 		neutralizado = true;
 		velocidade.x = 0.f;
-		corpo.setFillColor(sf::Color(120, 120, 120));
 	}
 	return neutralizado;
 }

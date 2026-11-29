@@ -5,12 +5,12 @@ using namespace Entidades::Personagens;
 
 Zlurp::Zlurp(const int nivelMaldade) :
 	Inimigo(nivelMaldade, 6),
-	tamanho(70),
+	tamanho(63),
 	tempoParado(0.f),
 	intervaloPulo(3.f - 0.4f * nivelMaldade) //maior maldade = pula com mais frequencia
 {
-	corpo.setSize(sf::Vector2f(50.f, static_cast<float>(tamanho)));
-	corpo.setFillColor(sf::Color::Yellow);
+	corpo.setSize(sf::Vector2f(91.f, static_cast<float>(tamanho)));
+	setFrame("zlurp_right");
 	setVelocidadeMaxima(sf::Vector2f(0.f, 900.f)); //0 em x = sem limite horizontal
 }
 
@@ -25,6 +25,7 @@ void Zlurp::executar() {
 		tempoParado += getDt(); //tempo desde o ultimo pulo
 		mover();
 	}
+	atualizarFrame();
 }
 
 void Zlurp::mover() {
@@ -48,4 +49,10 @@ void Zlurp::danificar(Jogador* pJ) {
 	float empurrao = 300.f;
 	if (centroJogador < centroZlurp) empurrao = -300.f;
 	pJ->sofrerDano(2, empurrao);
+}
+
+void Zlurp::atualizarFrame() {
+	if (neutralizado) setFrame("zlurp_dead");
+	else if (direcao) setFrame("zlurp_right");
+	else setFrame("zlurp_left");
 }

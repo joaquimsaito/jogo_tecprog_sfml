@@ -4,6 +4,7 @@
 #include "Fases/FasePrimeira.h"
 #include "Menu.h"
 #include <SFML/Window/Keyboard.hpp>
+#include <iostream>
 
 Jogo::Jogo() :
     GG(),
@@ -12,6 +13,12 @@ Jogo::Jogo() :
     pMenu(nullptr) 
 {
     Ente::setGG(&GG);
+
+    if (!GG.carregarFolha("assets/sprites.png")) {
+        if (!GG.carregarFolha("../assets/sprites.png")) {
+            std::cerr << "Folha de sprites nao encontrada (assets/sprites.png); usando retangulos." << std::endl;
+        }
+    }
 
     pJog1 = new Entidades::Personagens::Jogador();
     pMenu = new Menu(this);
