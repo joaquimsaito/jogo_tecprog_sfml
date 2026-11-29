@@ -5,11 +5,11 @@ using namespace Entidades::Personagens;
 
 Zlurp::Zlurp(const int nivelMaldade) :
 	Inimigo(nivelMaldade, 6),
-	tamanho(63),
+	tamanho(68),
 	tempoParado(0.f),
 	intervaloPulo(3.f - 0.4f * nivelMaldade) //maior maldade = pula com mais frequencia
 {
-	corpo.setSize(sf::Vector2f(91.f, static_cast<float>(tamanho)));
+	corpo.setSize(sf::Vector2f(70.f, static_cast<float>(tamanho)));
 	setFrame("zlurp_right");
 	setVelocidadeMaxima(sf::Vector2f(0.f, 900.f)); //0 em x = sem limite horizontal
 }
@@ -33,7 +33,7 @@ void Zlurp::mover() {
 	if (!direcao) velocidade.x = -80.f;
 
 	if (noChao && tempoParado >= intervaloPulo) {
-		velocidade.y = -(350.f + 60.f * nivel_maldade); //maior maldade = pulo mais alto
+		velocidade.y = -(350.f + 40.f * nivel_maldade); //maior maldade = pulo mais alto
 		tempoParado = 0.f;
 		noChao = false;
 	}

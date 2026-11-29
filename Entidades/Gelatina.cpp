@@ -11,7 +11,7 @@ Gelatina::Gelatina(const float larg) :
 	largura(larg),
 	tempo(0.f)
 {
-	corpo.setSize(sf::Vector2f(largura * 0.9f, largura * 0.9f * 52.f / 264.f));
+	corpo.setSize(sf::Vector2f(largura * 0.9f, largura * 0.9f * 44.f / 264.f));
 	setFrame("gelatina");
 }
 

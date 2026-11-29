@@ -12,7 +12,7 @@ Jogador::Jogador() :
 	pontos(0),
 	impulsoX(0.f)
 {
-	corpo.setSize(sf::Vector2f(47.f, 54.f));
+	corpo.setSize(sf::Vector2f(58.f, 78.f));
 	setFrame("jogador1_right");
 	setVelocidadeMaxima(sf::Vector2f(300.f, 900.f));
 }

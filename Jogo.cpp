@@ -20,6 +20,11 @@ Jogo::Jogo() :
         }
     }
 
+    GG.carregarTextura("cenario1", "cenario.png");
+    GG.carregarTextura("cenario2", "cenario2.png");
+    GG.carregarTextura("chao1", "chao.png");
+    GG.carregarTextura("chao2", "chao2.png");
+
     pJog1 = new Entidades::Personagens::Jogador();
     pMenu = new Menu(this);
 }

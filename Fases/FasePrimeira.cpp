@@ -9,7 +9,7 @@ using namespace Entidades::Personagens;
 using namespace Entidades::Obstaculos;
 
 FasePrimeira::FasePrimeira() :
-	Fase(),
+	Fase("cenario1", "chao1"),
 	maxZlurps(4),
 	maxGelatinas(4)
 {

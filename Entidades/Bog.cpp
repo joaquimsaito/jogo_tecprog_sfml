@@ -8,7 +8,7 @@ Bog::Bog(const int nivelMaldade) :
 	velocidadeBase(100.f),
 	passo(15.f)
 {
-	corpo.setSize(sf::Vector2f(62.f, 45.f));
+	corpo.setSize(sf::Vector2f(44.f, 34.f));
 	setFrame("bog_right");
 	setVelocidadeMaxima(sf::Vector2f(velocidadeBase + nivelMaldade * passo, 900.f));
 }

@@ -11,7 +11,7 @@ using namespace Fases;
 using namespace Entidades::Personagens;
 using namespace Entidades::Obstaculos;
 
-Fase::Fase() :
+Fase::Fase(const std::string& cenario, const std::string& chao) :
 	Ente(),
 	lista_ents(),
 	GC(),
@@ -21,7 +21,9 @@ Fase::Fase() :
 	minEnts(3),
 	tamanhoMundo(1280.f, 720.f),
 	posInicialJogador(100.f, 100.f),
-	topoChao(0.f)
+	topoChao(0.f),
+	nomeCenario(cenario),
+	nomeChao(chao)
 {
 	if (pGG) {
 		const sf::Vector2u janela = pGG->getTamanhoJanela();
@@ -52,6 +54,7 @@ int Fase::sortear(const int maxEnts) {
 void Fase::criarChao() {
 	Entidades::Chao* pChao = new Entidades::Chao();
 	pChao->ajustarAoMundo(tamanhoMundo);
+	pChao->setTextura(nomeChao);
 	topoChao = pChao->getPosicao().y;
 	lista_ents.incluir(pChao);
 	GC.setChao(pChao);
@@ -91,7 +94,7 @@ void Fase::criarPlataformas() {
 		//... posicao onde serao colocados e
 		//inclusao na lista de entidades
 		const float x = (i + 1) * tamanhoMundo.x / (quantidade + 1) - pPlat->getTamanho().x / 2.f;
-		const float y = topoChao - 140.f - (i % 2) * 130.f; //dois andares, alcancaveis pelo pulo (~183 px)
+		const float y = topoChao - 160.f - (i % 2) * 150.f;
 		incluirObstaculo(pPlat, sf::Vector2f(x, y));
 	}
 }
@@ -114,7 +117,9 @@ void Fase::executar() {
 	if (pJog1 && !pJog1->estaVivo())
 		pJog1->reiniciar(posInicialJogador);
 
+	if (pGG) pGG->desenharCenario(nomeCenario); //fundo primeiro, as entidades por cima
 	lista_ents.desenhar();
+
 	if (pJog1)
 		pJog1->desenhar(); // por ultimo: fica por cima
 }

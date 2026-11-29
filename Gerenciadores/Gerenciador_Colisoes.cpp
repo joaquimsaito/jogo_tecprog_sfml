@@ -105,7 +105,7 @@ void Gerenciador_Colisoes::tratarColisoesInimgsObstacs() {
 
 		for (std::list<Entidades::Obstaculos::Obstaculo*>::iterator ito = LOs.begin(); ito != LOs.end(); ++ito) {
 			Entidades::Obstaculos::Obstaculo* pObs = *ito;
-			if (pObs && pObs->getAtivo() && calcularColisaoAABB(pInim, pObs).houveColisao) {
+			if (pObs && pObs->getAtivo() && pInim->getVelocidade().y >= 0.f && calcularColisaoAABB(pInim, pObs).houveColisao) {
 				if (pObs->bloquear(pInim)) pInim->inverterDirecao(); //so a colisao lateral inverte o sentido
 			}
 		}

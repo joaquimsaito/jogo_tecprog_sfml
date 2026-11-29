@@ -8,16 +8,18 @@ using namespace Gerenciadores;
 
 Gerenciador_Grafico::Gerenciador_Grafico() :
 	pJanela(new sf::RenderWindow(
-		sf::VideoMode::getDesktopMode(),
+		sf::VideoMode(sf::Vector2u(1280u, 720u)),
 		"Jogo++",
-		sf::State::Fullscreen)),
+		sf::State::Windowed)),
 	relogio(),
 	dt(0.f),
 	fonte(),
 	fonteCarregada(false),
 	folha(),
 	folhaCarregada(false),
-	frames()
+	frames(),
+	texturas(),
+	fundo()
 {
 	pJanela->setFramerateLimit(60);
 }
@@ -90,35 +92,70 @@ const bool Gerenciador_Grafico::carregarFolha(const std::string& caminho) {
 	folhaCarregada = folha.loadFromFile(caminho);
 	if (!folhaCarregada) return false;
 
-	registrarFrame("bog_right", 140, 12, 104, 76);
-	registrarFrame("bog_idle", 524, 12, 104, 76);
-	registrarFrame("bog_left", 908, 12, 104, 76);
-	registrarFrame("bog_dead", 1292, 12, 104, 76);
-	registrarFrame("zlurp_right", 88, 120, 208, 144);
-	registrarFrame("zlurp_idle", 472, 112, 208, 152);
-	registrarFrame("zlurp_left", 856, 120, 208, 144);
-	registrarFrame("zlurp_dead", 1240, 112, 208, 152);
-	registrarFrame("jogador1_right", 124, 576, 136, 156);
-	registrarFrame("jogador1_idle", 508, 576, 136, 156);
-	registrarFrame("jogador1_left", 892, 576, 136, 156);
-	registrarFrame("jogador1_dead", 1276, 576, 136, 156);
-	registrarFrame("plataforma", 12, 936, 352, 96);
-	registrarFrame("plataforma_piscando", 388, 936, 352, 96);
-	registrarFrame("gelatina", 764, 980, 264, 52);
+	registrarFrame("bog_right", 140, 16, 88, 68);
+	registrarFrame("bog_idle", 528, 16, 88, 68);
+	registrarFrame("bog_left", 924, 16, 88, 68);
+	registrarFrame("bog_dead", 1296, 20, 88, 68);
+	registrarFrame("zlurp_right", 128, 124, 140, 136);
+	registrarFrame("zlurp_idle", 512, 124, 140, 136);
+	registrarFrame("zlurp_left", 884, 124, 140, 136);
+	registrarFrame("zlurp_dead", 1280, 124, 140, 136);
+	registrarFrame("glorp_right", 32, 292, 296, 256);
+	registrarFrame("glorp_idle", 428, 292, 296, 256);
+	registrarFrame("glorp_left", 824, 292, 296, 256);
+	registrarFrame("glorp_dead", 1196, 292, 296, 256);
+	registrarFrame("jogador1_right", 132, 576, 116, 156);
+	registrarFrame("jogador1_idle", 524, 576, 116, 156);
+	registrarFrame("jogador1_left", 904, 576, 116, 156);
+	registrarFrame("jogador1_dead", 1292, 576, 116, 156);
+	registrarFrame("jogador2_right", 136, 756, 120, 156);
+	registrarFrame("jogador2_idle", 524, 756, 120, 156);
+	registrarFrame("jogador2_left", 896, 756, 120, 156);
+	registrarFrame("jogador2_dead", 1292, 756, 120, 156);
+	registrarFrame("plataforma", 12, 950, 352, 54);
+	registrarFrame("plataforma_piscando", 388, 950, 352, 54);
+	registrarFrame("plataforma_metade", 764, 950, 176, 54);
+	registrarFrame("plataforma_metade_piscando", 964, 950, 176, 54);
+	registrarFrame("gelatina", 1164, 988, 264, 44);
+	registrarFrame("espinhos", 1452, 960, 136, 72);
 
 	return true;
 }
 
-//cadastra um recorte da folha pelo nome.
-void Gerenciador_Grafico::registrarFrame(const std::string& nome, const int x, const int y, const int w, const int h) {
-	frames[nome] = sf::IntRect(sf::Vector2i(x, y), sf::Vector2i(w, h));
+const bool Gerenciador_Grafico::carregarTextura(const std::string& nome, const std::string& arquivo) {
+	sf::Texture& textura = texturas[nome];
+	if (!textura.loadFromFile("assets/" + arquivo) && !textura.loadFromFile("../assets/" + arquivo)) {
+		texturas.erase(nome); //nao deixa entrada vazia no mapa
+		return false;
+	}
+	return true;
 }
 
-//busca o recorte pelo nome (string); desconhecido = retangulo vazio.
+const sf::Texture* Gerenciador_Grafico::getTextura(const std::string& nome) const {
+	const std::map<std::string, sf::Texture>::const_iterator it = texturas.find(nome);
+	if (it == texturas.end()) return nullptr;
+	return &it->second;
+}
+
+
 const sf::IntRect Gerenciador_Grafico::getFrame(const std::string& nome) const {
 	const std::map<std::string, sf::IntRect>::const_iterator it = frames.find(nome);
 	if (it == frames.end()) return sf::IntRect();
 	return it->second;
+}
+
+void Gerenciador_Grafico::desenharCenario(const std::string& nome) {
+	const sf::Texture* pTex = getTextura(nome);
+	if (!pJanela || !pTex) return;
+
+	fundo.setTexture(pTex, true); //true: recorte = imagem inteira
+	const sf::Vector2u janela = pJanela->getSize();
+	fundo.setSize(sf::Vector2f(static_cast<float>(janela.x), static_cast<float>(janela.y)));
+	pJanela->draw(fundo);
+}
+
+void Gerenciador_Grafico::registrarFrame(const std::string& nome, const int x, const int y, const int w, const int h) {
+	frames[nome] = sf::IntRect(sf::Vector2i(x, y), sf::Vector2i(w, h));
 }
 
 void Gerenciador_Grafico::desenharTexto(const std::string& texto, const sf::Vector2f& pos, const unsigned int tamanho, const sf::Color& cor) {
