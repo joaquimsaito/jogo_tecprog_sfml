@@ -1,8 +1,6 @@
 #include "Gerenciador_Grafico.h"
 #include "../Ente.h"
 #include<optional>
-#include <fstream>
-#include <iterator>
 
 using namespace Gerenciadores;
 
@@ -16,7 +14,6 @@ Gerenciador_Grafico::Gerenciador_Grafico() :
 	fonte(),
 	fonteCarregada(false),
 	folha(),
-	folhaCarregada(false),
 	frames(),
 	texturas(),
 	fundo()
@@ -79,9 +76,6 @@ const sf::Texture& Gerenciador_Grafico::getFolha() const {
 	return folha;
 }
 
-const bool Gerenciador_Grafico::getFolhaCarregada() const {
-	return folhaCarregada;
-}
 
 const bool Gerenciador_Grafico::carregarFonte(const std::string& caminho) {
 	fonteCarregada = fonte.openFromFile(caminho);
@@ -90,8 +84,7 @@ const bool Gerenciador_Grafico::carregarFonte(const std::string& caminho) {
 }
 
 const bool Gerenciador_Grafico::carregarFolha(const std::string& caminho) {
-	folhaCarregada = folha.loadFromFile(caminho);
-	if (!folhaCarregada) return false;
+	if (!folha.loadFromFile(caminho)) return false;
 
 	registrarFrame("bog_right", 140, 16, 88, 68);
 	registrarFrame("bog_idle", 528, 16, 88, 68);

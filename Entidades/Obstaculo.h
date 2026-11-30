@@ -22,7 +22,7 @@ namespace Entidades {
             const bool getDanoso() const;
             const bool getAtivo() const;
 
-            virtual const bool bloquear(Personagens::Personagem* pPer, const bool habilitaPulo = true);
+            virtual const bool bloquear(Personagens::Personagem* pPer);
 
             virtual void executar() = 0;
 

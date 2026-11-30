@@ -10,7 +10,6 @@ namespace Entidades {
         sf::RectangleShape corpo;
         sf::Vector2f posicao;
 
-        void setCorpo(const sf::RectangleShape& c);
         void setFrame(const std::string& nome);
     public:
         Entidade();
@@ -18,7 +17,6 @@ namespace Entidades {
 
         void setPosicao(const sf::Vector2f& p);
 
-        const sf::RectangleShape& getCorpo() const;
         const sf::Vector2f getPosicao() const;
         const sf::Vector2f getTamanho() const;
 

@@ -18,7 +18,6 @@ namespace Gerenciadores {
 		bool fonteCarregada;
 
 		sf::Texture folha;
-		bool folhaCarregada;
 		std::map<std::string, sf::IntRect> frames;
 		void registrarFrame(const std::string& nome, const int x, const int y, const int w, const int h);
 
@@ -42,7 +41,6 @@ namespace Gerenciadores {
 		const bool carregarTextura(const std::string& nome, const std::string& arquivo);
 
 		const sf::Texture& getFolha() const;
-		const bool getFolhaCarregada() const;
 		const sf::IntRect getFrame(const std::string& nome) const;
 		const sf::Texture* getTextura(const std::string& nome) const;
 

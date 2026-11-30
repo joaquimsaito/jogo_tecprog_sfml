@@ -10,7 +10,6 @@ Personagem::Personagem(const int vidas) :
 	Entidade(),
 	num_vidas(vidas),
 	velocidade(0.f, 0.f),
-	aceleracao(0.f, 0.f),
 	velocidadeMaxima(0.f, 0.f),
 	noChao(false),
 	fatorAtrito(1.f)
@@ -19,10 +18,6 @@ Personagem::Personagem(const int vidas) :
 
 Personagem::~Personagem() {}
 
-
-void Personagem::setAceleracao(const sf::Vector2f& a) {
-	aceleracao = a;
-}
 
 void Personagem::setVelocidadeMaxima(const sf::Vector2f& vm) {
 	velocidadeMaxima = vm;
@@ -48,14 +43,6 @@ const sf::Vector2f Personagem::getVelocidade() const {
 	return velocidade;
 }
 
-const sf::Vector2f Personagem::getVelocidadeMaxima() const {
-	return velocidadeMaxima;
-}
-
-const bool Personagem::getNoChao() const {
-	return noChao;
-}
-
 const bool Personagem::estaVivo() const {
 	return num_vidas > 0;
 }
@@ -63,8 +50,7 @@ const bool Personagem::estaVivo() const {
 void Personagem::integrar() {
 	const float dt = getDt();
 
-	velocidade.x += aceleracao.x * dt;
-	velocidade.y += (aceleracao.y + GRAVIDADE) * dt;
+	velocidade.y += GRAVIDADE * dt;
 	velocidade.x *= fatorAtrito;
 
 	if (velocidadeMaxima.x > 0.f) {

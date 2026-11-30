@@ -41,33 +41,21 @@ void Gerenciador_Colisoes::setLimitesMundo(const sf::Vector2f* limites) {
 	limitesMundo = limites;
 }
 
-DadosColisao Gerenciador_Colisoes::calcularColisaoAABB(
-	const Entidades::Entidade* pE1,
-	const Entidades::Entidade* pE2
-) const {
-	DadosColisao resultado;
-	if (!pE1 || !pE2) return resultado;
+const bool Gerenciador_Colisoes::verificarColisao(const Entidades::Entidade* pE1, const Entidades::Entidade* pE2) const { //
+	if (!pE1 || !pE2) return false; //
 
 	const sf::Vector2f p1 = pE1->getPosicao();
 	const sf::Vector2f t1 = pE1->getTamanho();
 	const sf::Vector2f p2 = pE2->getPosicao();
 	const sf::Vector2f t2 = pE2->getTamanho();
 
-	const bool colisao =
-		p1.x < p2.x + t2.x && p1.x + t1.x > p2.x &&
-		p1.y < p2.y + t2.y && p1.y + t1.y > p2.y;
-
-	if (!colisao) return resultado;
-
-	resultado.houveColisao = true;
-	resultado.sobreposicaoX = std::min(p1.x + t1.x, p2.x + t2.x) - std::max(p1.x, p2.x);
-	resultado.sobreposicaoY = std::min(p1.y + t1.y, p2.y + t2.y) - std::max(p1.y, p2.y);
-	return resultado;
+	return p1.x < p2.x + t2.x && p1.x + t1.x > p2.x && //
+		p1.y < p2.y + t2.y && p1.y + t1.y > p2.y; //
 }
 
 void Gerenciador_Colisoes::pousarNoChao(Entidades::Personagens::Personagem* pPer) {
 	if (!pChao || !pPer) return;
-	if (!calcularColisaoAABB(pPer, pChao).houveColisao) return;
+	if (!verificarColisao(pPer, pChao)) return;
 
 	sf::Vector2f pos = pPer->getPosicao();
 	pos.y = pChao->getPosicao().y - pPer->getTamanho().y;
@@ -84,7 +72,7 @@ void Gerenciador_Colisoes::tratarColisoesJogsObstacs(Entidades::Personagens::Jog
 
 	for (std::list<Entidades::Obstaculos::Obstaculo*>::iterator it = LOs.begin(); it != LOs.end(); ++it) {
 		Entidades::Obstaculos::Obstaculo* pObs = *it;
-		if (pObs && pObs->getAtivo() && calcularColisaoAABB(pJog, pObs).houveColisao)
+		if (pObs && pObs->getAtivo() && verificarColisao(pJog, pObs))
 			pObs->obstaculizar(pJog);
 	}
 }
@@ -95,7 +83,7 @@ void Gerenciador_Colisoes::tratarColisoesJogsInimgs(Entidades::Personagens::Joga
 	for (std::vector<Entidades::Personagens::Inimigo*>::iterator it = LIs.begin(); it != LIs.end(); ++it) {
 		Entidades::Personagens::Inimigo* pInim = *it;
 		if (!pInim || pInim->getNeutralizado()) continue;
-		if (calcularColisaoAABB(pJog, pInim).houveColisao)
+		if (verificarColisao(pJog, pInim))
 			pJog->colidir(pInim);
 	}
 }
@@ -105,7 +93,7 @@ void Gerenciador_Colisoes::tratarColisoesJogsProjeteis(Entidades::Personagens::J
 
 	for (std::set<Entidades::Projetil*>::iterator it = LPs.begin(); it != LPs.end(); ++it) {
 		Entidades::Projetil* pProj = *it;
-		if (pProj && pProj->getAtivo() && calcularColisaoAABB(pJog, pProj).houveColisao)
+		if (pProj && pProj->getAtivo() && verificarColisao(pJog, pProj))
 			pJog->colidir(pProj);
 	}
 }
@@ -117,7 +105,7 @@ void Gerenciador_Colisoes::tratarColisoesInimgsObstacs() {
 
 		for (std::list<Entidades::Obstaculos::Obstaculo*>::iterator ito = LOs.begin(); ito != LOs.end(); ++ito) {
 			Entidades::Obstaculos::Obstaculo* pObs = *ito;
-			if (pObs && pObs->getAtivo() && !pObs->getDanoso() && pInim->getVelocidade().y >= 0.f && calcularColisaoAABB(pInim, pObs).houveColisao) { //
+			if (pObs && pObs->getAtivo() && !pObs->getDanoso() && pInim->getVelocidade().y >= 0.f && verificarColisao(pInim, pObs)) {
 				if (pObs->bloquear(pInim)) pInim->inverterDirecao();
 			}
 		}
@@ -130,7 +118,7 @@ void Gerenciador_Colisoes::tratarProjeteis() {
 		if (!pProj || !pProj->getAtivo()) continue;
 
 		const sf::Vector2f pos = pProj->getPosicao();
-		if (pChao && calcularColisaoAABB(pProj, pChao).houveColisao)
+		if (pChao && verificarColisao(pProj, pChao))
 			pProj->desativar();
 		else if (limitesMundo && (pos.x + pProj->getTamanho().x < 0.f || pos.x > limitesMundo->x || pos.y > limitesMundo->y))
 			pProj->desativar();

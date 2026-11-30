@@ -44,10 +44,7 @@ namespace Gerenciadores {
 
         const sf::Vector2f* limitesMundo;
 
-        DadosColisao calcularColisaoAABB(
-            const Entidades::Entidade* pE1,
-            const Entidades::Entidade* pE2
-        ) const;
+        const bool verificarColisao(const Entidades::Entidade* pE1, const Entidades::Entidade* pE2) const; //
 
         void pousarNoChao(Entidades::Personagens::Personagem* pPer);
 

@@ -16,27 +16,17 @@ Entidade::~Entidade() {
 	pFig = nullptr;
 }
 
-
-void Entidade::setCorpo(const sf::RectangleShape& c) {
-	corpo = c;
-	setPosicao(c.getPosition());
-}
-
 void Entidade::setPosicao(const sf::Vector2f& p) {
 	posicao = p;
 	corpo.setPosition(posicao);
 }
 
 void Entidade::setFrame(const std::string& nome) {
-	if (!pGG || !pGG->getFolhaCarregada()) return;
+	if (!pGG) return;
 	const sf::IntRect frame = pGG->getFrame(nome);
 	if (frame.size.x == 0) return;
 	corpo.setTexture(&pGG->getFolha());
 	corpo.setTextureRect(frame);
-}
-
-const sf::RectangleShape& Entidade::getCorpo() const {
-	return corpo;
 }
 
 const sf::Vector2f Entidade::getPosicao() const {

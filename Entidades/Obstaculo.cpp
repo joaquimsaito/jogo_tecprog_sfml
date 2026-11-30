@@ -25,7 +25,7 @@ const bool Obstaculo::getAtivo() const {
 	return ativo;
 }
 
-const bool Obstaculo::bloquear(Personagens::Personagem* pPer, const bool habilitaPulo) {
+const bool Obstaculo::bloquear(Personagens::Personagem* pPer) {
 	if (!pPer || !ativo) return false;
 
 	const sf::Vector2f tamObs = getTamanho();
@@ -43,7 +43,7 @@ const bool Obstaculo::bloquear(Personagens::Personagem* pPer, const bool habilit
 		if (pos.y + tam.y / 2.f < posicao.y + tamObs.y / 2.f) {
 			pos.y -= sobreY;
 			if (vel.y > 0.f) vel.y = 0.f;
-			if (habilitaPulo) pPer->setNoChao(true);
+			pPer->setNoChao(true);
 		}
 		else {
 			pos.y += sobreY;

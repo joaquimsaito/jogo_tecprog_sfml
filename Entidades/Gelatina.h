@@ -14,7 +14,7 @@ namespace Entidades {
             Gelatina(const float larg);
             ~Gelatina();
 
-            virtual const bool bloquear(Personagens::Personagem* pPer, const bool habilitaPulo = true) override;
+            const bool bloquear(Personagens::Personagem* pPer) override;
             void executar();
             void obstaculizar(Personagens::Jogador* pJ);
         };

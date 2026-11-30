@@ -27,7 +27,6 @@ void Espinho::obstaculizar(Personagens::Jogador* pJ) {
 	if (!pJ || !ativo) return;
 	bloquear(pJ);
 
-	if (!danoso) return;
 	const float centroJogador = pJ->getPosicao().x + pJ->getTamanho().x / 2.f;
 	const float centroEspinho = posicao.x + getTamanho().x / 2.f;
 	float empurrao = 100.f + 40.f * danosidade;

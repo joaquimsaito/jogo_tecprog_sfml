@@ -17,9 +17,6 @@ namespace Entidades {
             Inimigo(const int nivelMaldade, const int vidas);
             virtual ~Inimigo();
 
-            void setDirecao(const bool d);
-
-            const int getNivelMaldade() const;
             const bool getNeutralizado() const;
 
             void inverterDirecao();

@@ -20,7 +20,7 @@ Gelatina::Gelatina(const float larg) :
 Gelatina::~Gelatina() {}
 
 
-const bool Gelatina::bloquear(Personagens::Personagem* pPer, const bool habilitaPulo) {
+const bool Gelatina::bloquear(Personagens::Personagem* pPer) {
 	return false;
 }
 

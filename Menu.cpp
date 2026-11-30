@@ -1,8 +1,6 @@
 #include "Menu.h"
 #include "Jogo.h"
 #include "Gerenciadores/Gerenciador_Grafico.h"
-#include <iostream>
-#include <filesystem>
 
 #include <SFML/Window/Keyboard.hpp>
 
@@ -13,7 +11,6 @@ Menu::Menu(Jogo* pJ) :
 	pJogo(pJ),
 	opcao(0),
 	atraso(0.3f),
-	tempoMensagem(0.f),
 	barra(),
 	itens(), //
 	indiceFase1(0), //
@@ -65,21 +62,16 @@ void Menu::confirmar() {
 	else if (opcao == indiceSair) { //
 		pJogo->sair();
 	}
-	else {
-		tempoMensagem = 2.f;
-	}
 }
 
 void Menu::reiniciar() {
 	opcao = 0;
 	atraso = 0.3f;
-	tempoMensagem = 0.f;
 }
 
 void Menu::executar() {
 	const float dt = getDt();
 	if (atraso > 0.f) atraso -= dt;
-	if (tempoMensagem > 0.f) tempoMensagem -= dt;
 
 	const int total = static_cast<int>(itens.size());
 
@@ -128,9 +120,7 @@ void Menu::executar() {
 		else if (i == opcao) cor = sf::Color::Yellow;
 		pGG->desenharTexto(itens[i], sf::Vector2f(xItens, y), 30, cor);
 	}
-
-	if (tempoMensagem > 0.f)
-		pGG->desenharTexto("Indisponivel por enquanto.", sf::Vector2f(xItens - 60.f, altura * 0.82f), 20, sf::Color(255, 150, 60));
+	pGG->desenharTexto("Indisponivel por enquanto.", sf::Vector2f(xItens - 60.f, altura * 0.82f), 20, sf::Color(255, 150, 60));
 
 	pGG->desenharTexto("Setas ou W/S: mover   Enter: escolher   Esc (na fase): voltar ao menu", sf::Vector2f(xItens - 140.f, altura * 0.92f), 20, sf::Color(170, 170, 190));
 }

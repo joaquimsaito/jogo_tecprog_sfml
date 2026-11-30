@@ -18,14 +18,6 @@ Inimigo::Inimigo(const int nivelMaldade, const int vidas) :
 Inimigo::~Inimigo() {}
 
 
-void Inimigo::setDirecao(const bool d) {
-	direcao = d;
-}
-
-const int Inimigo::getNivelMaldade() const {
-	return nivel_maldade;
-}
-
 const bool Inimigo::getNeutralizado() const {
 	return neutralizado;
 }
