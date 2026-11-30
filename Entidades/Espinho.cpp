@@ -24,7 +24,7 @@ void Espinho::executar() {
 	}
 }
 void Espinho::obstaculizar(Personagens::Jogador* pJ) {
-	if (!pJ || !ativo) return;
+	if (!pJ) return; //
 	bloquear(pJ);
 
 	const float centroJogador = pJ->getPosicao().x + pJ->getTamanho().x / 2.f;

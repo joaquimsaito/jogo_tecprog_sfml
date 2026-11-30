@@ -16,7 +16,9 @@ Gerenciador_Grafico::Gerenciador_Grafico() :
 	folha(),
 	frames(),
 	texturas(),
-	fundo()
+	fundo(), //
+	entrada(), //
+	escape(false) //
 {
 	pJanela->setFramerateLimit(60);
 }
@@ -40,9 +42,17 @@ void Gerenciador_Grafico::desenharEnte(Ente* pE) {
 }
 
 void Gerenciador_Grafico::tratarEventos() {
+	entrada.clear(); //
+	escape = false; //
 	while (const std::optional<sf::Event> evento = pJanela->pollEvent()) {
 		if (evento->is<sf::Event::Closed>())
 			pJanela->close();
+		else if (const sf::Event::TextEntered* pTexto = evento->getIf<sf::Event::TextEntered>()) { //
+			if (pTexto->unicode < 128) entrada += static_cast<char>(pTexto->unicode); //
+		} //
+		else if (const sf::Event::KeyPressed* pTecla = evento->getIf<sf::Event::KeyPressed>()) { //
+			if (pTecla->code == sf::Keyboard::Key::Escape) escape = true; //
+		} //
 	}
 }
 
@@ -75,7 +85,6 @@ const float Gerenciador_Grafico::getDeltaTime() const {
 const sf::Texture& Gerenciador_Grafico::getFolha() const {
 	return folha;
 }
-
 
 const bool Gerenciador_Grafico::carregarFonte(const std::string& caminho) {
 	fonteCarregada = fonte.openFromFile(caminho);
@@ -125,6 +134,14 @@ const bool Gerenciador_Grafico::carregarTextura(const std::string& nome, const s
 	}
 	return true;
 }
+
+const std::string& Gerenciador_Grafico::getEntrada() const { //
+	return entrada; //
+} //
+
+const bool Gerenciador_Grafico::getEscape() const { //
+	return escape; //
+} //
 
 const sf::Texture* Gerenciador_Grafico::getTextura(const std::string& nome) const {
 	const std::map<std::string, sf::Texture>::const_iterator it = texturas.find(nome);

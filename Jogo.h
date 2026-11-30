@@ -1,5 +1,6 @@
 #pragma once
 #include "Gerenciadores/Gerenciador_Grafico.h"
+#include <string> //
 
 namespace Entidades {
     namespace Personagens {
@@ -12,16 +13,19 @@ namespace Fases {
 }
 
 class Menu;
+class Ranking; //
 
 class Jogo {
 private:
     Gerenciadores::Gerenciador_Grafico GG;
     Entidades::Personagens::Jogador* pJog1;
-    Entidades::Personagens::Jogador* pJog2; //
-    bool doisJogadores; //
+    Entidades::Personagens::Jogador* pJog2;
+    bool doisJogadores;
     Fases::Fase* pFase;
     Menu* pMenu;
-    void incluirJogadores(); //
+    Ranking* pRanking; //
+    bool mostrandoRanking; //
+    void incluirJogadores();
 
 public:
     Jogo();
@@ -31,8 +35,11 @@ public:
     void iniciarFase2();
     void voltarAoMenu();
     void sair();
-    void alternarJogadores(); //
-    const bool getDoisJogadores() const; //
+    void alternarJogadores();
+    const bool getDoisJogadores() const;
+    void mostrarRanking(); //
+    void setNome(const bool seg, const std::string& n); //
+    const std::string getNome(const bool seg) const; //
 
     void executar();
 };

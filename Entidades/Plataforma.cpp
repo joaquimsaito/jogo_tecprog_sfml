@@ -58,13 +58,13 @@ void Plataforma::executar() {
 	if (ativo) alfa = 255;
 	std::string nome = "plataforma";
 	if (getTamanho().x < 200.f) nome = "plataforma_metade";
-	if (piscando && (static_cast<int>(tempo / 0.15f) % 2) != 0) nome = nome + "_piscando"; //
+	if (piscando && (static_cast<int>(tempo / 0.15f) % 2) != 0) nome = nome + "_piscando";
 	setFrame(nome);
 	corpo.setFillColor(sf::Color(255, 255, 255, static_cast<std::uint8_t>(alfa)));
 }
 
 void Plataforma::obstaculizar(Personagens::Jogador* pJ) {
-	if (!pJ || !ativo) return;
+	if (!pJ) return; //
 	if (pJ->getVelocidade().y < 0.f) return;
 	bloquear(pJ);
 

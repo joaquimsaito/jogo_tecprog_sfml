@@ -15,10 +15,12 @@ Jogador::Jogador(const bool seg) :
 	pontos(0),
 	impulsoX(0.f),
 	segundo(seg),
-	prefixo("jogador1_")
+	prefixo("jogador1_"), //
+	nome() //
 {
 	corpo.setSize(sf::Vector2f(58.f, 78.f));
 	if (segundo) prefixo = "jogador2_";
+	setNome(""); //
 	setFrame(prefixo + "right");
 	setVelocidadeMaxima(sf::Vector2f(300.f, 900.f));
 }
@@ -29,6 +31,18 @@ Jogador::~Jogador() {}
 const int Jogador::getPontos() const {
 	return pontos;
 }
+
+const std::string Jogador::getNome() const { //
+	return nome; //
+} //
+
+void Jogador::setNome(const std::string& n) { //
+	nome = n; //
+	if (nome.empty()) { //
+		nome = "Jogador 1"; //
+		if (segundo) nome = "Jogador 2"; //
+	} //
+} //
 
 void Jogador::processarEntrada() {
 	velocidade.x = 0.f;

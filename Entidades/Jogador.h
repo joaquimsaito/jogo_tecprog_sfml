@@ -14,6 +14,7 @@ namespace Entidades {
             float impulsoX;
             bool segundo;
             std::string prefixo;
+            std::string nome; //
 
             void processarEntrada();
 
@@ -24,6 +25,8 @@ namespace Entidades {
             ~Jogador();
 
             const int getPontos() const;
+            const std::string getNome() const; //
+            void setNome(const std::string& n); //
 
             void executar();
             void mover();

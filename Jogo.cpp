@@ -4,7 +4,7 @@
 #include "Fases/FasePrimeira.h"
 #include "Fases/FaseSegunda.h"
 #include "Menu.h"
-#include <SFML/Window/Keyboard.hpp>
+#include "Ranking.h" //
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
@@ -15,7 +15,9 @@ Jogo::Jogo() :
     pJog2(nullptr),
     doisJogadores(false),
     pFase(nullptr),
-    pMenu(nullptr)
+    pMenu(nullptr), //
+    pRanking(nullptr), //
+    mostrandoRanking(false) //
 {
     srand(time(0));
     Ente::setGG(&GG);
@@ -32,12 +34,17 @@ Jogo::Jogo() :
     GG.carregarTextura("chao2", "chao2.png");
 
     pJog1 = new Entidades::Personagens::Jogador();
+    pJog2 = new Entidades::Personagens::Jogador(true); //
+    pRanking = new Ranking(); //
     pMenu = new Menu(this);
 }
 
 Jogo::~Jogo() {
     delete pMenu;
     pMenu = nullptr;
+
+    delete pRanking; //
+    pRanking = nullptr; //
 
     delete pFase;
     pFase = nullptr;
@@ -67,7 +74,6 @@ void Jogo::incluirJogadores() {
     pFase->incluirJogador(pJog1);
     pJog1->reiniciar(pJog1->getPosicao());
     if (doisJogadores) {
-        if (!pJog2) pJog2 = new Entidades::Personagens::Jogador(true);
         pFase->incluirJogador(pJog2);
         pJog2->reiniciar(pJog2->getPosicao());
     }
@@ -80,6 +86,20 @@ void Jogo::alternarJogadores() {
 const bool Jogo::getDoisJogadores() const {
     return doisJogadores;
 }
+
+void Jogo::mostrarRanking() { //
+    mostrandoRanking = true; //
+} //
+
+void Jogo::setNome(const bool seg, const std::string& n) { //
+    if (seg) pJog2->setNome(n); //
+    else pJog1->setNome(n); //
+} //
+
+const std::string Jogo::getNome(const bool seg) const { //
+    if (seg) return pJog2->getNome(); //
+    return pJog1->getNome(); //
+} //
 
 void Jogo::voltarAoMenu() {
     delete pFase;
@@ -99,9 +119,19 @@ void Jogo::executar() {
         GG.limpar();
         if (pFase != nullptr) {
             pFase->executar();
-            if (pFase->getConfirmada() || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape))
-                voltarAoMenu();
+            if (pFase->getConfirmada()) { //
+                pRanking->incluir(pJog1->getPontos(), pJog1->getNome()); //
+                if (doisJogadores) pRanking->incluir(pJog2->getPontos(), pJog2->getNome()); //
+                voltarAoMenu(); //
+            } //
+            else if (pFase->getSairParaMenu()) { //
+                voltarAoMenu(); //
+            } //
         }
+        else if (mostrandoRanking) { //
+            pRanking->executar(); //
+            if (GG.getEscape()) mostrandoRanking = false; //
+        } //
         else {
             pMenu->executar();
         }

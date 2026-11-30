@@ -5,8 +5,6 @@
 #include "../Entidades/Obstaculo.h"
 #include "../Entidades/Projetil.h"
 
-#include <algorithm>
-
 using namespace Gerenciadores;
 
 Gerenciador_Colisoes::Gerenciador_Colisoes() :
@@ -41,16 +39,16 @@ void Gerenciador_Colisoes::setLimitesMundo(const sf::Vector2f* limites) {
 	limitesMundo = limites;
 }
 
-const bool Gerenciador_Colisoes::verificarColisao(const Entidades::Entidade* pE1, const Entidades::Entidade* pE2) const { //
-	if (!pE1 || !pE2) return false; //
+const bool Gerenciador_Colisoes::verificarColisao(const Entidades::Entidade* pE1, const Entidades::Entidade* pE2) const {
+	if (!pE1 || !pE2) return false;
 
 	const sf::Vector2f p1 = pE1->getPosicao();
 	const sf::Vector2f t1 = pE1->getTamanho();
 	const sf::Vector2f p2 = pE2->getPosicao();
 	const sf::Vector2f t2 = pE2->getTamanho();
 
-	return p1.x < p2.x + t2.x && p1.x + t1.x > p2.x && //
-		p1.y < p2.y + t2.y && p1.y + t1.y > p2.y; //
+	return p1.x < p2.x + t2.x && p1.x + t1.x > p2.x &&
+		p1.y < p2.y + t2.y && p1.y + t1.y > p2.y;
 }
 
 void Gerenciador_Colisoes::pousarNoChao(Entidades::Personagens::Personagem* pPer) {
@@ -156,16 +154,16 @@ void Gerenciador_Colisoes::tratarLimitesDoMundo() {
 	}
 }
 
-Entidades::Personagens::Inimigo* Gerenciador_Colisoes::retirarInimigoCaido() { //
-	if (!limitesMundo) return nullptr; //
-	for (std::vector<Entidades::Personagens::Inimigo*>::iterator it = LIs.begin(); it != LIs.end(); ++it) { //
-		if ((*it)->getNeutralizado() && (*it)->getPosicao().y > limitesMundo->y) { //
-			Entidades::Personagens::Inimigo* pInim = *it; //
-			LIs.erase(it); //
-			return pInim; //
-		} //
+Entidades::Personagens::Inimigo* Gerenciador_Colisoes::retirarInimigoCaido() {
+	if (!limitesMundo) return nullptr;
+	for (std::vector<Entidades::Personagens::Inimigo*>::iterator it = LIs.begin(); it != LIs.end(); ++it) {
+		if ((*it)->getNeutralizado() && (*it)->getPosicao().y > limitesMundo->y) {
+			Entidades::Personagens::Inimigo* pInim = *it;
+			LIs.erase(it);
+			return pInim;
+		}
 	}
-	return nullptr; //
+	return nullptr;
 }
 
 const bool Gerenciador_Colisoes::todosNeutralizados() const {

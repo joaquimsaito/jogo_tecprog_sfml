@@ -21,18 +21,6 @@ namespace Entidades {
 
 namespace Gerenciadores {
 
-    struct DadosColisao {
-        bool houveColisao;
-        float sobreposicaoX;
-        float sobreposicaoY;
-
-        DadosColisao() :
-            houveColisao(false),
-            sobreposicaoX(0.f),
-            sobreposicaoY(0.f) {
-        }
-    };
-
     class Gerenciador_Colisoes {
     private:
         std::vector<Entidades::Personagens::Inimigo*> LIs;
@@ -44,7 +32,7 @@ namespace Gerenciadores {
 
         const sf::Vector2f* limitesMundo;
 
-        const bool verificarColisao(const Entidades::Entidade* pE1, const Entidades::Entidade* pE2) const; //
+        const bool verificarColisao(const Entidades::Entidade* pE1, const Entidades::Entidade* pE2) const;
 
         void pousarNoChao(Entidades::Personagens::Personagem* pPer);
 
@@ -68,7 +56,7 @@ namespace Gerenciadores {
         void incluirProjetil(Entidades::Projetil* pp);
 
         const bool todosNeutralizados() const;
-        Entidades::Personagens::Inimigo* retirarInimigoCaido(); //
+        Entidades::Personagens::Inimigo* retirarInimigoCaido();
 
         void executar();
     };

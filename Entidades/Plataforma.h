@@ -8,7 +8,7 @@ namespace Entidades {
         private:
             int altura;
             bool piscando;
-            float tempo; //
+            float tempo;
             bool contato;
             bool emCima;
         public:

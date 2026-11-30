@@ -23,6 +23,8 @@ namespace Gerenciadores {
 
 		std::map<std::string, sf::Texture> texturas;
 		sf::RectangleShape fundo;
+		std::string entrada; //
+		bool escape; //
 	public:
 		Gerenciador_Grafico();
 		~Gerenciador_Grafico();
@@ -43,6 +45,8 @@ namespace Gerenciadores {
 		const sf::Texture& getFolha() const;
 		const sf::IntRect getFrame(const std::string& nome) const;
 		const sf::Texture* getTextura(const std::string& nome) const;
+		const std::string& getEntrada() const; //
+		const bool getEscape() const; //
 
 		void desenharCenario(const std::string& nome);
 		void desenharTexto(const std::string& texto, const sf::Vector2f& pos, const unsigned int tamanho, const sf::Color& cor);
