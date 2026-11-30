@@ -110,7 +110,7 @@ void Menu::executar() {
 	const float altura = static_cast<float>(janela.y);
 	const float xItens = largura / 2.f - 260.f;
 
-	pGG->desenharTexto("JOGO++", sf::Vector2f(largura / 2.f - 120.f, altura * 0.10f), 72, sf::Color::White);
+	pGG->desenharTexto("JOGO++", sf::Vector2f(largura / 2.f - 126.f, altura * 0.10f), 70, sf::Color::White);
 
 	for (int i = 0; i < total; i++) {
 		const float y = altura * 0.32f + i * 72.f;
@@ -126,11 +126,11 @@ void Menu::executar() {
 		sf::Color cor = sf::Color::White;
 		if (!habilitado(i)) cor = sf::Color(120, 120, 120);
 		else if (i == opcao) cor = sf::Color::Yellow;
-		pGG->desenharTexto(itens[i], sf::Vector2f(xItens, y), 32, cor);
+		pGG->desenharTexto(itens[i], sf::Vector2f(xItens, y), 30, cor);
 	}
 
 	if (tempoMensagem > 0.f)
-		pGG->desenharTexto("Indisponivel por enquanto.", sf::Vector2f(xItens - 60.f, altura * 0.82f), 24, sf::Color(255, 150, 60)); //
+		pGG->desenharTexto("Indisponivel por enquanto.", sf::Vector2f(xItens - 60.f, altura * 0.82f), 20, sf::Color(255, 150, 60));
 
 	pGG->desenharTexto("Setas ou W/S: mover   Enter: escolher   Esc (na fase): voltar ao menu", sf::Vector2f(xItens - 140.f, altura * 0.92f), 20, sf::Color(170, 170, 190));
 }

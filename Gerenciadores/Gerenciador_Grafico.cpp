@@ -85,6 +85,7 @@ const bool Gerenciador_Grafico::getFolhaCarregada() const {
 
 const bool Gerenciador_Grafico::carregarFonte(const std::string& caminho) {
 	fonteCarregada = fonte.openFromFile(caminho);
+	if (fonteCarregada) fonte.setSmooth(false);
 	return fonteCarregada;
 }
 

@@ -37,14 +37,14 @@ void Jogador::processarEntrada() {
 	bool direita = false;
 	bool pulo = false;
 	if (segundo) {
-		esquerda = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left);
-		direita = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right);
-		pulo = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up);
-	}
-	else {
 		esquerda = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A);
 		direita = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D);
-		pulo = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W);
+		pulo = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W);
+	}
+	else {
+		esquerda = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left);
+		direita = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right);
+		pulo = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space);
 	}
 
 	if (esquerda) {

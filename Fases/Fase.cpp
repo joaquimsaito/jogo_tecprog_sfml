@@ -128,7 +128,7 @@ void Fase::desenharHUD() {
 
 	for (std::size_t i = 0; i < jogadores.size(); i++) {
 		const std::string linha = "J" + std::to_string(i + 1) + "  Vidas: " + std::to_string(jogadores[i]->getNumVidas()) + "  Pontos: " + std::to_string(jogadores[i]->getPontos());
-		pGG->desenharTexto(linha, sf::Vector2f(20.f, 10.f + 32.f * static_cast<float>(i)), 24, sf::Color::White);
+		pGG->desenharTexto(linha, sf::Vector2f(20.f, 10.f + 32.f * static_cast<float>(i)), 20, sf::Color::White);
 	}
 }
 
@@ -145,15 +145,15 @@ void Fase::desenharResultado() {
 		titulo = "FIM DE JOGO";
 		cor = sf::Color(255, 90, 90);
 	}
-	pGG->desenharTexto(titulo, sf::Vector2f(x, y), 64, cor);
+	pGG->desenharTexto(titulo, sf::Vector2f(x, y), 60, cor);
 
 	for (std::size_t i = 0; i < jogadores.size(); i++) {
 		const std::string linha = "Jogador " + std::to_string(i + 1) + ": " + std::to_string(jogadores[i]->getPontos()) + " pontos";
-		pGG->desenharTexto(linha, sf::Vector2f(x, y + 110.f + 44.f * static_cast<float>(i)), 32, sf::Color::White);
+		pGG->desenharTexto(linha, sf::Vector2f(x, y + 110.f + 44.f * static_cast<float>(i)), 30, sf::Color::White);
 	}
 
 	if (atraso <= 0.f)
-		pGG->desenharTexto("Enter: continuar", sf::Vector2f(x, y + 110.f + 44.f * static_cast<float>(jogadores.size()) + 30.f), 28, sf::Color(170, 170, 190));
+		pGG->desenharTexto("Enter: continuar", sf::Vector2f(x, y + 110.f + 44.f * static_cast<float>(jogadores.size()) + 30.f), 30, sf::Color(170, 170, 190));
 }
 
 void Fase::executar() {
