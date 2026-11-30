@@ -20,7 +20,14 @@ Bog::~Bog() {}
 
 void Bog::executar() {
 	if (neutralizado) integrar();
-	else mover();
+	else {
+		if ((velocidade.x > 0.f && !direcao) || (velocidade.x < 0.f && direcao)) { //
+			const float base = velocidadeBase + nivel_maldade * passo; //
+			if (direcao) velocidadeMaxima.x = base * 1.1f; //
+			else velocidadeMaxima.x = base * 0.9f; //
+		} //
+		mover();
+	}
 	atualizarFrame();
 }
 

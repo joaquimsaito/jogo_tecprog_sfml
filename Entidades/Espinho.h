@@ -7,7 +7,7 @@ namespace Entidades {
         class Espinho : public Obstaculo {
         private:
             short int danosidade;
-
+            bool contato;
         public:
             Espinho();
             Espinho(const short int nivelMaldade);
