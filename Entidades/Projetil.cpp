@@ -12,8 +12,8 @@ Projetil::Projetil(const float grav) :
 	gravidade(grav),
 	ativo(false)
 {
-	corpo.setSize(sf::Vector2f(16.f, 16.f));
-	corpo.setFillColor(sf::Color(230, 80, 40));
+	corpo.setSize(sf::Vector2f(30.f, 24.f)); //
+	setFrame("projetil"); //
 	pFig = nullptr;
 }
 

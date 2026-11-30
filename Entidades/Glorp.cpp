@@ -22,9 +22,12 @@ Glorp::Glorp(const int nivelMaldade) :
 }
 
 Glorp::~Glorp() {
+	for (std::size_t i = 0; i < projeteis.size(); i++) //
+		projeteis[i]->setChefao(nullptr); //
 	projeteis.clear();
 	pJogadores = nullptr;
 }
+
 
 
 void Glorp::setJogadores(const std::vector<Jogador*>* pJ) {
@@ -37,7 +40,7 @@ void Glorp::incluirProjetil(Entidades::Projetil* pProj) {
 	pProj->setChefao(this);
 }
 
-const int Glorp::getForca() const {
+const short int Glorp::getForca() const { //
 	return forca;
 }
 

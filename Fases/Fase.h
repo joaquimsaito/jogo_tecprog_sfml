@@ -14,6 +14,7 @@ namespace Entidades {
     namespace Obstaculos {
         class Obstaculo;
     }
+    class Chao; //
     class Projetil;
 }
 
@@ -31,7 +32,11 @@ namespace Fases {
 
         sf::Vector2f tamanhoMundo;
         sf::Vector2f posInicialJogador;
-        float topoChao;
+        Entidades::Chao* pChao; //
+        bool concluida;
+        bool derrota;
+        bool confirmada;
+        float atraso;
 
         sf::Vector2f posicaoInicial(const std::size_t indice) const;
         void criarChao();
@@ -42,6 +47,8 @@ namespace Fases {
         void criarBogs();
         void criarPlataformas();
         void criarCenario();
+        void desenharHUD();
+        void desenharResultado();
 
         virtual void criarInimigos() = 0;
         virtual void criarObstaculos() = 0;
@@ -55,8 +62,10 @@ namespace Fases {
 
         int sortear(const int maxEnts);
 
-        void executar();
+        virtual void executar(); //
 
         void incluirJogador(Entidades::Personagens::Jogador* pJ);
+
+        const bool getConfirmada() const;
     };
 }

@@ -8,13 +8,12 @@ namespace Entidades {
         private:
             int tamanho;
             float tempoParado;
-            // NOVO: comentario do Zlurp - "nivel maldade influencia no intervalo de pulos"; substitui INTERVALO_PULO estatico.
             float intervaloPulo;
 
             void atualizarFrame();
         public:
             Zlurp();
-            Zlurp(const int nivelMaldade = 1);
+            Zlurp(const int nivelMaldade);
             ~Zlurp();
 
             void executar();

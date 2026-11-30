@@ -63,6 +63,13 @@ void Jogador::processarEntrada() {
 }
 
 void Jogador::executar() {
+	if (!estaVivo()) {
+		velocidade.x = 0.f;
+		corpo.setFillColor(sf::Color::White);
+		integrar();
+		atualizarFrame();
+		return;
+	}
 	mover();
 	if (invulneravel > 0.f) {
 		invulneravel -= getDt();
@@ -127,7 +134,8 @@ void Jogador::sofrerDano(const int dano, const float empurrao) {
 
 void Jogador::reiniciar(const sf::Vector2f& pos) {
 	setPosicao(pos);
-	num_vidas = 3;
+	num_vidas = 4;
+	pontos = 0;
 	velocidade = sf::Vector2f(0.f, 0.f);
 	invulneravel = 1.5f;
 	impulsoX = 0.f;

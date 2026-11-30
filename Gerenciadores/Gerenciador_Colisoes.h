@@ -57,7 +57,6 @@ namespace Gerenciadores {
         void tratarColisoesInimgsObstacs();
         void tratarProjeteis();
         void tratarLimitesDoMundo();
-        void descartarInimigosCaidos();
 
     public:
         Gerenciador_Colisoes();
@@ -70,6 +69,9 @@ namespace Gerenciadores {
         void incluirInimigo(Entidades::Personagens::Inimigo* pi);
         void incluirObstaculo(Entidades::Obstaculos::Obstaculo* po);
         void incluirProjetil(Entidades::Projetil* pp);
+
+        const bool todosNeutralizados() const;
+        Entidades::Personagens::Inimigo* retirarInimigoCaido(); //
 
         void executar();
     };

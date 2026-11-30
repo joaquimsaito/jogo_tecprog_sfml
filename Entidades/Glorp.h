@@ -9,7 +9,7 @@ namespace Entidades {
     namespace Personagens {
         class Glorp : public Inimigo {
         private:
-            int forca;
+            short int forca; //
             float tempo;
             bool carregando;
             std::vector<Projetil*> projeteis;
@@ -27,7 +27,7 @@ namespace Entidades {
             void setJogadores(const std::vector<Jogador*>* pJ);
             void incluirProjetil(Projetil* pProj);
 
-            const int getForca() const;
+            const short int getForca() const; //
 
             void executar();
             void mover();

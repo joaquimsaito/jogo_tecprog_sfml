@@ -11,13 +11,13 @@ namespace Entidades {
 namespace Fases {
     class FaseSegunda : public Fase {
     private:
-        const int maxZlurps;
+        const int maxBogs;
         const int maxGlorps;
         const int maxProjeteis;
 
         const int maxEspinhos;
     protected:
-        void criarZlurps();
+        void criarBogs();
         void criarGlorps();
         void criarProjeteis(Entidades::Personagens::Glorp* pGlorp);
         void criarEspinhos();

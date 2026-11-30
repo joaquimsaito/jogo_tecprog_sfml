@@ -5,36 +5,31 @@ namespace Listas {
 
 	class Lista {
 	public:
-		// NOVO: Elemento vira gabarito proprio (UML: "TE : Class" aninhado em Lista); corrige o TE indeclarado.
 		template <class TE>
 		class Elemento {
 		private:
 			Elemento<TE>* pProx;
-			TE* pInfo; //TE precisa ser declarado de alguma forma, igual à TL (template <class TL>)?
+			TE* pInfo;
 		public:
 			Elemento() :
 				pProx(nullptr),
 				pInfo(nullptr)
 			{
-				//...
 			};
 			~Elemento() {
-				//...
 				pProx = nullptr;
 				pInfo = nullptr;
 			};
 
 			void incluir(TE* pEl) {
-				//...
 				pInfo = pEl;
 			};
 			void setProx(Elemento<TE>* pEl) {
-				if (pEl) pProx = pEl;
+				pProx = pEl; //
 			}
 			Elemento<TE>* getProximo() const {
 				return pProx;
 			}
-			// NOVO: UML (Elemento tem pinfo); necessario para ListaEntidades percorrer.
 			TE* getInfo() const {
 				return pInfo;
 			}
@@ -47,14 +42,11 @@ namespace Listas {
 			pPrimeiro(nullptr),
 			pUltimo(nullptr)
 		{
-			//...
 		}
 		~Lista() {
-			//...
 			limpar();
 		}
 		void incluir(TL* pLis) {
-			//...
 			Elemento<TL>* pNovo = new Elemento<TL>();
 			pNovo->incluir(pLis);
 			if (!pPrimeiro) {
@@ -66,21 +58,32 @@ namespace Listas {
 				pUltimo = pNovo;
 			}
 		};
+		void remover(TL* pLis) { //
+			Elemento<TL>* pAnt = nullptr; //
+			Elemento<TL>* pAux = pPrimeiro; //
+			while (pAux && pAux->getInfo() != pLis) { //
+				pAnt = pAux; //
+				pAux = pAux->getProximo(); //
+			} //
+			if (!pAux) return; //
+
+			if (pAnt) pAnt->setProx(pAux->getProximo()); //
+			else pPrimeiro = pAux->getProximo(); //
+			if (pAux == pUltimo) pUltimo = pAnt; //
+			delete pAux; //
+		} //
 		void limpar() {
-			//...
 			Elemento<TL>* pAux = pPrimeiro;
 			while (pAux) {
 				Elemento<TL>* pProx = pAux->getProximo();
-				delete pAux; //libera so o elemento; quem possui a informacao decide se a destroi
+				delete pAux;
 				pAux = pProx;
 			}
 			pPrimeiro = nullptr;
 			pUltimo = nullptr;
 		}
-		// NOVO: UML (Lista conhece Primeiro); permite percorrer a lista a partir de ListaEntidades.
 		Elemento<TL>* getPrimeiro() const {
 			return pPrimeiro;
 		}
-		//...
 	};
 }

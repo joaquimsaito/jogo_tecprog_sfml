@@ -11,13 +11,18 @@ ListaEntidades::ListaEntidades() :
 {
 }
 
-// NOVO: a lista eh dona das entidades que recebe: destroi cada uma ao ser destruida.
 ListaEntidades::~ListaEntidades() {
 	limpar();
 }
 
 void ListaEntidades::incluir(Entidades::Entidade* pE) {
 	if (pE) LEs.incluir(pE);
+} //
+
+void ListaEntidades::remover(Entidades::Entidade* pE) { //
+	if (!pE) return; //
+	LEs.remover(pE); //
+	delete pE; //
 }
 
 void ListaEntidades::executar() {

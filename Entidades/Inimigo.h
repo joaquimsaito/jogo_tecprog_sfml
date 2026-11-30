@@ -30,4 +30,4 @@ namespace Entidades {
             virtual void danificar(Jogador* pJ) = 0;
         };
     }
-}
+}   

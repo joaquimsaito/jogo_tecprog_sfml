@@ -118,6 +118,7 @@ const bool Gerenciador_Grafico::carregarFolha(const std::string& caminho) {
 	registrarFrame("plataforma_metade_piscando", 964, 950, 176, 54);
 	registrarFrame("gelatina", 1164, 988, 264, 44);
 	registrarFrame("espinhos", 1452, 960, 136, 72);
+	registrarFrame("projetil", 1616, 976, 60, 48);
 
 	return true;
 }

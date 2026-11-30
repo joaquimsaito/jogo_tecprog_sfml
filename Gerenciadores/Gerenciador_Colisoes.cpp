@@ -80,7 +80,7 @@ void Gerenciador_Colisoes::pousarNoChao(Entidades::Personagens::Personagem* pPer
 }
 
 void Gerenciador_Colisoes::tratarColisoesJogsObstacs(Entidades::Personagens::Jogador* pJog) {
-	if (!pJog) return;
+	if (!pJog || !pJog->estaVivo()) return;
 
 	for (std::list<Entidades::Obstaculos::Obstaculo*>::iterator it = LOs.begin(); it != LOs.end(); ++it) {
 		Entidades::Obstaculos::Obstaculo* pObs = *it;
@@ -90,7 +90,7 @@ void Gerenciador_Colisoes::tratarColisoesJogsObstacs(Entidades::Personagens::Jog
 }
 
 void Gerenciador_Colisoes::tratarColisoesJogsInimgs(Entidades::Personagens::Jogador* pJog) {
-	if (!pJog) return;
+	if (!pJog || !pJog->estaVivo()) return;
 
 	for (std::vector<Entidades::Personagens::Inimigo*>::iterator it = LIs.begin(); it != LIs.end(); ++it) {
 		Entidades::Personagens::Inimigo* pInim = *it;
@@ -101,7 +101,7 @@ void Gerenciador_Colisoes::tratarColisoesJogsInimgs(Entidades::Personagens::Joga
 }
 
 void Gerenciador_Colisoes::tratarColisoesJogsProjeteis(Entidades::Personagens::Jogador* pJog) {
-	if (!pJog) return;
+	if (!pJog || !pJog->estaVivo()) return;
 
 	for (std::set<Entidades::Projetil*>::iterator it = LPs.begin(); it != LPs.end(); ++it) {
 		Entidades::Projetil* pProj = *it;
@@ -117,7 +117,7 @@ void Gerenciador_Colisoes::tratarColisoesInimgsObstacs() {
 
 		for (std::list<Entidades::Obstaculos::Obstaculo*>::iterator ito = LOs.begin(); ito != LOs.end(); ++ito) {
 			Entidades::Obstaculos::Obstaculo* pObs = *ito;
-			if (pObs && pObs->getAtivo() && pInim->getVelocidade().y >= 0.f && calcularColisaoAABB(pInim, pObs).houveColisao) {
+			if (pObs && pObs->getAtivo() && !pObs->getDanoso() && pInim->getVelocidade().y >= 0.f && calcularColisaoAABB(pInim, pObs).houveColisao) { //
 				if (pObs->bloquear(pInim)) pInim->inverterDirecao();
 			}
 		}
@@ -142,6 +142,7 @@ void Gerenciador_Colisoes::tratarLimitesDoMundo() {
 
 	for (std::vector<Entidades::Personagens::Jogador*>::iterator itj = LJs.begin(); itj != LJs.end(); ++itj) {
 		Entidades::Personagens::Jogador* pJog = *itj;
+		if (!pJog->estaVivo()) continue;
 		sf::Vector2f pos = pJog->getPosicao();
 		const float larg = pJog->getTamanho().x;
 		if (pos.x < 0.f) pos.x = 0.f;
@@ -167,15 +168,23 @@ void Gerenciador_Colisoes::tratarLimitesDoMundo() {
 	}
 }
 
-void Gerenciador_Colisoes::descartarInimigosCaidos() {
-	if (!limitesMundo) return;
-	std::vector<Entidades::Personagens::Inimigo*>::iterator it = LIs.begin();
-	while (it != LIs.end()) {
-		if ((*it)->getNeutralizado() && (*it)->getPosicao().y > limitesMundo->y)
-			it = LIs.erase(it);
-		else
-			++it;
+Entidades::Personagens::Inimigo* Gerenciador_Colisoes::retirarInimigoCaido() { //
+	if (!limitesMundo) return nullptr; //
+	for (std::vector<Entidades::Personagens::Inimigo*>::iterator it = LIs.begin(); it != LIs.end(); ++it) { //
+		if ((*it)->getNeutralizado() && (*it)->getPosicao().y > limitesMundo->y) { //
+			Entidades::Personagens::Inimigo* pInim = *it; //
+			LIs.erase(it); //
+			return pInim; //
+		} //
 	}
+	return nullptr; //
+}
+
+const bool Gerenciador_Colisoes::todosNeutralizados() const {
+	for (std::vector<Entidades::Personagens::Inimigo*>::const_iterator it = LIs.begin(); it != LIs.end(); ++it) {
+		if (*it && !(*it)->getNeutralizado()) return false;
+	}
+	return true;
 }
 
 void Gerenciador_Colisoes::incluirInimigo(Entidades::Personagens::Inimigo* pi) {
@@ -191,8 +200,9 @@ void Gerenciador_Colisoes::incluirProjetil(Entidades::Projetil* pp) {
 }
 
 void Gerenciador_Colisoes::executar() {
-	for (std::vector<Entidades::Personagens::Jogador*>::iterator itj = LJs.begin(); itj != LJs.end(); ++itj)
-		pousarNoChao(*itj);
+	for (std::vector<Entidades::Personagens::Jogador*>::iterator itj = LJs.begin(); itj != LJs.end(); ++itj) {
+		if ((*itj)->estaVivo()) pousarNoChao(*itj);
+	}
 	for (std::vector<Entidades::Personagens::Inimigo*>::iterator it = LIs.begin(); it != LIs.end(); ++it) {
 		if (*it && !(*it)->getNeutralizado()) pousarNoChao(*it);
 	}
@@ -206,5 +216,4 @@ void Gerenciador_Colisoes::executar() {
 		tratarColisoesJogsProjeteis(*itj);
 	tratarProjeteis();
 	tratarLimitesDoMundo();
-	descartarInimigosCaidos();
 }

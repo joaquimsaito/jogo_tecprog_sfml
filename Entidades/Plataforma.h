@@ -8,11 +8,9 @@ namespace Entidades {
         private:
             int altura;
             bool piscando;
-            float tempoPiscando;
-            float tempoAusente;
+            float tempo; //
             bool contato;
             bool emCima;
-
         public:
             Plataforma();
             Plataforma(const bool metade);

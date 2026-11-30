@@ -12,8 +12,8 @@
 Jogo::Jogo() :
     GG(),
     pJog1(nullptr),
-    pJog2(nullptr), //
-    doisJogadores(false), //
+    pJog2(nullptr),
+    doisJogadores(false),
     pFase(nullptr),
     pMenu(nullptr)
 {
@@ -45,8 +45,8 @@ Jogo::~Jogo() {
     delete pJog1;
     pJog1 = nullptr;
 
-    delete pJog2; //
-    pJog2 = nullptr; //
+    delete pJog2;
+    pJog2 = nullptr;
 
     Ente::setGG(nullptr);
 }
@@ -54,32 +54,32 @@ Jogo::~Jogo() {
 void Jogo::iniciarFase1() {
     delete pFase;
     pFase = new Fases::FasePrimeira();
-    incluirJogadores(); //
+    incluirJogadores();
 }
 
 void Jogo::iniciarFase2() {
     delete pFase;
     pFase = new Fases::FaseSegunda();
-    incluirJogadores(); //
+    incluirJogadores();
 }
 
-void Jogo::incluirJogadores() { //
-    pFase->incluirJogador(pJog1); //
-    pJog1->reiniciar(pJog1->getPosicao()); //
-    if (doisJogadores) { //
-        if (!pJog2) pJog2 = new Entidades::Personagens::Jogador(true); //
-        pFase->incluirJogador(pJog2); //
-        pJog2->reiniciar(pJog2->getPosicao()); //
-    } //
-} //
+void Jogo::incluirJogadores() {
+    pFase->incluirJogador(pJog1);
+    pJog1->reiniciar(pJog1->getPosicao());
+    if (doisJogadores) {
+        if (!pJog2) pJog2 = new Entidades::Personagens::Jogador(true);
+        pFase->incluirJogador(pJog2);
+        pJog2->reiniciar(pJog2->getPosicao());
+    }
+}
 
-void Jogo::alternarJogadores() { //
-    doisJogadores = !doisJogadores; //
-} //
+void Jogo::alternarJogadores() {
+    doisJogadores = !doisJogadores;
+}
 
-const bool Jogo::getDoisJogadores() const { //
-    return doisJogadores; //
-} //
+const bool Jogo::getDoisJogadores() const {
+    return doisJogadores;
+}
 
 void Jogo::voltarAoMenu() {
     delete pFase;
@@ -99,7 +99,7 @@ void Jogo::executar() {
         GG.limpar();
         if (pFase != nullptr) {
             pFase->executar();
-            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape))
+            if (pFase->getConfirmada() || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape))
                 voltarAoMenu();
         }
         else {
