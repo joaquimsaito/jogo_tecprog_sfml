@@ -39,8 +39,8 @@ const std::string Jogador::getNome() const { //
 void Jogador::setNome(const std::string& n) { //
 	nome = n; //
 	if (nome.empty()) { //
-		nome = "Jogador 1"; //
-		if (segundo) nome = "Jogador 2"; //
+		nome = "Jogador1"; // sem espaco (ranking e jogada.sav)
+		if (segundo) nome = "Jogador2"; //
 	} //
 } //
 
@@ -162,3 +162,15 @@ void Jogador::atualizarFrame() {
 	else if (velocidade.x < 0.f) setFrame(prefixo + "left");
 	else setFrame(prefixo + "idle");
 }
+
+void Jogador::salvar(std::ostream& buffer) { // sem tag: a fase ja conhece os jogadores
+	salvarDataBuffer(buffer); //
+	buffer << pontos << " " << invulneravel << " " << impulsoX << " " << nome << "\n"; //
+} //
+
+void Jogador::recuperar(std::istream& buffer) { //
+	std::string n; //
+	recuperarDataBuffer(buffer); //
+	buffer >> pontos >> invulneravel >> impulsoX >> n; //
+	setNome(n); //
+} //

@@ -9,14 +9,17 @@ using namespace Fases;
 using namespace Entidades::Personagens;
 using namespace Entidades::Obstaculos;
 
-FaseSegunda::FaseSegunda() :
+FaseSegunda::FaseSegunda() : FaseSegunda(false) {} //
+
+FaseSegunda::FaseSegunda(const bool recuperar) : //
 	Fase("cenario2", "chao2"),
 	maxBogs(5),
 	maxGlorps(4),
 	maxProjeteis(2),
-	maxEspinhos(4)
+	maxEspinhos(4), //
+	glorps() //
 {
-	criarCenario();
+	criarCenario(recuperar); //
 }
 
 FaseSegunda::~FaseSegunda() {}
@@ -55,3 +58,29 @@ void FaseSegunda::criarObstaculos() {
 	criarPlataformas();
 	criarEspinhos();
 }
+
+Entidades::Entidade* FaseSegunda::criarEntidade(const std::string& tag, std::istream& buffer) { //
+	if (tag == "glorp") { //
+		int id = 0; //
+		buffer >> id; //
+		Glorp* pGlorp = new Glorp(); //
+		pGlorp->setJogadores(&jogadores); //
+		incluirInimigo(pGlorp); //
+		glorps[id] = pGlorp; //
+		return pGlorp; //
+	} //
+	if (tag == "projetil") { //
+		int idChefao = -1; //
+		buffer >> idChefao; //
+		Entidades::Projetil* pProj = new Entidades::Projetil(); //
+		if (glorps.count(idChefao) > 0) glorps[idChefao]->incluirProjetil(pProj); // refaz o relacionamento
+		incluirProjetil(pProj); //
+		return pProj; //
+	} //
+	if (tag == "espinho") { //
+		Espinho* pEsp = new Espinho(); //
+		incluirObstaculo(pEsp, sf::Vector2f(0.f, 0.f)); // posicao vem do recuperar
+		return pEsp; //
+	} //
+	return Fase::criarEntidade(tag, buffer); //
+} //

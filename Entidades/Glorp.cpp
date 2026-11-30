@@ -119,3 +119,14 @@ void Glorp::atualizarFrame() {
 	else if (direcao) setFrame("glorp_right");
 	else setFrame("glorp_left");
 }
+
+void Glorp::salvar(std::ostream& buffer) { //
+	buffer << "glorp " << getId() << " "; // id: relacionamento com os projeteis
+	salvarDataBuffer(buffer); //
+	buffer << tempo << " " << carregando << "\n"; //
+} //
+
+void Glorp::recuperar(std::istream& buffer) { //
+	recuperarDataBuffer(buffer); //
+	buffer >> tempo >> carregando; //
+} //

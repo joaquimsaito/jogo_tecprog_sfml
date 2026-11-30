@@ -3,7 +3,9 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <vector>
+#include <iostream> //
 #include "../Ente.h"
+#include "../Salvavel.h" //
 #include "../Listas/ListaEntidades.h"
 #include "../Gerenciadores/Gerenciador_Colisoes.h"
 
@@ -15,13 +17,14 @@ namespace Entidades {
     namespace Obstaculos {
         class Obstaculo;
     }
+    class Entidade; //
     class Chao;
     class Projetil;
 }
 
 namespace Fases {
 
-    class Fase : public Ente {
+    class Fase : public Ente, public Salvavel { //
     protected:
         Listas::ListaEntidades lista_ents;
         Gerenciadores::Gerenciador_Colisoes GC;
@@ -37,6 +40,7 @@ namespace Fases {
         bool confirmada;
         bool pausada;
         bool sairParaMenu;
+        bool salva; //
         float atraso;
         std::string nomeCenario; //
         std::string nomeChao; //
@@ -50,7 +54,7 @@ namespace Fases {
 
         void criarBogs(const int maximo, const int nivelMinimo); //
         void criarPlataformas();
-        void criarCenario();
+        void criarCenario(const bool recuperar); //
 
         void atualizar(); //
         void desenharFase(); //
@@ -59,6 +63,7 @@ namespace Fases {
 
         virtual void criarInimigos() = 0;
         virtual void criarObstaculos() = 0;
+        virtual Entidades::Entidade* criarEntidade(const std::string& tag, std::istream& buffer); // fabrica (recuperacao)
 
     public:
         Fase();
@@ -66,6 +71,8 @@ namespace Fases {
         virtual ~Fase();
 
         virtual void executar();
+        void salvar(std::ostream& buffer); //
+        void recuperar(std::istream& buffer); //
 
         void incluirJogador(Entidades::Personagens::Jogador* pJ);
 

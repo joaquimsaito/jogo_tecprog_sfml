@@ -15,6 +15,7 @@ private:
     sf::RectangleShape barra;
     std::vector<std::string> itens;
     bool digitando;
+    bool temJogada; //
     std::string texto;
 
     const bool habilitado(const int indice) const;

@@ -12,6 +12,8 @@ namespace Entidades {
         ~Chao();
 
         void executar();
+        void salvar(std::ostream& buffer); //
+        void recuperar(std::istream& buffer); //
         void ajustarAoMundo(const sf::Vector2f& mundo);
         void setTextura(const std::string& nome);
     };

@@ -36,6 +36,8 @@ namespace Entidades {
             void sofrerDano(const int dano = 1, const float empurrao = 0.f);
 
             void reiniciar(const sf::Vector2f& pos);
+            void salvar(std::ostream& buffer); //
+            void recuperar(std::istream& buffer); //
             void operator++() { pontos++; };
             void operator--() { pontos--; };
         };

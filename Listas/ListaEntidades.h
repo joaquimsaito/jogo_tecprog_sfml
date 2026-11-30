@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Lista.h"
+#include <iostream> //
 
 namespace Entidades { class Entidade; }
 
@@ -16,6 +17,7 @@ namespace Listas {
         void remover(Entidades::Entidade* pE); //
         void executar();
         void desenhar();
+        void salvar(std::ostream& buffer); //
         void limpar();
     };
 }

@@ -53,3 +53,18 @@ void Projetil::executar() {
 	velocidade.y += gravidade * getDt();
 	setPosicao(posicao + velocidade * getDt());
 }
+
+void Projetil::salvar(std::ostream& buffer) { //
+	int idChefao = -1; // -1: Glorp ja removido
+	if (pChefao) idChefao = pChefao->getId(); //
+	buffer << "projetil " << idChefao << " "; //
+	salvarDataBuffer(buffer); //
+	buffer << ativo << " " << velocidade.x << " " << velocidade.y << "\n"; //
+} //
+
+void Projetil::recuperar(std::istream& buffer) { //
+	recuperarDataBuffer(buffer); //
+	buffer >> ativo >> velocidade.x >> velocidade.y; //
+	pFig = nullptr; // inativo: invisivel (como em desativar)
+	if (ativo) pFig = &corpo; //
+} //

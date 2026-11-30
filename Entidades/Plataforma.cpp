@@ -71,3 +71,14 @@ void Plataforma::obstaculizar(Personagens::Jogador* pJ) {
 	const float pes = pJ->getPosicao().y + pJ->getTamanho().y;
 	if (std::fabs(pes - posicao.y) < 1.f) contato = true;
 }
+
+void Plataforma::salvar(std::ostream& buffer) { //
+	buffer << "plataforma "; //
+	salvarDataBuffer(buffer); //
+	buffer << piscando << " " << tempo << "\n"; //
+} //
+
+void Plataforma::recuperar(std::istream& buffer) { //
+	recuperarDataBuffer(buffer); //
+	buffer >> piscando >> tempo; //
+} //

@@ -60,3 +60,13 @@ const bool Obstaculo::bloquear(Personagens::Personagem* pPer) {
 	pPer->setVelocidade(vel);
 	return lateral;
 }
+
+void Obstaculo::salvarDataBuffer(std::ostream& buffer) const { //
+	Entidade::salvarDataBuffer(buffer); //
+	buffer << ativo << " "; //
+} //
+
+void Obstaculo::recuperarDataBuffer(std::istream& buffer) { //
+	Entidade::recuperarDataBuffer(buffer); //
+	buffer >> ativo; //
+} //

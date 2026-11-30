@@ -18,6 +18,8 @@ namespace Entidades {
             void setVelocidadeMaxima(const sf::Vector2f& vm);
 
             void integrar();
+            void salvarDataBuffer(std::ostream& buffer) const; //
+            void recuperarDataBuffer(std::istream& buffer); //
 
             virtual void atualizarFrame() = 0;
         public:
@@ -35,6 +37,8 @@ namespace Entidades {
 
             virtual void executar() = 0;
             virtual void mover() = 0;
+            virtual void salvar(std::ostream& buffer) = 0; //
+            virtual void recuperar(std::istream& buffer) = 0; //
         };
     }
 }

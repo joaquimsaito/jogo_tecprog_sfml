@@ -28,5 +28,7 @@ namespace Entidades {
         void desativar();
 
         void executar();
+        void salvar(std::ostream& buffer); //
+        void recuperar(std::istream& buffer); //
     };
 }

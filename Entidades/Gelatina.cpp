@@ -35,3 +35,14 @@ void Gelatina::obstaculizar(Personagens::Jogador* pJ) {
 	pJ->setFatorAtrito(0.4f);
 	pJ->setNoChao(false);
 }
+
+void Gelatina::salvar(std::ostream& buffer) { //
+	buffer << "gelatina "; //
+	salvarDataBuffer(buffer); //
+	buffer << largura << " " << tempo << "\n"; //
+} //
+
+void Gelatina::recuperar(std::istream& buffer) { //
+	recuperarDataBuffer(buffer); //
+	buffer >> largura >> tempo; //
+} //

@@ -8,13 +8,15 @@ using namespace Fases;
 using namespace Entidades::Personagens;
 using namespace Entidades::Obstaculos;
 
-FasePrimeira::FasePrimeira() :
+FasePrimeira::FasePrimeira() : FasePrimeira(false) {} //
+
+FasePrimeira::FasePrimeira(const bool recuperar) : //
 	Fase("cenario1", "chao1"),
 	maxBogs(4), //
 	maxZlurps(4),
 	maxGelatinas(4)
 {
-	criarCenario();
+	criarCenario(recuperar); //
 }
 
 FasePrimeira::~FasePrimeira() {}
@@ -43,3 +45,17 @@ void FasePrimeira::criarObstaculos() {
 	criarPlataformas();
 	criarGelatinas();
 }
+
+Entidades::Entidade* FasePrimeira::criarEntidade(const std::string& tag, std::istream& buffer) { //
+	if (tag == "zlurp") { //
+		Zlurp* pZlurp = new Zlurp(); //
+		incluirInimigo(pZlurp); //
+		return pZlurp; //
+	} //
+	if (tag == "gelatina") { //
+		Gelatina* pGel = new Gelatina(); //
+		incluirObstaculo(pGel, sf::Vector2f(0.f, 0.f)); // posicao vem do recuperar
+		return pGel; //
+	} //
+	return Fase::criarEntidade(tag, buffer); //
+} //

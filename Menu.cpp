@@ -3,6 +3,7 @@
 #include "Gerenciadores/Gerenciador_Grafico.h"
 
 #include <SFML/Window/Keyboard.hpp>
+#include <fstream> //
 
 Menu::Menu() : Menu(nullptr) {}
 
@@ -14,6 +15,7 @@ Menu::Menu(Jogo* pJ) :
 	barra(sf::Vector2f(520.f, 50.f)), //
 	itens(),
 	digitando(false),
+	temJogada(false), //
 	texto()
 {
 	itens.push_back("Fase 1");       // 0
@@ -22,10 +24,12 @@ Menu::Menu(Jogo* pJ) :
 	itens.push_back("Nome J1");      // 3
 	itens.push_back("Nome J2");      // 4
 	itens.push_back("Ranking");      // 5
-	itens.push_back("Sair");         // 6
+	itens.push_back("Carregar jogada"); // 6
+	itens.push_back("Sair");         // 7
 
 	barra.setFillColor(sf::Color(110, 110, 170)); //
 	pFig = &barra;
+	reiniciar(); // verifica o jogada.sav
 }
 Menu::~Menu() {
 	pJogo = nullptr;
@@ -34,6 +38,7 @@ Menu::~Menu() {
 
 const bool Menu::habilitado(const int indice) const {
 	if (indice == 4) return pJogo && pJogo->getDoisJogadores(); // Nome J2
+	if (indice == 6) return temJogada; // Carregar jogada
 	return true;
 }
 
@@ -47,7 +52,8 @@ void Menu::confirmar() {
 	case 3: digitando = true; texto = pJogo->getNome(false); break; //
 	case 4: digitando = true; texto = pJogo->getNome(true); break; //
 	case 5: pJogo->mostrarRanking(); break; //
-	case 6: pJogo->sair(); break; //
+	case 6: pJogo->carregarJogada(); break; //
+	case 7: pJogo->sair(); break; //
 	} //
 }
 
@@ -142,6 +148,8 @@ void Menu::desenharItens() { //
 void Menu::reiniciar() {
 	opcao = 0;
 	atraso = 0.3f;
+	std::ifstream arquivo("jogada.sav"); //
+	temJogada = arquivo.good(); //
 }
 
 void Menu::executar() {
@@ -150,4 +158,4 @@ void Menu::executar() {
 	desenharItens(); //
 	if (digitando) digitar(); //
 	else if (atraso <= 0.f) navegar(); //
-}
+}

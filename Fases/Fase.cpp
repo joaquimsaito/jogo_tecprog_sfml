@@ -8,6 +8,7 @@
 
 #include <SFML/Window/Keyboard.hpp>
 #include <cstdlib>
+#include <fstream> //
 #include <string>
 
 using namespace Fases;
@@ -30,6 +31,7 @@ Fase::Fase(const std::string& cenario, const std::string& chao) :
 	confirmada(false),
 	pausada(false),
 	sairParaMenu(false),
+	salva(false), //
 	atraso(0.3f),
 	nomeCenario(cenario),
 	nomeChao(chao)
@@ -118,18 +120,27 @@ void Fase::criarPlataformas() {
 	}
 }
 
-void Fase::criarCenario() {
+void Fase::criarCenario(const bool recuperar) { //
 	criarChao();
+	if (recuperar) return; // o restante vem do jogada.sav
 	criarObstaculos();
 	criarInimigos();
 }
 
 void Fase::executar() {
 	const bool fim = concluida || derrota; //
-	if (pGG && pGG->getEscape() && !fim) pausada = !pausada; //
+	if (pGG && pGG->getEscape() && !fim) { //
+		pausada = !pausada; //
+		salva = false; //
+	} //
 
 	if (pausada) {
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::M)) sairParaMenu = true;
+		else if (!salva && sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S)) { //
+			std::ofstream arquivo("jogada.sav"); //
+			salvar(arquivo); //
+			salva = true; //
+		} //
 	}
 	else if (!fim) atualizar(); //
 	else if (atraso > 0.f) atraso -= getDt(); //
@@ -180,7 +191,8 @@ void Fase::desenharAviso() { //
 
 	if (pausada) { //
 		pGG->desenharTexto("PAUSADO", sf::Vector2f(x, y), 60, sf::Color::Yellow); //
-		pGG->desenharTexto("Esc: continuar   M: menu", sf::Vector2f(x, y + 110.f), 30, sf::Color::White); //
+		pGG->desenharTexto("Esc: continuar   S: salvar   M: menu", sf::Vector2f(x, y + 110.f), 30, sf::Color::White); //
+		if (salva) pGG->desenharTexto("Jogada salva", sf::Vector2f(x, y + 170.f), 30, sf::Color(120, 220, 120)); //
 		return; //
 	} //
 
@@ -201,3 +213,34 @@ void Fase::desenharAviso() { //
 	if (atraso <= 0.f)
 		pGG->desenharTexto("Enter: continuar", sf::Vector2f(x, y + 30.f), 30, sf::Color(170, 170, 190)); //
 }
+
+Entidades::Entidade* Fase::criarEntidade(const std::string& tag, std::istream&) { //
+	if (tag == "chao") return pChao; // ja criado por criarCenario(true)
+	if (tag == "bog") { //
+		Bog* pBog = new Bog(); //
+		incluirInimigo(pBog); //
+		return pBog; //
+	} //
+	if (tag == "plataforma") { //
+		Plataforma* pPlat = new Plataforma(); //
+		incluirObstaculo(pPlat, sf::Vector2f(0.f, 0.f)); // posicao vem do recuperar
+		return pPlat; //
+	} //
+	return nullptr; //
+} //
+
+void Fase::salvar(std::ostream& buffer) { //
+	buffer << nomeCenario << " " << jogadores.size() << "\n"; // cabecalho, lido pelo Jogo
+	for (Jogador* pJ : jogadores) pJ->salvar(buffer); //
+	lista_ents.salvar(buffer); //
+} //
+
+void Fase::recuperar(std::istream& buffer) { //
+	for (Jogador* pJ : jogadores) pJ->recuperar(buffer); //
+	std::string tag; //
+	while (buffer >> tag) { //
+		Entidades::Entidade* pE = criarEntidade(tag, buffer); //
+		if (!pE) return; //
+		pE->recuperar(buffer); //
+	} //
+} //

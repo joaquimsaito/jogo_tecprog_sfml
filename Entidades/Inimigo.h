@@ -12,6 +12,9 @@ namespace Entidades {
             bool direcao;
             bool neutralizado;
 
+            void salvarDataBuffer(std::ostream& buffer) const; //
+            void recuperarDataBuffer(std::istream& buffer); //
+
         public:
             Inimigo();
             Inimigo(const int nivelMaldade, const int vidas);
@@ -25,6 +28,8 @@ namespace Entidades {
             virtual void executar() = 0;
             virtual void mover() = 0;
             virtual void danificar(Jogador* pJ) = 0;
+            virtual void salvar(std::ostream& buffer) = 0; //
+            virtual void recuperar(std::istream& buffer) = 0; //
         };
     }
-}   
+}

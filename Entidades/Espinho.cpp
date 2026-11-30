@@ -35,3 +35,23 @@ void Espinho::obstaculizar(Personagens::Jogador* pJ) {
 	pJ->sofrerDano(1, empurrao);
 	if (pJ->getNumVidas() < vidas) contato = true;
 }
+
+void Espinho::salvarDataBuffer(std::ostream& buffer) const { //
+	Obstaculo::salvarDataBuffer(buffer); //
+	buffer << danosidade << " "; //
+} //
+
+void Espinho::recuperarDataBuffer(std::istream& buffer) { //
+	Obstaculo::recuperarDataBuffer(buffer); //
+	buffer >> danosidade; //
+} //
+
+void Espinho::salvar(std::ostream& buffer) { //
+	buffer << "espinho "; //
+	salvarDataBuffer(buffer); //
+	buffer << "\n"; //
+} //
+
+void Espinho::recuperar(std::istream& buffer) { //
+	recuperarDataBuffer(buffer); //
+} //

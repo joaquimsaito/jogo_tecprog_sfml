@@ -57,3 +57,15 @@ void Zlurp::atualizarFrame() {
 	else if (direcao) setFrame("zlurp_right");
 	else setFrame("zlurp_left");
 }
+
+void Zlurp::salvar(std::ostream& buffer) { //
+	buffer << "zlurp "; //
+	salvarDataBuffer(buffer); //
+	buffer << tempoParado << "\n"; //
+} //
+
+void Zlurp::recuperar(std::istream& buffer) { //
+	recuperarDataBuffer(buffer); //
+	buffer >> tempoParado; //
+	intervaloPulo = 3.f - 0.4f * nivel_maldade; //
+} //

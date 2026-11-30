@@ -66,3 +66,13 @@ void Personagem::integrar() {
 	noChao = false;
 	fatorAtrito = 1.f;
 }
+
+void Personagem::salvarDataBuffer(std::ostream& buffer) const { //
+	Entidade::salvarDataBuffer(buffer); //
+	buffer << num_vidas << " " << velocidade.x << " " << velocidade.y << " "; //
+} //
+
+void Personagem::recuperarDataBuffer(std::istream& buffer) { //
+	Entidade::recuperarDataBuffer(buffer); //
+	buffer >> num_vidas >> velocidade.x >> velocidade.y; //
+} //

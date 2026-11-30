@@ -8,6 +8,8 @@
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
+#include <fstream> //
+#include <string> //
 
 Jogo::Jogo() :
     GG(),
@@ -70,6 +72,20 @@ void Jogo::iniciarFase2() {
     pFase = new Fases::FaseSegunda();
     incluirJogadores();
 }
+
+void Jogo::carregarJogada() { //
+    std::ifstream arquivo("jogada.sav"); //
+    std::string cenario; //
+    int quantidade = 0; //
+    if (!(arquivo >> cenario >> quantidade)) return; //
+
+    delete pFase; //
+    if (cenario == "cenario2") pFase = new Fases::FaseSegunda(true); //
+    else pFase = new Fases::FasePrimeira(true); //
+    doisJogadores = quantidade == 2; //
+    incluirJogadores(); // reinicia; o recuperar sobrescreve em seguida
+    pFase->recuperar(arquivo); //
+} //
 
 void Jogo::incluirJogadores() {
     pFase->incluirJogador(pJog1);
@@ -138,4 +154,4 @@ void Jogo::executar() {
         }
         GG.mostrar();
     }
-}
+}

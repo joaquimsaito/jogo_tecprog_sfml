@@ -43,6 +43,15 @@ void ListaEntidades::desenhar() {
 	}
 }
 
+void ListaEntidades::salvar(std::ostream& buffer) { //
+	ElementoEntidade* pEl = LEs.getPrimeiro(); //
+	while (pEl) { //
+		Entidades::Entidade* pE = pEl->getInfo(); //
+		if (pE) pE->salvar(buffer); //
+		pEl = pEl->getProximo(); //
+	} //
+} //
+
 void ListaEntidades::limpar() {
 	ElementoEntidade* pEl = LEs.getPrimeiro();
 	while (pEl) {

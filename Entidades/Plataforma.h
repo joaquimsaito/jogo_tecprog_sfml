@@ -18,6 +18,8 @@ namespace Entidades {
 
             void executar();
             void obstaculizar(Personagens::Jogador* pJ);
+            void salvar(std::ostream& buffer); //
+            void recuperar(std::istream& buffer); //
         };
     }
 }

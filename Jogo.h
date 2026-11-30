@@ -34,6 +34,7 @@ public:
 
     void iniciarFase1();
     void iniciarFase2();
+    void carregarJogada(); //
     void voltarAoMenu();
     void sair();
     void alternarJogadores();

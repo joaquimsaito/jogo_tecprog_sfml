@@ -51,3 +51,14 @@ void Bog::atualizarFrame() {
 	else if (direcao) setFrame("bog_right");
 	else setFrame("bog_left");
 }
+
+void Bog::salvar(std::ostream& buffer) { //
+	buffer << "bog "; //
+	salvarDataBuffer(buffer); //
+	buffer << velocidadeMaxima.x << "\n"; //
+} //
+
+void Bog::recuperar(std::istream& buffer) { //
+	recuperarDataBuffer(buffer); //
+	buffer >> velocidadeMaxima.x; //
+} //

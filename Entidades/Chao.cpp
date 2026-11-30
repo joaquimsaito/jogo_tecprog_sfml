@@ -31,3 +31,13 @@ void Chao::setTextura(const std::string& nome) {
 	corpo.setTextureRect(sf::IntRect(sf::Vector2i(0, 28), sf::Vector2i(1920, 164)));
 	corpo.setFillColor(sf::Color::White);
 }
+
+void Chao::salvar(std::ostream& buffer) { //
+	buffer << "chao "; //
+	salvarDataBuffer(buffer); //
+	buffer << "\n"; //
+} //
+
+void Chao::recuperar(std::istream& buffer) { //
+	recuperarDataBuffer(buffer); //
+} //

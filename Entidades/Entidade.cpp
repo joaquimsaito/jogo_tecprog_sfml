@@ -40,3 +40,15 @@ const sf::Vector2f Entidade::getTamanho() const {
 float Entidade::getCentroX() const { //
 	return posicao.x + getTamanho().x / 2.f; //
 } //
+
+void Entidade::salvarDataBuffer(std::ostream& buffer) const { //
+	buffer << posicao.x << " " << posicao.y << " " << getTamanho().x << " " << getTamanho().y << " "; //
+} //
+
+void Entidade::recuperarDataBuffer(std::istream& buffer) { //
+	sf::Vector2f pos; //
+	sf::Vector2f tam; //
+	buffer >> pos.x >> pos.y >> tam.x >> tam.y; //
+	corpo.setSize(tam); //
+	setPosicao(pos); //
+} //

@@ -17,6 +17,8 @@ namespace Entidades {
             const bool bloquear(Personagens::Personagem* pPer) override;
             void executar();
             void obstaculizar(Personagens::Jogador* pJ);
+            void salvar(std::ostream& buffer); //
+            void recuperar(std::istream& buffer); //
         };
     }
 }
