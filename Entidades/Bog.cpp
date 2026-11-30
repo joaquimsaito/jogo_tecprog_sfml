@@ -17,15 +17,14 @@ Bog::Bog(const int nivelMaldade) :
 
 Bog::~Bog() {}
 
-
 void Bog::executar() {
 	if (neutralizado) integrar();
 	else {
-		if ((velocidade.x > 0.f && !direcao) || (velocidade.x < 0.f && direcao)) { //
-			const float base = velocidadeBase + nivel_maldade * passo; //
-			if (direcao) velocidadeMaxima.x = base * 1.1f; //
-			else velocidadeMaxima.x = base * 0.9f; //
-		} //
+		if ((velocidade.x > 0.f && !direcao) || (velocidade.x < 0.f && direcao)) {
+			const float base = velocidadeBase + nivel_maldade * passo;
+			if (direcao) velocidadeMaxima.x = base * 1.1f;
+			else velocidadeMaxima.x = base * 0.9f;
+		}
 		mover();
 	}
 	atualizarFrame();
@@ -52,13 +51,13 @@ void Bog::atualizarFrame() {
 	else setFrame("bog_left");
 }
 
-void Bog::salvar(std::ostream& buffer) { //
-	buffer << "bog "; //
-	salvarDataBuffer(buffer); //
-	buffer << velocidadeMaxima.x << "\n"; //
-} //
+void Bog::salvar(std::ostream& buffer) {
+	buffer << "bog ";
+	salvarDataBuffer(buffer);
+	buffer << velocidadeMaxima.x << "\n";
+}
 
-void Bog::recuperar(std::istream& buffer) { //
-	recuperarDataBuffer(buffer); //
-	buffer >> velocidadeMaxima.x; //
-} //
+void Bog::recuperar(std::istream& buffer) {
+	recuperarDataBuffer(buffer);
+	buffer >> velocidadeMaxima.x;
+}

@@ -16,10 +16,10 @@ namespace Entidades {
             Plataforma(const bool metade);
             ~Plataforma();
 
-            void executar();
-            void obstaculizar(Personagens::Jogador* pJ);
-            void salvar(std::ostream& buffer); //
-            void recuperar(std::istream& buffer); //
+            void executar() override;
+            void obstaculizar(Personagens::Jogador* pJ) override;
+            void salvar(std::ostream& buffer) override;
+            void recuperar(std::istream& buffer) override;
         };
     }
 }

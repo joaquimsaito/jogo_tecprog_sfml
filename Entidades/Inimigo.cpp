@@ -17,7 +17,6 @@ Inimigo::Inimigo(const int nivelMaldade, const int vidas) :
 
 Inimigo::~Inimigo() {}
 
-
 const bool Inimigo::getNeutralizado() const {
 	return neutralizado;
 }
@@ -38,13 +37,13 @@ const bool Inimigo::neutralizar() {
 	return neutralizado;
 }
 
-void Inimigo::salvarDataBuffer(std::ostream& buffer) const { //
-	Personagem::salvarDataBuffer(buffer); //
-	buffer << nivel_maldade << " " << direcao << " "; //
-} //
+void Inimigo::salvarDataBuffer(std::ostream& buffer) const {
+	Personagem::salvarDataBuffer(buffer);
+	buffer << nivel_maldade << " " << direcao << " ";
+}
 
-void Inimigo::recuperarDataBuffer(std::istream& buffer) { //
-	Personagem::recuperarDataBuffer(buffer); //
-	buffer >> nivel_maldade >> direcao; //
-	neutralizado = !estaVivo(); // sai junto com neutralizado (Etapa 4.1)
-} //
+void Inimigo::recuperarDataBuffer(std::istream& buffer) {
+	Personagem::recuperarDataBuffer(buffer);
+	buffer >> nivel_maldade >> direcao;
+	neutralizado = !estaVivo();
+}

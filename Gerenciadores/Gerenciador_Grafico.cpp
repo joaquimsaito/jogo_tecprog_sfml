@@ -1,14 +1,13 @@
 #include "Gerenciador_Grafico.h"
 #include "../Ente.h"
 #include<optional>
+#include <fstream>
+#include <iostream>
 
 using namespace Gerenciadores;
 
 Gerenciador_Grafico::Gerenciador_Grafico() :
-	pJanela(new sf::RenderWindow(
-		sf::VideoMode(sf::Vector2u(1280u, 720u)),
-		"Jogo++",
-		sf::State::Windowed)),
+	janela(sf::VideoMode(sf::Vector2u(1280u, 720u)), "Bog Jumping", sf::State::Windowed),
 	relogio(),
 	dt(0.f),
 	fonte(),
@@ -16,52 +15,57 @@ Gerenciador_Grafico::Gerenciador_Grafico() :
 	folha(),
 	frames(),
 	texturas(),
-	fundo(), //
-	entrada(), //
-	escape(false) //
+	fundo(sf::Vector2f(1280.f, 720.f)),
+	entrada(),
+	escape(false)
 {
-	pJanela->setFramerateLimit(60);
+	janela.setFramerateLimit(60);
+
+	fonteCarregada = fonte.openFromFile(caminho("fonte.ttf")) ||
+		fonte.openFromFile("C:/Windows/Fonts/arial.ttf");
+	if (fonteCarregada) fonte.setSmooth(false);
+	else std::cerr << "Fonte nao encontrada (assets/fonte.ttf); textos nao serao exibidos." << std::endl;
+
+	if (folha.loadFromFile(caminho("sprites.png"))) registrarFrames();
+	else std::cerr << "Folha de sprites nao encontrada (assets/sprites.png); usando retangulos." << std::endl;
+
+	carregarTextura("cenario1", "cenario.png");
+	carregarTextura("cenario2", "cenario2.png");
+	carregarTextura("chao1", "chao.png");
+	carregarTextura("chao2", "chao2.png");
 }
 
-Gerenciador_Grafico::~Gerenciador_Grafico() {
-	if (pJanela) {
-		if (pJanela->isOpen())
-			pJanela->close();
-		delete pJanela;
-		pJanela = nullptr;
-	}
-}
-
+Gerenciador_Grafico::~Gerenciador_Grafico() {}
 
 void Gerenciador_Grafico::desenharEnte(Ente* pE) {
-	if (pE && pJanela) {
+	if (pE) {
 		sf::Drawable* pFig = pE->getFigura();
 		if (pFig)
-			pJanela->draw(*pFig);
+			janela.draw(*pFig);
 	}
 }
 
 void Gerenciador_Grafico::tratarEventos() {
-	entrada.clear(); //
-	escape = false; //
-	while (const std::optional<sf::Event> evento = pJanela->pollEvent()) {
+	entrada.clear();
+	escape = false;
+	while (const std::optional<sf::Event> evento = janela.pollEvent()) {
 		if (evento->is<sf::Event::Closed>())
-			pJanela->close();
-		else if (const sf::Event::TextEntered* pTexto = evento->getIf<sf::Event::TextEntered>()) { //
-			if (pTexto->unicode < 128) entrada += static_cast<char>(pTexto->unicode); //
-		} //
-		else if (const sf::Event::KeyPressed* pTecla = evento->getIf<sf::Event::KeyPressed>()) { //
-			if (pTecla->code == sf::Keyboard::Key::Escape) escape = true; //
-		} //
+			janela.close();
+		else if (const sf::Event::TextEntered* pTexto = evento->getIf<sf::Event::TextEntered>()) {
+			if (pTexto->unicode < 128) entrada += static_cast<char>(pTexto->unicode);
+		}
+		else if (const sf::Event::KeyPressed* pTecla = evento->getIf<sf::Event::KeyPressed>()) {
+			if (pTecla->code == sf::Keyboard::Key::Escape) escape = true;
+		}
 	}
 }
 
 void Gerenciador_Grafico::limpar() {
-	pJanela->clear(sf::Color(30, 30, 45));
+	janela.clear(sf::Color(30, 30, 45));
 }
 
 void Gerenciador_Grafico::mostrar() {
-	pJanela->display();
+	janela.display();
 }
 
 void Gerenciador_Grafico::atualizarTempo() {
@@ -71,30 +75,24 @@ void Gerenciador_Grafico::atualizarTempo() {
 }
 
 const bool Gerenciador_Grafico::janelaAberta() const {
-	return pJanela && pJanela->isOpen();
+	return janela.isOpen();
 }
 
 const sf::Vector2u Gerenciador_Grafico::getTamanhoJanela() const {
-	return pJanela->getSize();
+	return janela.getSize();
 }
 
 const float Gerenciador_Grafico::getDeltaTime() const {
 	return dt;
 }
 
-const sf::Texture& Gerenciador_Grafico::getFolha() const {
-	return folha;
+const std::string Gerenciador_Grafico::caminho(const std::string& arquivo) const {
+	std::ifstream teste("assets/" + arquivo);
+	if (teste) return "assets/" + arquivo;
+	return "../assets/" + arquivo;
 }
 
-const bool Gerenciador_Grafico::carregarFonte(const std::string& caminho) {
-	fonteCarregada = fonte.openFromFile(caminho);
-	if (fonteCarregada) fonte.setSmooth(false);
-	return fonteCarregada;
-}
-
-const bool Gerenciador_Grafico::carregarFolha(const std::string& caminho) {
-	if (!folha.loadFromFile(caminho)) return false;
-
+void Gerenciador_Grafico::registrarFrames() {
 	registrarFrame("bog_right", 140, 16, 88, 68);
 	registrarFrame("bog_idle", 528, 16, 88, 68);
 	registrarFrame("bog_left", 924, 16, 88, 68);
@@ -122,26 +120,19 @@ const bool Gerenciador_Grafico::carregarFolha(const std::string& caminho) {
 	registrarFrame("gelatina", 1164, 988, 264, 44);
 	registrarFrame("espinhos", 1452, 960, 136, 72);
 	registrarFrame("projetil", 1616, 976, 60, 48);
-
-	return true;
 }
 
-const bool Gerenciador_Grafico::carregarTextura(const std::string& nome, const std::string& arquivo) {
-	sf::Texture& textura = texturas[nome];
-	if (!textura.loadFromFile("assets/" + arquivo) && !textura.loadFromFile("../assets/" + arquivo)) {
-		texturas.erase(nome);
-		return false;
-	}
-	return true;
+void Gerenciador_Grafico::carregarTextura(const std::string& nome, const std::string& arquivo) {
+	if (!texturas[nome].loadFromFile(caminho(arquivo))) texturas.erase(nome);
 }
 
-const std::string& Gerenciador_Grafico::getEntrada() const { //
-	return entrada; //
-} //
+const std::string& Gerenciador_Grafico::getEntrada() const {
+	return entrada;
+}
 
-const bool Gerenciador_Grafico::getEscape() const { //
-	return escape; //
-} //
+const bool Gerenciador_Grafico::getEscape() const {
+	return escape;
+}
 
 const sf::Texture* Gerenciador_Grafico::getTextura(const std::string& nome) const {
 	const std::map<std::string, sf::Texture>::const_iterator it = texturas.find(nome);
@@ -149,21 +140,18 @@ const sf::Texture* Gerenciador_Grafico::getTextura(const std::string& nome) cons
 	return &it->second;
 }
 
-
-const sf::IntRect Gerenciador_Grafico::getFrame(const std::string& nome) const {
-	const std::map<std::string, sf::IntRect>::const_iterator it = frames.find(nome);
-	if (it == frames.end()) return sf::IntRect();
-	return it->second;
+void Gerenciador_Grafico::aplicarFrame(sf::RectangleShape& corpo, const std::string& nome) const {
+	const auto it = frames.find(nome);
+	if (it == frames.end()) return;
+	corpo.setTexture(&folha);
+	corpo.setTextureRect(it->second);
 }
 
 void Gerenciador_Grafico::desenharCenario(const std::string& nome) {
 	const sf::Texture* pTex = getTextura(nome);
-	if (!pJanela || !pTex) return;
-
+	if (!pTex) return;
 	fundo.setTexture(pTex, true);
-	const sf::Vector2u janela = pJanela->getSize();
-	fundo.setSize(sf::Vector2f(static_cast<float>(janela.x), static_cast<float>(janela.y)));
-	pJanela->draw(fundo);
+	janela.draw(fundo);
 }
 
 void Gerenciador_Grafico::registrarFrame(const std::string& nome, const int x, const int y, const int w, const int h) {
@@ -171,14 +159,14 @@ void Gerenciador_Grafico::registrarFrame(const std::string& nome, const int x, c
 }
 
 void Gerenciador_Grafico::desenharTexto(const std::string& texto, const sf::Vector2f& pos, const unsigned int tamanho, const sf::Color& cor) {
-	if (!pJanela || !fonteCarregada) return;
+	if (!fonteCarregada) return;
 	sf::Text t(fonte, texto, tamanho);
 	t.setFillColor(cor);
 	t.setPosition(pos);
-	pJanela->draw(t);
+	janela.draw(t);
 }
 
 void Gerenciador_Grafico::fechar() {
-	if (pJanela && pJanela->isOpen())
-		pJanela->close();
+	if (janela.isOpen())
+		janela.close();
 }

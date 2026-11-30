@@ -26,7 +26,6 @@ Plataforma::Plataforma(const bool metade) :
 
 Plataforma::~Plataforma() {}
 
-
 void Plataforma::executar() {
 	if (contato && !emCima) {
 		emCima = true;
@@ -64,7 +63,7 @@ void Plataforma::executar() {
 }
 
 void Plataforma::obstaculizar(Personagens::Jogador* pJ) {
-	if (!pJ) return; //
+	if (!pJ) return;
 	if (pJ->getVelocidade().y < 0.f) return;
 	bloquear(pJ);
 
@@ -72,13 +71,13 @@ void Plataforma::obstaculizar(Personagens::Jogador* pJ) {
 	if (std::fabs(pes - posicao.y) < 1.f) contato = true;
 }
 
-void Plataforma::salvar(std::ostream& buffer) { //
-	buffer << "plataforma "; //
-	salvarDataBuffer(buffer); //
-	buffer << piscando << " " << tempo << "\n"; //
-} //
+void Plataforma::salvar(std::ostream& buffer) {
+	buffer << "plataforma ";
+	salvarDataBuffer(buffer);
+	buffer << piscando << " " << tempo << "\n";
+}
 
-void Plataforma::recuperar(std::istream& buffer) { //
-	recuperarDataBuffer(buffer); //
-	buffer >> piscando >> tempo; //
-} //
+void Plataforma::recuperar(std::istream& buffer) {
+	recuperarDataBuffer(buffer);
+	buffer >> piscando >> tempo;
+}

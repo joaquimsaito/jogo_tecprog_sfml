@@ -10,17 +10,17 @@ namespace Entidades {
             float tempoParado;
             float intervaloPulo;
 
-            void atualizarFrame();
+            void atualizarFrame() override;
         public:
             Zlurp();
             Zlurp(const int nivelMaldade);
             ~Zlurp();
 
-            void executar();
-            void mover();
-            void danificar(Jogador* pJ);
-            void salvar(std::ostream& buffer); //
-            void recuperar(std::istream& buffer); //
+            void executar() override;
+            void mover() override;
+            void danificar(Jogador* pJ) override;
+            void salvar(std::ostream& buffer) override;
+            void recuperar(std::istream& buffer) override;
         };
     }
 }

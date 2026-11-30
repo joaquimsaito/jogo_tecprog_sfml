@@ -1,11 +1,11 @@
-#pragma once //
+#pragma once
 
-#include <iostream> //
+#include <iostream>
 
-class Salvavel { //
-public: //
-    virtual ~Salvavel() {} //
+class Salvavel {
+public:
+    virtual ~Salvavel() {}
 
-    virtual void salvar(std::ostream& buffer) = 0; //
-    virtual void recuperar(std::istream& buffer) = 0; //
-}; //
+    virtual void salvar(std::ostream& buffer) = 0;
+    virtual void recuperar(std::istream& buffer) = 0;
+};

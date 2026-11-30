@@ -16,7 +16,6 @@ Espinho::Espinho(const short int nivelDanosidade) :
 
 Espinho::~Espinho() {}
 
-
 void Espinho::executar() {
 	if (contato) {
 		if (danosidade < 5) danosidade++;
@@ -24,7 +23,7 @@ void Espinho::executar() {
 	}
 }
 void Espinho::obstaculizar(Personagens::Jogador* pJ) {
-	if (!pJ) return; //
+	if (!pJ) return;
 	bloquear(pJ);
 
 	const float centroJogador = pJ->getPosicao().x + pJ->getTamanho().x / 2.f;
@@ -36,22 +35,22 @@ void Espinho::obstaculizar(Personagens::Jogador* pJ) {
 	if (pJ->getNumVidas() < vidas) contato = true;
 }
 
-void Espinho::salvarDataBuffer(std::ostream& buffer) const { //
-	Obstaculo::salvarDataBuffer(buffer); //
-	buffer << danosidade << " "; //
-} //
+void Espinho::salvarDataBuffer(std::ostream& buffer) const {
+	Obstaculo::salvarDataBuffer(buffer);
+	buffer << danosidade << " ";
+}
 
-void Espinho::recuperarDataBuffer(std::istream& buffer) { //
-	Obstaculo::recuperarDataBuffer(buffer); //
-	buffer >> danosidade; //
-} //
+void Espinho::recuperarDataBuffer(std::istream& buffer) {
+	Obstaculo::recuperarDataBuffer(buffer);
+	buffer >> danosidade;
+}
 
-void Espinho::salvar(std::ostream& buffer) { //
-	buffer << "espinho "; //
-	salvarDataBuffer(buffer); //
-	buffer << "\n"; //
-} //
+void Espinho::salvar(std::ostream& buffer) {
+	buffer << "espinho ";
+	salvarDataBuffer(buffer);
+	buffer << "\n";
+}
 
-void Espinho::recuperar(std::istream& buffer) { //
-	recuperarDataBuffer(buffer); //
-} //
+void Espinho::recuperar(std::istream& buffer) {
+	recuperarDataBuffer(buffer);
+}

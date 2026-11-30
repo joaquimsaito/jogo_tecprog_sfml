@@ -8,7 +8,7 @@
 
 #include <SFML/Window/Keyboard.hpp>
 #include <cstdlib>
-#include <fstream> //
+#include <fstream>
 #include <string>
 
 using namespace Fases;
@@ -31,7 +31,7 @@ Fase::Fase(const std::string& cenario, const std::string& chao) :
 	confirmada(false),
 	pausada(false),
 	sairParaMenu(false),
-	salva(false), //
+	salva(false),
 	atraso(0.3f),
 	nomeCenario(cenario),
 	nomeChao(chao)
@@ -44,14 +44,13 @@ Fase::Fase(const std::string& cenario, const std::string& chao) :
 	GC.setJogadores(&jogadores);
 }
 
-Fase::~Fase() {} //
-
+Fase::~Fase() {}
 
 void Fase::incluirJogador(Jogador* pJ) {
 	if (!pJ) return;
-	const float x = 100.f + 60.f * static_cast<float>(jogadores.size()); //
-	pJ->setPosicao(sf::Vector2f(x, pChao->getPosicao().y - pJ->getTamanho().y)); //
-	jogadores.push_back(pJ); //
+	const float x = 100.f + 60.f * static_cast<float>(jogadores.size());
+	pJ->setPosicao(sf::Vector2f(x, pChao->getPosicao().y - pJ->getTamanho().y));
+	jogadores.push_back(pJ);
 }
 
 const bool Fase::getConfirmada() const {
@@ -63,6 +62,7 @@ const bool Fase::getSairParaMenu() const {
 }
 
 int Fase::sortear(const int maxEnts) {
+	if (maxEnts <= minEnts) return minEnts;
 	return minEnts + rand() % (maxEnts - minEnts + 1);
 }
 
@@ -91,12 +91,12 @@ void Fase::incluirObstaculo(Obstaculo* pObs, const sf::Vector2f& pos) {
 	GC.incluirObstaculo(pObs);
 }
 
-void Fase::incluirNaFaixa(Obstaculo* pObs, const int i, const int quantidade) { //
-	if (!pObs) return; //
-	const float faixa = tamanhoMundo.x * 0.65f / quantidade; //
-	const float x = tamanhoMundo.x * 0.3f + (i + 0.5f) * faixa - pObs->getTamanho().x / 2.f; //
-	incluirObstaculo(pObs, sf::Vector2f(x, pChao->getPosicao().y - pObs->getTamanho().y)); //
-} //
+void Fase::incluirNaFaixa(Obstaculo* pObs, const int i, const int quantidade) {
+	if (!pObs) return;
+	const float faixa = tamanhoMundo.x * 0.65f / quantidade;
+	const float x = tamanhoMundo.x * 0.3f + (i + 0.5f) * faixa - pObs->getTamanho().x / 2.f;
+	incluirObstaculo(pObs, sf::Vector2f(x, pChao->getPosicao().y - pObs->getTamanho().y));
+}
 
 void Fase::incluirProjetil(Entidades::Projetil* pProj) {
 	if (!pProj) return;
@@ -104,10 +104,10 @@ void Fase::incluirProjetil(Entidades::Projetil* pProj) {
 	GC.incluirProjetil(pProj);
 }
 
-void Fase::criarBogs(const int maximo, const int nivelMinimo) { //
-	const int quantidade = sortear(maximo); //
+void Fase::criarBogs(const int maximo, const int nivelMinimo) {
+	const int quantidade = sortear(maximo);
 	for (int i = 0; i < quantidade; i++)
-		incluirInimigo(new Bog(nivelMinimo + rand() % (6 - nivelMinimo))); // nivel de nivelMinimo a 5
+		incluirInimigo(new Bog(nivelMinimo + rand() % (6 - nivelMinimo)));
 }
 
 void Fase::criarPlataformas() {
@@ -120,38 +120,38 @@ void Fase::criarPlataformas() {
 	}
 }
 
-void Fase::criarCenario(const bool recuperar) { //
+void Fase::criarCenario(const bool recuperar) {
 	criarChao();
-	if (recuperar) return; // o restante vem do jogada.sav
+	if (recuperar) return;
 	criarObstaculos();
 	criarInimigos();
 }
 
 void Fase::executar() {
-	const bool fim = concluida || derrota; //
-	if (pGG && pGG->getEscape() && !fim) { //
-		pausada = !pausada; //
-		salva = false; //
-	} //
+	const bool fim = concluida || derrota;
+	if (pGG && pGG->getEscape() && !fim) {
+		pausada = !pausada;
+		salva = false;
+	}
 
 	if (pausada) {
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::M)) sairParaMenu = true;
-		else if (!salva && sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S)) { //
-			std::ofstream arquivo("jogada.sav"); //
-			salvar(arquivo); //
-			salva = true; //
-		} //
+		else if (!salva && sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S)) {
+			std::ofstream arquivo("jogada.sav");
+			salvar(arquivo);
+			salva = true;
+		}
 	}
-	else if (!fim) atualizar(); //
-	else if (atraso > 0.f) atraso -= getDt(); //
-	else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Enter)) confirmada = true; //
+	else if (!fim) atualizar();
+	else if (atraso > 0.f) atraso -= getDt();
+	else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Enter)) confirmada = true;
 
-	desenharFase(); //
+	desenharFase();
 }
 
-void Fase::atualizar() { //
+void Fase::atualizar() {
 	lista_ents.executar();
-	for (Jogador* pJ : jogadores) pJ->executar(); //
+	for (Jogador* pJ : jogadores) pJ->executar();
 	GC.executar();
 
 	Inimigo* pCaido = GC.retirarInimigoCaido();
@@ -160,41 +160,41 @@ void Fase::atualizar() { //
 		pCaido = GC.retirarInimigoCaido();
 	}
 
-	derrota = true; //
-	for (Jogador* pJ : jogadores) //
-		if (pJ->estaVivo()) derrota = false; //
+	derrota = true;
+	for (Jogador* pJ : jogadores)
+		if (pJ->estaVivo()) derrota = false;
 	concluida = !derrota && GC.todosNeutralizados();
 }
 
-void Fase::desenharFase() { //
-	if (!pGG) return; //
-	pGG->desenharCenario(nomeCenario); //
-	lista_ents.desenhar(); //
-	for (Jogador* pJ : jogadores) pJ->desenhar(); //
-	desenharHUD(); //
-	if (pausada || concluida || derrota) desenharAviso(); //
-} //
-
-void Fase::desenharHUD() {
-	float y = 10.f; //
-	for (Jogador* pJ : jogadores) { //
-		const std::string linha = pJ->getNome() + "  Vidas: " + std::to_string(pJ->getNumVidas()) + "  Pontos: " + std::to_string(pJ->getPontos()); //
-		pGG->desenharTexto(linha, sf::Vector2f(20.f, y), 20, sf::Color::White); //
-		y += 32.f; //
-	} //
+void Fase::desenharFase() {
+	if (!pGG) return;
+	pGG->desenharCenario(nomeCenario);
+	lista_ents.desenhar();
+	for (Jogador* pJ : jogadores) pJ->desenhar();
+	desenharHUD();
+	if (pausada || concluida || derrota) desenharAviso();
 }
 
-void Fase::desenharAviso() { //
+void Fase::desenharHUD() {
+	float y = 10.f;
+	for (Jogador* pJ : jogadores) {
+		const std::string linha = pJ->getNome() + "  Vidas: " + std::to_string(pJ->getNumVidas()) + "  Pontos: " + std::to_string(pJ->getPontos());
+		pGG->desenharTexto(linha, sf::Vector2f(20.f, y), 20, sf::Color::White);
+		y += 32.f;
+	}
+}
+
+void Fase::desenharAviso() {
 	const sf::Vector2u janela = pGG->getTamanhoJanela();
 	const float x = static_cast<float>(janela.x) / 2.f - 250.f;
-	float y = static_cast<float>(janela.y) * 0.25f; //
+	float y = static_cast<float>(janela.y) * 0.25f;
 
-	if (pausada) { //
-		pGG->desenharTexto("PAUSADO", sf::Vector2f(x, y), 60, sf::Color::Yellow); //
-		pGG->desenharTexto("Esc: continuar   S: salvar   M: menu", sf::Vector2f(x, y + 110.f), 30, sf::Color::White); //
-		if (salva) pGG->desenharTexto("Jogada salva", sf::Vector2f(x, y + 170.f), 30, sf::Color(120, 220, 120)); //
-		return; //
-	} //
+	if (pausada) {
+		pGG->desenharTexto("PAUSADO", sf::Vector2f(x, y), 60, sf::Color::Yellow);
+		pGG->desenharTexto("Esc: continuar   S: salvar   M: menu", sf::Vector2f(x, y + 110.f), 30, sf::Color::White);
+		if (salva) pGG->desenharTexto("Jogada salva", sf::Vector2f(x, y + 170.f), 30, sf::Color(120, 220, 120));
+		return;
+	}
 
 	std::string titulo = "FASE CONCLUIDA";
 	sf::Color cor = sf::Color::Yellow;
@@ -204,43 +204,43 @@ void Fase::desenharAviso() { //
 	}
 	pGG->desenharTexto(titulo, sf::Vector2f(x, y), 60, cor);
 
-	y += 110.f; //
-	for (Jogador* pJ : jogadores) { //
-		pGG->desenharTexto(pJ->getNome() + ": " + std::to_string(pJ->getPontos()) + " pontos", sf::Vector2f(x, y), 30, sf::Color::White); //
-		y += 44.f; //
-	} //
+	y += 110.f;
+	for (Jogador* pJ : jogadores) {
+		pGG->desenharTexto(pJ->getNome() + ": " + std::to_string(pJ->getPontos()) + " pontos", sf::Vector2f(x, y), 30, sf::Color::White);
+		y += 44.f;
+	}
 
 	if (atraso <= 0.f)
-		pGG->desenharTexto("Enter: continuar", sf::Vector2f(x, y + 30.f), 30, sf::Color(170, 170, 190)); //
+		pGG->desenharTexto("Enter: continuar", sf::Vector2f(x, y + 30.f), 30, sf::Color(170, 170, 190));
 }
 
-Entidades::Entidade* Fase::criarEntidade(const std::string& tag, std::istream&) { //
-	if (tag == "chao") return pChao; // ja criado por criarCenario(true)
-	if (tag == "bog") { //
-		Bog* pBog = new Bog(); //
-		incluirInimigo(pBog); //
-		return pBog; //
-	} //
-	if (tag == "plataforma") { //
-		Plataforma* pPlat = new Plataforma(); //
-		incluirObstaculo(pPlat, sf::Vector2f(0.f, 0.f)); // posicao vem do recuperar
-		return pPlat; //
-	} //
-	return nullptr; //
-} //
+Entidades::Entidade* Fase::criarEntidade(const std::string& tag, std::istream&) {
+	if (tag == "chao") return pChao;
+	if (tag == "bog") {
+		Bog* pBog = new Bog();
+		incluirInimigo(pBog);
+		return pBog;
+	}
+	if (tag == "plataforma") {
+		Plataforma* pPlat = new Plataforma();
+		incluirObstaculo(pPlat, sf::Vector2f(0.f, 0.f));
+		return pPlat;
+	}
+	return nullptr;
+}
 
-void Fase::salvar(std::ostream& buffer) { //
-	buffer << nomeCenario << " " << jogadores.size() << "\n"; // cabecalho, lido pelo Jogo
-	for (Jogador* pJ : jogadores) pJ->salvar(buffer); //
-	lista_ents.salvar(buffer); //
-} //
+void Fase::salvar(std::ostream& buffer) {
+	buffer << nomeCenario << " " << jogadores.size() << "\n";
+	for (Jogador* pJ : jogadores) pJ->salvar(buffer);
+	lista_ents.salvar(buffer);
+}
 
-void Fase::recuperar(std::istream& buffer) { //
-	for (Jogador* pJ : jogadores) pJ->recuperar(buffer); //
-	std::string tag; //
-	while (buffer >> tag) { //
-		Entidades::Entidade* pE = criarEntidade(tag, buffer); //
-		if (!pE) return; //
-		pE->recuperar(buffer); //
-	} //
-} //
+void Fase::recuperar(std::istream& buffer) {
+	for (Jogador* pJ : jogadores) pJ->recuperar(buffer);
+	std::string tag;
+	while (buffer >> tag) {
+		Entidades::Entidade* pE = criarEntidade(tag, buffer);
+		if (!pE) return;
+		pE->recuperar(buffer);
+	}
+}

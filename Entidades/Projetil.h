@@ -27,8 +27,8 @@ namespace Entidades {
         void lancar(const sf::Vector2f& pos, const sf::Vector2f& vel);
         void desativar();
 
-        void executar();
-        void salvar(std::ostream& buffer); //
-        void recuperar(std::istream& buffer); //
+        void executar() override;
+        void salvar(std::ostream& buffer) override;
+        void recuperar(std::istream& buffer) override;
     };
 }

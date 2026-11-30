@@ -14,8 +14,8 @@ namespace Entidades {
             bool danoso;
             bool ativo;
 
-            void salvarDataBuffer(std::ostream& buffer) const; //
-            void recuperarDataBuffer(std::istream& buffer); //
+            void salvarDataBuffer(std::ostream& buffer) const;
+            void recuperarDataBuffer(std::istream& buffer);
 
         public:
             Obstaculo();
@@ -25,13 +25,13 @@ namespace Entidades {
             const bool getDanoso() const;
             const bool getAtivo() const;
 
-            virtual const bool bloquear(Personagens::Personagem* pPer);
+            const bool bloquear(Personagens::Personagem* pPer);
 
             virtual void executar() = 0;
 
             virtual void obstaculizar(Personagens::Jogador* pJ) = 0;
-            virtual void salvar(std::ostream& buffer) = 0; //
-            virtual void recuperar(std::istream& buffer) = 0; //
+            virtual void salvar(std::ostream& buffer) = 0;
+            virtual void recuperar(std::istream& buffer) = 0;
         };
     }
 }

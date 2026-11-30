@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Gerenciadores/Gerenciador_Grafico.h"
-#include "Ranking.h" //
+#include "Ranking.h"
 #include <string>
 
 namespace Entidades {
@@ -25,7 +25,7 @@ private:
     bool doisJogadores;
     Fases::Fase* pFase;
     Menu* pMenu;
-    bool mostrandoRanking; //
+    bool mostrandoRanking;
     void incluirJogadores();
 
 public:
@@ -34,14 +34,14 @@ public:
 
     void iniciarFase1();
     void iniciarFase2();
-    void carregarJogada(); //
+    void carregarJogada();
     void voltarAoMenu();
     void sair();
     void alternarJogadores();
     const bool getDoisJogadores() const;
-    void mostrarRanking(); //
-    void setNome(const bool seg, const std::string& n); //
-    const std::string getNome(const bool seg) const; //
+    void mostrarRanking();
+    void setNome(const bool seg, const std::string& n);
+    const std::string getNome(const bool seg) const;
 
     void executar();
 };

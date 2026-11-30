@@ -13,7 +13,6 @@ Chao::Chao() :
 
 Chao::~Chao() {}
 
-
 void Chao::executar() {
 }
 
@@ -32,12 +31,12 @@ void Chao::setTextura(const std::string& nome) {
 	corpo.setFillColor(sf::Color::White);
 }
 
-void Chao::salvar(std::ostream& buffer) { //
-	buffer << "chao "; //
-	salvarDataBuffer(buffer); //
-	buffer << "\n"; //
-} //
+void Chao::salvar(std::ostream& buffer) {
+	buffer << "chao ";
+	salvarDataBuffer(buffer);
+	buffer << "\n";
+}
 
-void Chao::recuperar(std::istream& buffer) { //
-	recuperarDataBuffer(buffer); //
-} //
+void Chao::recuperar(std::istream& buffer) {
+	recuperarDataBuffer(buffer);
+}

@@ -9,7 +9,7 @@ namespace Entidades {
     namespace Personagens {
         class Glorp : public Inimigo {
         private:
-            short int forca; //
+            short int forca;
             float tempo;
             bool carregando;
             std::vector<Projetil*> projeteis;
@@ -18,7 +18,7 @@ namespace Entidades {
             Jogador* jogadorProximo() const;
             Projetil* projetilLivre() const;
             void disparar();
-            void atualizarFrame();
+            void atualizarFrame() override;
         public:
             Glorp();
             Glorp(const int nivelMaldade);
@@ -27,13 +27,13 @@ namespace Entidades {
             void setJogadores(const std::vector<Jogador*>* pJ);
             void incluirProjetil(Projetil* pProj);
 
-            const short int getForca() const; //
+            const short int getForca() const;
 
-            void executar();
-            void mover();
-            void danificar(Jogador* pJ);
-            void salvar(std::ostream& buffer); //
-            void recuperar(std::istream& buffer); //
+            void executar() override;
+            void mover() override;
+            void danificar(Jogador* pJ) override;
+            void salvar(std::ostream& buffer) override;
+            void recuperar(std::istream& buffer) override;
         };
     }
-}
+}

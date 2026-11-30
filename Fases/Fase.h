@@ -3,9 +3,9 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <vector>
-#include <iostream> //
+#include <iostream>
 #include "../Ente.h"
-#include "../Salvavel.h" //
+#include "../Salvavel.h"
 #include "../Listas/ListaEntidades.h"
 #include "../Gerenciadores/Gerenciador_Colisoes.h"
 
@@ -17,14 +17,14 @@ namespace Entidades {
     namespace Obstaculos {
         class Obstaculo;
     }
-    class Entidade; //
+    class Entidade;
     class Chao;
     class Projetil;
 }
 
 namespace Fases {
 
-    class Fase : public Ente, public Salvavel { //
+    class Fase : public Ente, public Salvavel {
     protected:
         Listas::ListaEntidades lista_ents;
         Gerenciadores::Gerenciador_Colisoes GC;
@@ -40,39 +40,39 @@ namespace Fases {
         bool confirmada;
         bool pausada;
         bool sairParaMenu;
-        bool salva; //
+        bool salva;
         float atraso;
-        std::string nomeCenario; //
-        std::string nomeChao; //
+        std::string nomeCenario;
+        std::string nomeChao;
 
-        int sortear(const int maxEnts); //
+        int sortear(const int maxEnts);
         void criarChao();
         void incluirInimigo(Entidades::Personagens::Inimigo* pInim);
         void incluirObstaculo(Entidades::Obstaculos::Obstaculo* pObs, const sf::Vector2f& pos);
-        void incluirNaFaixa(Entidades::Obstaculos::Obstaculo* pObs, const int i, const int quantidade); //
+        void incluirNaFaixa(Entidades::Obstaculos::Obstaculo* pObs, const int i, const int quantidade);
         void incluirProjetil(Entidades::Projetil* pProj);
 
-        void criarBogs(const int maximo, const int nivelMinimo); //
+        void criarBogs(const int maximo, const int nivelMinimo);
         void criarPlataformas();
-        void criarCenario(const bool recuperar); //
+        void criarCenario(const bool recuperar);
 
-        void atualizar(); //
-        void desenharFase(); //
+        void atualizar();
+        void desenharFase();
         void desenharHUD();
-        void desenharAviso(); //
+        void desenharAviso();
 
         virtual void criarInimigos() = 0;
         virtual void criarObstaculos() = 0;
-        virtual Entidades::Entidade* criarEntidade(const std::string& tag, std::istream& buffer); // fabrica (recuperacao)
+        virtual Entidades::Entidade* criarEntidade(const std::string& tag, std::istream& buffer);
 
     public:
         Fase();
         Fase(const std::string& cenario, const std::string& chao);
         virtual ~Fase();
 
-        virtual void executar();
-        void salvar(std::ostream& buffer); //
-        void recuperar(std::istream& buffer); //
+        void executar() override;
+        void salvar(std::ostream& buffer) override;
+        void recuperar(std::istream& buffer) override;
 
         void incluirJogador(Entidades::Personagens::Jogador* pJ);
 

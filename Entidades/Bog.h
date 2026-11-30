@@ -9,17 +9,17 @@ namespace Entidades {
             const float velocidadeBase;
             const float passo;
 
-            void atualizarFrame();
+            void atualizarFrame() override;
         public:
             Bog();
             Bog(const int nivelMaldade);
             ~Bog();
 
-            void executar();
-            void mover();
-            void danificar(Jogador* pJ);
-            void salvar(std::ostream& buffer); //
-            void recuperar(std::istream& buffer); //
+            void executar() override;
+            void mover() override;
+            void danificar(Jogador* pJ) override;
+            void salvar(std::ostream& buffer) override;
+            void recuperar(std::istream& buffer) override;
         };
     }
 }

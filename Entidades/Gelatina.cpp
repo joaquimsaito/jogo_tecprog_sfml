@@ -19,11 +19,6 @@ Gelatina::Gelatina(const float larg) :
 
 Gelatina::~Gelatina() {}
 
-
-const bool Gelatina::bloquear(Personagens::Personagem* pPer) {
-	return false;
-}
-
 void Gelatina::executar() {
 	tempo += getDt();
 	const std::uint8_t alfa = static_cast<std::uint8_t>(190.f + 50.f * std::sin(tempo * 4.f));
@@ -36,13 +31,13 @@ void Gelatina::obstaculizar(Personagens::Jogador* pJ) {
 	pJ->setNoChao(false);
 }
 
-void Gelatina::salvar(std::ostream& buffer) { //
-	buffer << "gelatina "; //
-	salvarDataBuffer(buffer); //
-	buffer << largura << " " << tempo << "\n"; //
-} //
+void Gelatina::salvar(std::ostream& buffer) {
+	buffer << "gelatina ";
+	salvarDataBuffer(buffer);
+	buffer << largura << " " << tempo << "\n";
+}
 
-void Gelatina::recuperar(std::istream& buffer) { //
-	recuperarDataBuffer(buffer); //
-	buffer >> largura >> tempo; //
-} //
+void Gelatina::recuperar(std::istream& buffer) {
+	recuperarDataBuffer(buffer);
+	buffer >> largura >> tempo;
+}

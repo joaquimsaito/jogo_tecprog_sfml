@@ -1,9 +1,9 @@
 #pragma once
 
 #include "Fase.h"
-#include <iostream> //
-#include <map> //
-#include <string> //
+#include <iostream>
+#include <map>
+#include <string>
 
 namespace Entidades {
     namespace Personagens {
@@ -19,18 +19,18 @@ namespace Fases {
         const int maxProjeteis;
 
         const int maxEspinhos;
-        std::map<int, Entidades::Personagens::Glorp*> glorps; // id salvo -> Glorp recriado
+        std::map<int, Entidades::Personagens::Glorp*> glorps;
     protected:
         void criarGlorps();
         void criarProjeteis(Entidades::Personagens::Glorp* pGlorp);
         void criarEspinhos();
         void criarInimigos() override;
         void criarObstaculos() override;
-        Entidades::Entidade* criarEntidade(const std::string& tag, std::istream& buffer) override; //
+        Entidades::Entidade* criarEntidade(const std::string& tag, std::istream& buffer) override;
 
     public:
         FaseSegunda();
-        FaseSegunda(const bool recuperar); //
+        FaseSegunda(const bool recuperar);
         ~FaseSegunda();
     };
-}
+}

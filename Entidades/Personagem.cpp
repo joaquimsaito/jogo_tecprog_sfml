@@ -18,7 +18,6 @@ Personagem::Personagem(const int vidas) :
 
 Personagem::~Personagem() {}
 
-
 void Personagem::setVelocidadeMaxima(const sf::Vector2f& vm) {
 	velocidadeMaxima = vm;
 }
@@ -67,12 +66,12 @@ void Personagem::integrar() {
 	fatorAtrito = 1.f;
 }
 
-void Personagem::salvarDataBuffer(std::ostream& buffer) const { //
-	Entidade::salvarDataBuffer(buffer); //
-	buffer << num_vidas << " " << velocidade.x << " " << velocidade.y << " "; //
-} //
+void Personagem::salvarDataBuffer(std::ostream& buffer) const {
+	Entidade::salvarDataBuffer(buffer);
+	buffer << num_vidas << " " << velocidade.x << " " << velocidade.y << " ";
+}
 
-void Personagem::recuperarDataBuffer(std::istream& buffer) { //
-	Entidade::recuperarDataBuffer(buffer); //
-	buffer >> num_vidas >> velocidade.x >> velocidade.y; //
-} //
+void Personagem::recuperarDataBuffer(std::istream& buffer) {
+	Entidade::recuperarDataBuffer(buffer);
+	buffer >> num_vidas >> velocidade.x >> velocidade.y;
+}

@@ -10,39 +10,38 @@ using namespace Entidades::Personagens;
 Jogador::Jogador() : Jogador(false) {}
 
 Jogador::Jogador(const bool seg) :
-	Personagem(4),
+	Personagem(5),
 	invulneravel(0.f),
 	pontos(0),
 	impulsoX(0.f),
 	segundo(seg),
-	prefixo("jogador1_"), //
-	nome() //
+	prefixo("jogador1_"),
+	nome()
 {
 	corpo.setSize(sf::Vector2f(58.f, 78.f));
 	if (segundo) prefixo = "jogador2_";
-	setNome(""); //
+	setNome("");
 	setFrame(prefixo + "right");
 	setVelocidadeMaxima(sf::Vector2f(300.f, 900.f));
 }
 
 Jogador::~Jogador() {}
 
-
 const int Jogador::getPontos() const {
 	return pontos;
 }
 
-const std::string Jogador::getNome() const { //
-	return nome; //
-} //
+const std::string Jogador::getNome() const {
+	return nome;
+}
 
-void Jogador::setNome(const std::string& n) { //
-	nome = n; //
-	if (nome.empty()) { //
-		nome = "Jogador1"; // sem espaco (ranking e jogada.sav)
-		if (segundo) nome = "Jogador2"; //
-	} //
-} //
+void Jogador::setNome(const std::string& n) {
+	nome = n;
+	if (nome.empty()) {
+		nome = "Jogador1";
+		if (segundo) nome = "Jogador2";
+	}
+}
 
 void Jogador::processarEntrada() {
 	velocidade.x = 0.f;
@@ -148,7 +147,7 @@ void Jogador::sofrerDano(const int dano, const float empurrao) {
 
 void Jogador::reiniciar(const sf::Vector2f& pos) {
 	setPosicao(pos);
-	num_vidas = 4;
+	num_vidas = 5;
 	pontos = 0;
 	velocidade = sf::Vector2f(0.f, 0.f);
 	invulneravel = 1.5f;
@@ -163,14 +162,14 @@ void Jogador::atualizarFrame() {
 	else setFrame(prefixo + "idle");
 }
 
-void Jogador::salvar(std::ostream& buffer) { // sem tag: a fase ja conhece os jogadores
-	salvarDataBuffer(buffer); //
-	buffer << pontos << " " << invulneravel << " " << impulsoX << " " << nome << "\n"; //
-} //
+void Jogador::salvar(std::ostream& buffer) {
+	salvarDataBuffer(buffer);
+	buffer << pontos << " " << invulneravel << " " << impulsoX << " " << nome << "\n";
+}
 
-void Jogador::recuperar(std::istream& buffer) { //
-	std::string n; //
-	recuperarDataBuffer(buffer); //
-	buffer >> pontos >> invulneravel >> impulsoX >> n; //
-	setNome(n); //
-} //
+void Jogador::recuperar(std::istream& buffer) {
+	std::string n;
+	recuperarDataBuffer(buffer);
+	buffer >> pontos >> invulneravel >> impulsoX >> n;
+	setNome(n);
+}

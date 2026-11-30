@@ -15,15 +15,15 @@ private:
     sf::RectangleShape barra;
     std::vector<std::string> itens;
     bool digitando;
-    bool temJogada; //
+    bool temJogada;
     std::string texto;
 
     const bool habilitado(const int indice) const;
-    void navegar(); //
+    void navegar();
     void confirmar();
     void digitar();
-    void atualizarItens(); //
-    void desenharItens(); //
+    void atualizarItens();
+    void desenharItens();
 
 public:
     Menu();
@@ -31,5 +31,5 @@ public:
     ~Menu();
 
     void reiniciar();
-    void executar();
+    void executar() override;
 };

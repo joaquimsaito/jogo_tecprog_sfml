@@ -22,13 +22,11 @@ Glorp::Glorp(const int nivelMaldade) :
 }
 
 Glorp::~Glorp() {
-	for (std::size_t i = 0; i < projeteis.size(); i++) //
-		projeteis[i]->setChefao(nullptr); //
+	for (std::size_t i = 0; i < projeteis.size(); i++)
+		projeteis[i]->setChefao(nullptr);
 	projeteis.clear();
 	pJogadores = nullptr;
 }
-
-
 
 void Glorp::setJogadores(const std::vector<Jogador*>* pJ) {
 	pJogadores = pJ;
@@ -40,7 +38,7 @@ void Glorp::incluirProjetil(Entidades::Projetil* pProj) {
 	pProj->setChefao(this);
 }
 
-const short int Glorp::getForca() const { //
+const short int Glorp::getForca() const {
 	return forca;
 }
 
@@ -49,9 +47,9 @@ Jogador* Glorp::jogadorProximo() const {
 
 	Jogador* pProximo = nullptr;
 	float menor = 0.f;
-	for (Jogador* pJ : *pJogadores) { //
-		if (!pJ->estaVivo()) continue; //
-		const float distancia = std::fabs(pJ->getCentroX() - getCentroX()); //
+	for (Jogador* pJ : *pJogadores) {
+		if (!pJ->estaVivo()) continue;
+		const float distancia = std::fabs(pJ->getCentroX() - getCentroX());
 		if (!pProximo || distancia < menor) {
 			pProximo = pJ;
 			menor = distancia;
@@ -72,10 +70,10 @@ void Glorp::disparar() {
 	Entidades::Projetil* pProj = projetilLivre();
 	if (!pAlvo || !pProj) return;
 
-	direcao = pAlvo->getCentroX() > getCentroX(); // vira para o alvo
-	float vx = -400.f; //
-	if (direcao) vx = 400.f; //
-	pProj->lancar(sf::Vector2f(getCentroX(), posicao.y + 20.f), sf::Vector2f(vx, -300.f)); //
+	direcao = pAlvo->getCentroX() > getCentroX();
+	float vx = -400.f;
+	if (direcao) vx = 400.f;
+	pProj->lancar(sf::Vector2f(getCentroX(), posicao.y + 20.f), sf::Vector2f(vx, -300.f));
 }
 
 void Glorp::executar() {
@@ -84,7 +82,7 @@ void Glorp::executar() {
 	}
 	else {
 		tempo += getDt();
-		if (!carregando && tempo >= 4.f - 0.5f * nivel_maldade) { //
+		if (!carregando && tempo >= 4.f - 0.5f * nivel_maldade) {
 			carregando = true;
 			tempo = 0.f;
 		}
@@ -109,24 +107,24 @@ void Glorp::danificar(Jogador* pJ) {
 	if (!pJ) return;
 
 	float empurrao = 450.f;
-	if (pJ->getCentroX() < getCentroX()) empurrao = -450.f; //
+	if (pJ->getCentroX() < getCentroX()) empurrao = -450.f;
 	pJ->sofrerDano(forca, empurrao);
 }
 
 void Glorp::atualizarFrame() {
 	if (neutralizado) setFrame("glorp_dead");
-	else if (carregando) setFrame("glorp_idle"); //
+	else if (carregando) setFrame("glorp_idle");
 	else if (direcao) setFrame("glorp_right");
 	else setFrame("glorp_left");
 }
 
-void Glorp::salvar(std::ostream& buffer) { //
-	buffer << "glorp " << getId() << " "; // id: relacionamento com os projeteis
-	salvarDataBuffer(buffer); //
-	buffer << tempo << " " << carregando << "\n"; //
-} //
+void Glorp::salvar(std::ostream& buffer) {
+	buffer << "glorp " << getId() << " ";
+	salvarDataBuffer(buffer);
+	buffer << tempo << " " << carregando << "\n";
+}
 
-void Glorp::recuperar(std::istream& buffer) { //
-	recuperarDataBuffer(buffer); //
-	buffer >> tempo >> carregando; //
-} //
+void Glorp::recuperar(std::istream& buffer) {
+	recuperarDataBuffer(buffer);
+	buffer >> tempo >> carregando;
+}
