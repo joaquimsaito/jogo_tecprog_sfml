@@ -26,8 +26,6 @@ Menu::Menu(Jogo* pJ) :
 
 	barra.setFillColor(sf::Color(110, 110, 170)); //
 	pFig = &barra;
-
-	// carregamento da fonte: mover para o GG
 }
 Menu::~Menu() {
 	pJogo = nullptr;

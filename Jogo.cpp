@@ -13,10 +13,10 @@ Jogo::Jogo() :
     GG(),
     pJog1(nullptr),
     pJog2(nullptr),
+    ranking(), //
     doisJogadores(false),
     pFase(nullptr),
     pMenu(nullptr), //
-    ranking(), //
     mostrandoRanking(false) //
 {
     srand(time(0));
@@ -28,6 +28,11 @@ Jogo::Jogo() :
         }
     }
 
+    if (!GG.carregarFonte("assets/fonte.ttf") && //
+        !GG.carregarFonte("../assets/fonte.ttf") && //
+        !GG.carregarFonte("C:/Windows/Fonts/arial.ttf")) //
+        std::cerr << "Fonte nao encontrada (assets/fonte.ttf); textos nao serao exibidos." << std::endl; //
+
     GG.carregarTextura("cenario1", "cenario.png");
     GG.carregarTextura("cenario2", "cenario2.png");
     GG.carregarTextura("chao1", "chao.png");
@@ -35,16 +40,12 @@ Jogo::Jogo() :
 
     pJog1 = new Entidades::Personagens::Jogador();
     pJog2 = new Entidades::Personagens::Jogador(true); //
-    pRanking = new Ranking(); //
     pMenu = new Menu(this);
 }
 
 Jogo::~Jogo() {
     delete pMenu;
     pMenu = nullptr;
-
-    delete pRanking; //
-    pRanking = nullptr; //
 
     delete pFase;
     pFase = nullptr;

@@ -25,7 +25,6 @@ private:
     bool doisJogadores;
     Fases::Fase* pFase;
     Menu* pMenu;
-    Ranking* pRanking; //
     bool mostrandoRanking; //
     void incluirJogadores();
 
