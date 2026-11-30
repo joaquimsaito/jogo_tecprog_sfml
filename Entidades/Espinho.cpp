@@ -5,9 +5,9 @@ using namespace Entidades::Obstaculos;
 
 Espinho::Espinho() : Espinho(1) {}
 
-Espinho::Espinho(const short int nivelMaldade) :
+Espinho::Espinho(const short int nivelDanosidade) :
 	Obstaculo(true),
-	danosidade(nivelMaldade),
+	danosidade(nivelDanosidade),
 	contato(false)
 {
 	corpo.setSize(sf::Vector2f(68.f, 36.f));

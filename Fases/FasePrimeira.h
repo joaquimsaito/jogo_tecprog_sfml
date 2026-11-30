@@ -6,6 +6,7 @@ namespace Fases {
 
     class FasePrimeira : public Fase {
     private:
+        const int maxBogs; //
         const int maxZlurps;
         const int maxGelatinas;
 

@@ -1,7 +1,6 @@
 #include "FasePrimeira.h"
 #include "../Entidades/Zlurp.h"
 #include "../Entidades/Gelatina.h"
-#include "../Entidades/Chao.h" //
 
 #include <cstdlib>
 
@@ -11,6 +10,7 @@ using namespace Entidades::Obstaculos;
 
 FasePrimeira::FasePrimeira() :
 	Fase("cenario1", "chao1"),
+	maxBogs(4), //
 	maxZlurps(4),
 	maxGelatinas(4)
 {
@@ -30,16 +30,12 @@ void FasePrimeira::criarZlurps() {
 
 void FasePrimeira::criarGelatinas() {
 	const int quantidade = sortear(maxGelatinas);
-	for (int i = 0; i < quantidade; i++) {
-		Gelatina* pGel = new Gelatina(100.f + static_cast<float>(rand() % 81));
-		const float faixa = tamanhoMundo.x * 0.65f / quantidade;
-		const float x = tamanhoMundo.x * 0.3f + (i + 0.5f) * faixa - pGel->getTamanho().x / 2.f;
-		incluirObstaculo(pGel, sf::Vector2f(x, pChao->getPosicao().y - pGel->getTamanho().y)); //
-	}
+	for (int i = 0; i < quantidade; i++)
+		incluirNaFaixa(new Gelatina(100.f + static_cast<float>(rand() % 81)), i, quantidade); //
 }
 
 void FasePrimeira::criarInimigos() {
-	criarBogs();
+	criarBogs(maxBogs, 1); //
 	criarZlurps();
 }
 

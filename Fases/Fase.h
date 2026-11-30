@@ -1,6 +1,7 @@
 #pragma once
 
 #include <SFML/Graphics.hpp>
+#include <string>
 #include <vector>
 #include "../Ente.h"
 #include "../Listas/ListaEntidades.h"
@@ -26,49 +27,49 @@ namespace Fases {
         Gerenciadores::Gerenciador_Colisoes GC;
         std::vector<Entidades::Personagens::Jogador*> jogadores;
 
-        const int maxBogs;
         const int maxPlataformas;
         const int minEnts;
 
         sf::Vector2f tamanhoMundo;
-        sf::Vector2f posInicialJogador;
         Entidades::Chao* pChao;
         bool concluida;
         bool derrota;
         bool confirmada;
-        bool pausada; //
-        bool sairParaMenu; //
+        bool pausada;
+        bool sairParaMenu;
         float atraso;
+        std::string nomeCenario; //
+        std::string nomeChao; //
 
-        sf::Vector2f posicaoInicial(const std::size_t indice) const;
+        int sortear(const int maxEnts); //
         void criarChao();
         void incluirInimigo(Entidades::Personagens::Inimigo* pInim);
         void incluirObstaculo(Entidades::Obstaculos::Obstaculo* pObs, const sf::Vector2f& pos);
+        void incluirNaFaixa(Entidades::Obstaculos::Obstaculo* pObs, const int i, const int quantidade); //
         void incluirProjetil(Entidades::Projetil* pProj);
 
-        void criarBogs();
+        void criarBogs(const int maximo, const int nivelMinimo); //
         void criarPlataformas();
         void criarCenario();
+
+        void atualizar(); //
+        void desenharFase(); //
         void desenharHUD();
-        void desenharResultado();
+        void desenharAviso(); //
 
         virtual void criarInimigos() = 0;
         virtual void criarObstaculos() = 0;
 
-        std::string nomeCenario;
-        std::string nomeChao;
     public:
         Fase();
         Fase(const std::string& cenario, const std::string& chao);
         virtual ~Fase();
-
-        int sortear(const int maxEnts);
 
         virtual void executar();
 
         void incluirJogador(Entidades::Personagens::Jogador* pJ);
 
         const bool getConfirmada() const;
-        const bool getSairParaMenu() const; //
+        const bool getSairParaMenu() const;
     };
 }

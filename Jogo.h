@@ -1,6 +1,8 @@
 #pragma once
+
 #include "Gerenciadores/Gerenciador_Grafico.h"
-#include <string> //
+#include "Ranking.h" //
+#include <string>
 
 namespace Entidades {
     namespace Personagens {
@@ -13,13 +15,13 @@ namespace Fases {
 }
 
 class Menu;
-class Ranking; //
 
 class Jogo {
 private:
     Gerenciadores::Gerenciador_Grafico GG;
     Entidades::Personagens::Jogador* pJog1;
     Entidades::Personagens::Jogador* pJog2;
+    Ranking ranking;
     bool doisJogadores;
     Fases::Fase* pFase;
     Menu* pMenu;

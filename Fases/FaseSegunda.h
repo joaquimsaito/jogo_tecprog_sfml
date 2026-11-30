@@ -17,7 +17,6 @@ namespace Fases {
 
         const int maxEspinhos;
     protected:
-        void criarBogs();
         void criarGlorps();
         void criarProjeteis(Entidades::Personagens::Glorp* pGlorp);
         void criarEspinhos();

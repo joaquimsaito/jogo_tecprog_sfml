@@ -16,7 +16,7 @@ Jogo::Jogo() :
     doisJogadores(false),
     pFase(nullptr),
     pMenu(nullptr), //
-    pRanking(nullptr), //
+    ranking(), //
     mostrandoRanking(false) //
 {
     srand(time(0));
@@ -119,19 +119,19 @@ void Jogo::executar() {
         GG.limpar();
         if (pFase != nullptr) {
             pFase->executar();
-            if (pFase->getConfirmada()) { //
-                pRanking->incluir(pJog1->getPontos(), pJog1->getNome()); //
-                if (doisJogadores) pRanking->incluir(pJog2->getPontos(), pJog2->getNome()); //
-                voltarAoMenu(); //
-            } //
+            if (pFase->getConfirmada()) {
+                ranking.incluir(pJog1->getPontos(), pJog1->getNome()); //
+                if (doisJogadores) ranking.incluir(pJog2->getPontos(), pJog2->getNome()); //
+                voltarAoMenu();
+            }
             else if (pFase->getSairParaMenu()) { //
                 voltarAoMenu(); //
             } //
         }
-        else if (mostrandoRanking) { //
-            pRanking->executar(); //
-            if (GG.getEscape()) mostrandoRanking = false; //
-        } //
+        else if (mostrandoRanking) {
+            ranking.executar(); //
+            if (GG.getEscape()) mostrandoRanking = false;
+        }
         else {
             pMenu->executar();
         }

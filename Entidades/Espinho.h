@@ -10,7 +10,7 @@ namespace Entidades {
             bool contato;
         public:
             Espinho();
-            Espinho(const short int nivelMaldade);
+            Espinho(const short int nivelDanosidade);
             ~Espinho();
 
             void executar();

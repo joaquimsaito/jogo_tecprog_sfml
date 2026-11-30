@@ -49,12 +49,9 @@ Jogador* Glorp::jogadorProximo() const {
 
 	Jogador* pProximo = nullptr;
 	float menor = 0.f;
-	const float centro = posicao.x + getTamanho().x / 2.f;
-	for (std::size_t i = 0; i < pJogadores->size(); i++) {
-		Jogador* pJ = (*pJogadores)[i];
-		if (!pJ || !pJ->estaVivo()) continue;
-
-		const float distancia = std::fabs(pJ->getPosicao().x + pJ->getTamanho().x / 2.f - centro);
+	for (Jogador* pJ : *pJogadores) { //
+		if (!pJ->estaVivo()) continue; //
+		const float distancia = std::fabs(pJ->getCentroX() - getCentroX()); //
 		if (!pProximo || distancia < menor) {
 			pProximo = pJ;
 			menor = distancia;
@@ -75,12 +72,10 @@ void Glorp::disparar() {
 	Entidades::Projetil* pProj = projetilLivre();
 	if (!pAlvo || !pProj) return;
 
-	const float centro = posicao.x + getTamanho().x / 2.f;
-	float sentido = 1.f;
-	if (pAlvo->getPosicao().x + pAlvo->getTamanho().x / 2.f < centro) sentido = -1.f;
-	direcao = (sentido > 0.f);
-
-	pProj->lancar(sf::Vector2f(centro, posicao.y + 20.f), sf::Vector2f(sentido * 400.f, -300.f));
+	direcao = pAlvo->getCentroX() > getCentroX(); // vira para o alvo
+	float vx = -400.f; //
+	if (direcao) vx = 400.f; //
+	pProj->lancar(sf::Vector2f(getCentroX(), posicao.y + 20.f), sf::Vector2f(vx, -300.f)); //
 }
 
 void Glorp::executar() {
@@ -89,7 +84,7 @@ void Glorp::executar() {
 	}
 	else {
 		tempo += getDt();
-		if (!carregando && tempo >= 4.f - 0.5f * nivel_maldade && jogadorProximo() && projetilLivre()) {
+		if (!carregando && tempo >= 4.f - 0.5f * nivel_maldade) { //
 			carregando = true;
 			tempo = 0.f;
 		}
@@ -113,15 +108,14 @@ void Glorp::mover() {
 void Glorp::danificar(Jogador* pJ) {
 	if (!pJ) return;
 
-	const float centroJogador = pJ->getPosicao().x + pJ->getTamanho().x / 2.f;
-	const float centroGlorp = posicao.x + getTamanho().x / 2.f;
 	float empurrao = 450.f;
-	if (centroJogador < centroGlorp) empurrao = -450.f;
+	if (pJ->getCentroX() < getCentroX()) empurrao = -450.f; //
 	pJ->sofrerDano(forca, empurrao);
 }
 
 void Glorp::atualizarFrame() {
 	if (neutralizado) setFrame("glorp_dead");
+	else if (carregando) setFrame("glorp_idle"); //
 	else if (direcao) setFrame("glorp_right");
 	else setFrame("glorp_left");
 }

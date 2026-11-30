@@ -19,6 +19,7 @@ namespace Entidades {
 
         const sf::Vector2f getPosicao() const;
         const sf::Vector2f getTamanho() const;
+        float getCentroX() const; //
 
         virtual void executar() = 0;
     };

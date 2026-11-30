@@ -36,3 +36,7 @@ const sf::Vector2f Entidade::getPosicao() const {
 const sf::Vector2f Entidade::getTamanho() const {
 	return corpo.getSize();
 }
+
+float Entidade::getCentroX() const { //
+	return posicao.x + getTamanho().x / 2.f; //
+} //

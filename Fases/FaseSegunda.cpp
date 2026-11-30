@@ -1,9 +1,7 @@
 #include "FaseSegunda.h"
-#include "../Entidades/Bog.h"
 #include "../Entidades/Glorp.h"
 #include "../Entidades/Projetil.h"
 #include "../Entidades/Espinho.h"
-#include "../Entidades/Chao.h" //
 
 #include <cstdlib>
 
@@ -23,14 +21,6 @@ FaseSegunda::FaseSegunda() :
 
 FaseSegunda::~FaseSegunda() {}
 
-
-void FaseSegunda::criarBogs() {
-	const int quantidade = sortear(maxBogs);
-	for (int i = 0; i < quantidade; i++) {
-		Bog* pBog = new Bog(rand() % 3 + 3);
-		incluirInimigo(pBog);
-	}
-}
 
 void FaseSegunda::criarGlorps() {
 	const int quantidade = sortear(maxGlorps);
@@ -52,16 +42,12 @@ void FaseSegunda::criarProjeteis(Glorp* pGlorp) {
 
 void FaseSegunda::criarEspinhos() {
 	const int quantidade = sortear(maxEspinhos);
-	for (int i = 0; i < quantidade; i++) {
-		Espinho* pEsp = new Espinho(rand() % 5 + 1);
-		const float faixa = tamanhoMundo.x * 0.65f / quantidade;
-		const float x = tamanhoMundo.x * 0.3f + (i + 0.5f) * faixa - pEsp->getTamanho().x / 2.f;
-		incluirObstaculo(pEsp, sf::Vector2f(x, pChao->getPosicao().y - pEsp->getTamanho().y)); //
-	}
+	for (int i = 0; i < quantidade; i++)
+		incluirNaFaixa(new Espinho(rand() % 5 + 1), i, quantidade); //
 }
 
 void FaseSegunda::criarInimigos() {
-	criarBogs();
+	criarBogs(maxBogs, 3); //
 	criarGlorps();
 }
 

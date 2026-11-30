@@ -14,20 +14,15 @@ private:
     float atraso;
     sf::RectangleShape barra;
     std::vector<std::string> itens;
-    const int indiceFase1;
-    const int indiceFase2;
-    const int indiceJogadores;
-    const int indiceNome1; //
-    const int indiceNome2; //
-    const int indiceRanking; //
-    const int indiceSair;
-    bool digitando; //
-    std::string texto; //
+    bool digitando;
+    std::string texto;
 
     const bool habilitado(const int indice) const;
+    void navegar(); //
     void confirmar();
-    void digitar(); //
-    void atualizarNomes(); //
+    void digitar();
+    void atualizarItens(); //
+    void desenharItens(); //
 
 public:
     Menu();
@@ -35,6 +30,5 @@ public:
     ~Menu();
 
     void reiniciar();
-
     void executar();
 };
